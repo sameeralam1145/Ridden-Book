@@ -1,0 +1,2092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Shop Ledger" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Shop Ledger — Private Dealer Khata</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Cpath d='M18 18h28v6H18zm0 11h28v4H18zm0 9h18v4H18zm0 9h14v4H18z' fill='%23ffffff'/%3E%3Ccircle cx='44' cy='45' r='8' fill='%2310b981'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%230f172a'/%3E%3Cpath d='M48 52h84v16H48zm0 32h84v12H48zm0 26h54v12H48zm0 26h42v12H48z' fill='%23ffffff'/%3E%3Ccircle cx='124' cy='128' r='22' fill='%2310b981'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #0f172a;
+      --primary-hover: #1e293b;
+      --accent: #2563eb;
+      --green: #059669;
+      --green-bg: #ecfdf5;
+      --red: #dc2626;
+      --red-bg: #fef2f2;
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --blue-bg: #eff6ff;
+      --radius: 14px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-top: env(safe-area-inset-top, 0px);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100%;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Auth Screen */
+    .auth-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 18px;
+      background: linear-gradient(160deg, #0f172a 0%, #1e293b 100%);
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 390px;
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+    .auth-badge {
+      width: 48px; height: 48px;
+      border-radius: 14px;
+      background: var(--primary);
+      color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 20px;
+      margin-bottom: 16px;
+    }
+    .auth-card h1 { margin: 0 0 4px; font-size: 22px; font-weight: 700; }
+    .auth-card p { margin: 0 0 22px; font-size: 14px; color: var(--text-muted); }
+
+    /* Form Controls */
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    input[type="text"], input[type="email"], input[type="password"],
+    input[type="number"], input[type="date"], input[type="tel"],
+    select, textarea {
+      width: 100%;
+      font-size: 16px;
+      padding: 11px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+      font-family: inherit;
+      transition: border-color 0.15s;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+    }
+    textarea { resize: vertical; min-height: 68px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 12px 16px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: opacity 0.15s, transform 0.08s;
+      text-decoration: none;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-red { background: var(--red-bg); color: var(--red); }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+    .btn-soft { background: var(--surface-2); color: var(--text); }
+    .btn-sm { font-size: 13px; padding: 8px 12px; border-radius: 8px; }
+    .btn-full { width: 100%; }
+
+    .error-box {
+      background: var(--red-bg);
+      color: var(--red);
+      border: 1px solid #fecaca;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    /* App Shell */
+    .app-shell {
+      max-width: 680px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding-bottom: calc(86px + var(--safe-bottom));
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(12px + var(--safe-top)) 16px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .topbar-title {
+      font-size: 18px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--green-bg);
+      color: var(--green);
+      flex-shrink: 0;
+    }
+    .sync-pill.offline { background: var(--amber-bg); color: var(--amber); }
+    .sync-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: currentColor;
+    }
+
+    .content { padding: 16px; }
+
+    /* Summary Grid */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .stat-val {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .stat-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .text-red { color: var(--red); }
+    .text-green { color: var(--green); }
+    .text-amber { color: var(--amber); }
+    .text-blue { color: var(--accent); }
+
+    /* Search & Filters */
+    .search-row { margin-bottom: 10px; }
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 14px;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+    }
+    .shop-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .shop-card:active { background: #f8fafc; }
+    .shop-name { font-size: 16px; font-weight: 700; margin-bottom: 2px; }
+    .shop-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .shop-right { text-align: right; flex-shrink: 0; }
+    .shop-due { font-size: 16px; font-weight: 800; }
+    .shop-due-label { font-size: 11px; font-weight: 600; text-transform: uppercase; }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.02em;
+    }
+    .badge-green { background: var(--green-bg); color: var(--green); }
+    .badge-red { background: var(--red-bg); color: var(--red); }
+    .badge-amber { background: var(--amber-bg); color: var(--amber); }
+    .badge-blue { background: var(--blue-bg); color: var(--accent); }
+    .badge-gray { background: var(--surface-2); color: var(--text-muted); }
+
+    /* Order Card */
+    .order-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .order-dates { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .item-list {
+      border-top: 1px dashed var(--border);
+      border-bottom: 1px dashed var(--border);
+      padding: 8px 0;
+      margin: 8px 0 10px;
+    }
+    .item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 14px;
+      padding: 3px 0;
+      gap: 8px;
+    }
+    .item-name { font-weight: 600; }
+    .item-sub { font-size: 12px; color: var(--text-muted); }
+    .order-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .order-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Shop Detail Banner */
+    .detail-banner {
+      background: var(--primary);
+      color: #fff;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .detail-banner h2 { margin: 0 0 2px; font-size: 20px; }
+    .detail-loc { font-size: 13px; opacity: 0.78; margin-bottom: 14px; }
+    .detail-nums {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .detail-nums span { display: block; font-size: 11px; opacity: 0.72; }
+    .detail-nums strong { font-size: 16px; }
+    .action-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .seg-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface-2);
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px;
+      border-radius: 8px;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow);
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 6px 12px calc(8px + var(--safe-bottom));
+    }
+    .bottom-nav-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr auto 1fr;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 6px 4px;
+      cursor: pointer;
+      border-radius: 10px;
+    }
+    .nav-btn.active { color: var(--primary); }
+    .nav-btn svg { width: 22px; height: 22px; }
+    .fab-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    @media (min-width: 600px) {
+      .modal-backdrop { align-items: center; padding: 16px; }
+    }
+    .modal-sheet {
+      width: 100%;
+      max-width: 560px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-radius: 20px 20px 0 0;
+      padding: 18px 18px calc(22px + var(--safe-bottom));
+    }
+    @media (min-width: 600px) {
+      .modal-sheet { border-radius: 20px; padding: 22px; }
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .modal-header h3 { margin: 0; font-size: 18px; }
+    .icon-btn {
+      border: none;
+      background: var(--surface-2);
+      color: var(--text);
+      width: 34px; height: 34px;
+      border-radius: 10px;
+      font-size: 18px;
+      cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+
+    /* Order Line Item Editor */
+    .line-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .line-top {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .line-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .chak-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .chak-toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .chak-toggle input { width: 18px; height: 18px; accent-color: var(--primary); }
+
+    .total-bar {
+      background: var(--primary);
+      color: #fff;
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 14px 0;
+    }
+    .total-bar span { font-size: 13px; opacity: 0.8; }
+    .total-bar strong { font-size: 20px; }
+
+    .pay-mode-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .rate-row {
+      display: grid;
+      grid-template-columns: 1fr 110px auto;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .empty-box {
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+    .empty-box h3 { margin: 0 0 6px; font-size: 17px; }
+    .empty-box p { margin: 0 0 16px; font-size: 14px; color: var(--text-muted); }
+
+    .toast {
+      position: fixed;
+      top: calc(16px + var(--safe-top));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 90;
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      max-width: 90vw;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Loading Splash -->
+  <div id="loadingScreen" class="auth-screen">
+    <div style="color:#fff; text-align:center;">
+      <div style="font-size:20px; font-weight:700; margin-bottom:6px;">Shop Ledger</div>
+      <div style="font-size:13px; opacity:0.75;">Connecting securely...</div>
+    </div>
+  </div>
+
+  <!-- Private Login Screen -->
+  <div id="authScreen" class="auth-screen hidden">
+    <div class="auth-card">
+      <div class="auth-badge">SL</div>
+      <h1>Private Shop Ledger</h1>
+      <p>Sign in with your owner account to sync dealer work &amp; payments across your devices.</p>
+      <div id="authError" class="error-box hidden"></div>
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" required autocomplete="email" placeholder="you@example.com" />
+        </div>
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" required autocomplete="current-password" placeholder="Enter your password" />
+        </div>
+        <button type="submit" id="loginBtn" class="btn btn-primary btn-full">Sign In</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <div id="appShell" class="app-shell hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="backBtn" class="icon-btn hidden" aria-label="Back">&larr;</button>
+        <div id="topbarTitle" class="topbar-title">Shop Ledger</div>
+      </div>
+      <div id="syncPill" class="sync-pill">
+        <span class="sync-dot"></span>
+        <span id="syncText">Synced</span>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- Permission / Error Notice -->
+      <div id="dbErrorBox" class="error-box hidden"></div>
+
+      <!-- TAB 1: SHOPS -->
+      <section id="viewShops">
+        <div class="summary-grid">
+          <div class="stat-card">
+            <div class="stat-label">Total Pending</div>
+            <div id="statPending" class="stat-val text-red">₹0</div>
+            <div id="statShopsCount" class="stat-sub">0 dealer shops</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">In Progress</div>
+            <div id="statInProgress" class="stat-val text-amber">0 pcs</div>
+            <div id="statOrdersCount" class="stat-sub">0 open orders</div>
+          </div>
+        </div>
+
+        <div class="search-row">
+          <input type="text" id="shopSearch" placeholder="Search shop name or location (e.g. Beauty, Nagra)..." />
+        </div>
+
+        <div class="filter-row">
+          <button class="chip active" data-shop-filter="all">All Shops</button>
+          <button class="chip" data-shop-filter="dues">Has Pending Dues</button>
+          <button class="chip" data-shop-filter="working">Work In Progress</button>
+        </div>
+
+        <div id="shopsList"></div>
+      </section>
+
+      <!-- TAB 2: WORK QUEUE (ORDERS) -->
+      <section id="viewOrders" class="hidden">
+        <div class="filter-row">
+          <button class="chip active" data-order-filter="in_progress">In Progress</button>
+          <button class="chip" data-order-filter="delivered">Delivered</button>
+          <button class="chip" data-order-filter="unpaid">Unpaid / Partial</button>
+          <button class="chip" data-order-filter="all">All Work</button>
+        </div>
+        <div id="allOrdersList"></div>
+      </section>
+
+      <!-- TAB 3: SHOP DETAIL -->
+      <section id="viewShopDetail" class="hidden">
+        <div id="shopDetailHeader"></div>
+        <div class="action-bar">
+          <button id="detailNewWorkBtn" class="btn btn-primary btn-sm">+ Work</button>
+          <button id="detailPayBtn" class="btn btn-green btn-sm">+ Payment</button>
+          <button id="detailWaBtn" class="btn btn-outline btn-sm">WhatsApp</button>
+        </div>
+        <div class="seg-tabs">
+          <button class="seg-btn active" id="segWorkBtn">Work History</button>
+          <button class="seg-btn" id="segPayBtn">Payments</button>
+        </div>
+        <div id="shopWorkList"></div>
+        <div id="shopPayList" class="hidden"></div>
+      </section>
+
+      <!-- TAB 4: RATES & ACCOUNT -->
+      <section id="viewSettings" class="hidden">
+        <div class="card">
+          <h3 style="margin:0 0 4px;">Default Rate Card</h3>
+          <p style="margin:0 0 14px; font-size:13px; color:var(--text-muted);">
+            Auto-fills when creating work. You can always adjust rates on any individual order for market changes.
+          </p>
+          <div class="field">
+            <label for="chakFeeInput">Chak Extra Charge (₹ per piece)</label>
+            <input type="number" id="chakFeeInput" min="0" step="10" />
+          </div>
+          <div id="ratesEditor"></div>
+          <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+            <button id="addRateRowBtn" class="btn btn-soft btn-sm">+ Add Garment</button>
+            <button id="saveRatesBtn" class="btn btn-primary btn-sm">Save Rate Card</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 6px;">Backup &amp; Export</h3>
+          <p style="margin:0 0 12px; font-size:13px; color:var(--text-muted);">
+            Download a copy of all your shops, work entries, and payment records anytime.
+          </p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="exportCsvBtn" class="btn btn-outline btn-sm">Download CSV (Excel)</button>
+            <button id="exportJsonBtn" class="btn btn-outline btn-sm">Download JSON Backup</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 6px;">Private Account</h3>
+          <div style="font-size:14px; margin-bottom:12px;">
+            Signed in as <strong id="accountEmail">—</strong>
+          </div>
+          <button id="logoutBtn" class="btn btn-red btn-sm">Sign Out</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <div class="bottom-nav-inner">
+        <button class="nav-btn active" data-nav="shops">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/></svg>
+          <span>Shops</span>
+        </button>
+        <button class="nav-btn" data-nav="orders">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+          <span>Work</span>
+        </button>
+        <button id="fabNewWork" class="fab-btn">+ New Work</button>
+        <button class="nav-btn" data-nav="settings">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+          <span>Rates</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- MODAL: NEW / EDIT WORK ORDER -->
+  <div id="orderModal" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="orderModalTitle">New Work Entry</h3>
+        <button class="icon-btn" data-close="orderModal">&times;</button>
+      </div>
+      <form id="orderForm">
+        <input type="hidden" id="editOrderId" />
+
+        <div class="field">
+          <label for="orderShopSelect">Dealer Shop</label>
+          <select id="orderShopSelect" required></select>
+        </div>
+
+        <div id="newShopFields" class="line-box hidden">
+          <div class="field">
+            <label for="newShopName">Shop Name</label>
+            <input type="text" id="newShopName" placeholder="e.g. Beauty Tailor" />
+          </div>
+          <div class="line-grid" style="margin-bottom:0;">
+            <div class="field" style="margin-bottom:0;">
+              <label for="newShopLoc">Location / Market</label>
+              <input type="text" id="newShopLoc" placeholder="e.g. Nagra" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="newShopPhone">Phone (Optional)</label>
+              <input type="tel" id="newShopPhone" placeholder="10-digit mobile" />
+            </div>
+          </div>
+        </div>
+
+        <div class="line-grid">
+          <div class="field">
+            <label for="orderRecDate">Received Date</label>
+            <input type="date" id="orderRecDate" required />
+          </div>
+          <div class="field">
+            <label for="orderDelDate">Delivery Date (Optional)</label>
+            <input type="date" id="orderDelDate" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Garments / Work Items</label>
+          <div id="orderItemsContainer"></div>
+          <button type="button" id="addItemLineBtn" class="btn btn-soft btn-sm btn-full">+ Add Another Garment</button>
+        </div>
+
+        <div class="total-bar">
+          <div>
+            <span>Order Total</span>
+            <div id="orderPcsSummary" style="font-size:12px; opacity:0.75;">0 pieces</div>
+          </div>
+          <strong id="orderTotalDisplay">₹0</strong>
+        </div>
+
+        <div id="advanceSection" class="field">
+          <label>Payment Given Today</label>
+          <div class="pay-mode-row">
+            <button type="button" class="chip active" data-paymode="unpaid">Unpaid (₹0)</button>
+            <button type="button" class="chip" data-paymode="partial">Partial / Adv</button>
+            <button type="button" class="chip" data-paymode="full">Full Paid</button>
+          </div>
+          <div id="advanceAmountWrap" class="hidden">
+            <input type="number" id="advanceAmountInput" min="0" step="1" placeholder="Enter ₹ received today" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="orderNote">Notes (Optional)</label>
+          <input type="text" id="orderNote" placeholder="Color, urgent date, fitting details..." />
+        </div>
+
+        <button type="submit" id="saveOrderBtn" class="btn btn-primary btn-full">Save Work Entry</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD PAYMENT -->
+  <div id="paymentModal" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3>Record Payment</h3>
+        <button class="icon-btn" data-close="paymentModal">&times;</button>
+      </div>
+      <form id="paymentForm">
+        <input type="hidden" id="payShopId" />
+        <input type="hidden" id="payOrderId" />
+        <div id="payShopSummary" style="margin-bottom:14px; font-size:14px; color:var(--text-muted);"></div>
+        <div class="field">
+          <label for="payAmount">Amount Received (₹)</label>
+          <input type="number" id="payAmount" min="1" step="1" required placeholder="Enter amount" />
+        </div>
+        <div class="field">
+          <label for="payDate">Payment Date</label>
+          <input type="date" id="payDate" required />
+        </div>
+        <div class="field">
+          <label for="payNote">Note (Optional)</label>
+          <input type="text" id="payNote" placeholder="Cash / UPI / Part payment..." />
+        </div>
+        <button type="submit" id="savePaymentBtn" class="btn btn-green btn-full">Save Payment</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: MARK DELIVERED -->
+  <div id="deliverModal" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3>Mark Work Delivered</h3>
+        <button class="icon-btn" data-close="deliverModal">&times;</button>
+      </div>
+      <form id="deliverForm">
+        <input type="hidden" id="deliverOrderId" />
+        <div class="field">
+          <label for="deliverDateInput">Delivery Date</label>
+          <input type="date" id="deliverDateInput" required />
+        </div>
+        <div class="field">
+          <label for="deliverPayNow">Payment Received on Delivery (₹, optional)</label>
+          <input type="number" id="deliverPayNow" min="0" step="1" placeholder="Leave blank if unpaid" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Confirm Delivery</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: EDIT SHOP -->
+  <div id="editShopModal" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3>Edit Shop Details</h3>
+        <button class="icon-btn" data-close="editShopModal">&times;</button>
+      </div>
+      <form id="editShopForm">
+        <input type="hidden" id="editShopId" />
+        <div class="field">
+          <label for="editShopNameInput">Shop Name</label>
+          <input type="text" id="editShopNameInput" required />
+        </div>
+        <div class="field">
+          <label for="editShopLocInput">Location</label>
+          <input type="text" id="editShopLocInput" />
+        </div>
+        <div class="field">
+          <label for="editShopPhoneInput">Phone (for WhatsApp)</label>
+          <input type="tel" id="editShopPhoneInput" placeholder="10-digit mobile number" />
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button type="submit" class="btn btn-primary btn-full">Save Changes</button>
+          <button type="button" id="deleteShopBtn" class="btn btn-red">Delete</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      addDoc,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    // Your Firebase Project Configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyBqL4xNDlcZZ_RYffuQ5T-OVR5dZaEDLvE",
+      authDomain: "shop-ledger-9e72c.firebaseapp.com",
+      projectId: "shop-ledger-9e72c",
+      storageBucket: "shop-ledger-9e72c.firebasestorage.app",
+      messagingSenderId: "690476552051",
+      appId: "1:690476552051:web:935d103ce7b401d600ff06"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const DEFAULT_RATES = {
+      "Coat": 1300,
+      "Waistcoat": 510,
+      "Bandi": 620,
+      "Kurta": 400,
+      "Pant": 450,
+      "Blazer": 1300,
+      "Sherwani": 2200,
+      "Shirt": 350
+    };
+
+    const state = {
+      user: null,
+      shops: [],
+      orders: [],
+      payments: [],
+      rates: { ...DEFAULT_RATES },
+      chakFee: 50,
+      currentView: "shops", // shops | orders | detail | settings
+      activeShopId: null,
+      detailTab: "work", // work | payments
+      shopFilter: "all",
+      orderFilter: "in_progress",
+      searchQuery: "",
+      payMode: "unpaid",
+      unsubs: []
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function todayISO() {
+      const d = new Date();
+      const off = d.getTimezoneOffset();
+      const local = new Date(d.getTime() - off * 60000);
+      return local.toISOString().slice(0, 10);
+    }
+
+    function fmtINR(n) {
+      const num = Number(n) || 0;
+      return "₹" + Math.round(num).toLocaleString("en-IN");
+    }
+
+    function fmtDate(iso) {
+      if (!iso) return "—";
+      const parts = iso.split("-");
+      if (parts.length !== 3) return iso;
+      const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+      const m = months[parseInt(parts[1], 10) - 1] || parts[1];
+      return `${parseInt(parts[2], 10)} ${m} ${parts[0]}`;
+    }
+
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), 2600);
+    }
+
+    function setSyncStatus(ok, text) {
+      const pill = $("syncPill");
+      $("syncText").textContent = text;
+      pill.classList.toggle("offline", !ok);
+    }
+
+    window.addEventListener("online", () => setSyncStatus(true, "Synced"));
+    window.addEventListener("offline", () => setSyncStatus(false, "Offline"));
+
+    // --- AUTH ---
+    onAuthStateChanged(auth, (user) => {
+      $("loadingScreen").classList.add("hidden");
+      clearListeners();
+      state.user = user;
+      if (user) {
+        $("authScreen").classList.add("hidden");
+        $("appShell").classList.remove("hidden");
+        $("accountEmail").textContent = user.email || "Owner";
+        startListeners();
+      } else {
+        $("appShell").classList.add("hidden");
+        $("authScreen").classList.remove("hidden");
+        state.shops = [];
+        state.orders = [];
+        state.payments = [];
+      }
+    });
+
+    $("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = $("loginBtn");
+      const errBox = $("authError");
+      errBox.classList.add("hidden");
+      btn.disabled = true;
+      btn.textContent = "Signing in...";
+      try {
+        await signInWithEmailAndPassword(
+          auth,
+          $("loginEmail").value.trim(),
+          $("loginPassword").value
+        );
+      } catch (err) {
+        let msg = "Could not sign in. Check your email and password.";
+        if (err.code === "auth/invalid-credential" || err.code === "auth/wrong-password" || err.code === "auth/user-not-found") {
+          msg = "Incorrect email or password.";
+        } else if (err.code === "auth/too-many-requests") {
+          msg = "Too many attempts. Please wait a minute and try again.";
+        } else if (err.code === "auth/network-request-failed") {
+          msg = "No internet connection. Please check your network.";
+        }
+        errBox.textContent = msg;
+        errBox.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Sign In";
+      }
+    });
+
+    $("logoutBtn").addEventListener("click", async () => {
+      if (confirm("Sign out of Shop Ledger on this device?")) {
+        await signOut(auth);
+      }
+    });
+
+    // --- FIRESTORE REAL-TIME LISTENERS ---
+    function clearListeners() {
+      state.unsubs.forEach((u) => { try { u(); } catch {} });
+      state.unsubs = [];
+    }
+
+    function handleDbError(err) {
+      console.error(err);
+      const box = $("dbErrorBox");
+      if (err.code === "permission-denied") {
+        box.textContent = `Access denied for ${state.user?.email}. Make sure this exact email matches your Firestore Security Rules.`;
+      } else {
+        box.textContent = `Database sync issue: ${err.message}`;
+      }
+      box.classList.remove("hidden");
+      setSyncStatus(false, "Error");
+    }
+
+    function startListeners() {
+      $("dbErrorBox").classList.add("hidden");
+      setSyncStatus(navigator.onLine, navigator.onLine ? "Synced" : "Offline");
+
+      const u1 = onSnapshot(collection(db, "shops"), (snap) => {
+        state.shops = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        state.shops.sort((a, b) => (a.name || "").localeCompare(b.name || ""));
+        $("dbErrorBox").classList.add("hidden");
+        render();
+      }, handleDbError);
+
+      const u2 = onSnapshot(collection(db, "orders"), (snap) => {
+        state.orders = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        state.orders.sort((a, b) => {
+          const da = b.receivedDate || "";
+          const db2 = a.receivedDate || "";
+          if (da !== db2) return da.localeCompare(db2);
+          return (b.createdAtMs || 0) - (a.createdAtMs || 0);
+        });
+        render();
+      }, handleDbError);
+
+      const u3 = onSnapshot(collection(db, "payments"), (snap) => {
+        state.payments = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        state.payments.sort((a, b) => {
+          const da = b.date || "";
+          const db2 = a.date || "";
+          if (da !== db2) return da.localeCompare(db2);
+          return (b.createdAtMs || 0) - (a.createdAtMs || 0);
+        });
+        render();
+      }, handleDbError);
+
+      const u4 = onSnapshot(doc(db, "settings", "rateCard"), (snap) => {
+        if (snap.exists()) {
+          const data = snap.data();
+          if (data.rates && Object.keys(data.rates).length > 0) {
+            state.rates = data.rates;
+          }
+          if (typeof data.chakFee === "number") {
+            state.chakFee = data.chakFee;
+          }
+        }
+        renderRatesEditor();
+      }, () => {});
+
+      state.unsubs.push(u1, u2, u3, u4);
+    }
+
+    // --- ACCOUNTING CALCULATIONS ---
+    function computeShopMetrics(shopId) {
+      const orders = state.orders.filter((o) => o.shopId === shopId);
+      const payments = state.payments.filter((p) => p.shopId === shopId);
+
+      const totalBilled = orders.reduce((s, o) => s + (Number(o.totalAmount) || 0), 0);
+      const totalPaid = payments.reduce((s, p) => s + (Number(p.amount) || 0), 0);
+      const balance = totalBilled - totalPaid;
+
+      let openOrders = 0;
+      let openPieces = 0;
+      orders.forEach((o) => {
+        if (o.status !== "delivered") {
+          openOrders++;
+          openPieces += (o.items || []).reduce((s, it) => s + (Number(it.qty) || 0), 0);
+        }
+      });
+
+      // Allocate payments to orders for clear Paid / Partial / Unpaid status:
+      // 1. Apply order-linked payments first, 2. Apply general pool FIFO oldest-first
+      const orderPaidMap = {};
+      orders.forEach((o) => { orderPaidMap[o.id] = 0; });
+
+      let pool = 0;
+      payments.forEach((p) => {
+        const amt = Number(p.amount) || 0;
+        if (p.orderId && orderPaidMap[p.orderId] !== undefined) {
+          const ord = orders.find((o) => o.id === p.orderId);
+          const cap = Math.max(0, (Number(ord.totalAmount) || 0) - orderPaidMap[p.orderId]);
+          const applied = Math.min(amt, cap);
+          orderPaidMap[p.orderId] += applied;
+          pool += (amt - applied);
+        } else {
+          pool += amt;
+        }
+      });
+
+      const chronoOrders = [...orders].sort((a, b) => {
+        const da = a.receivedDate || "";
+        const db2 = b.receivedDate || "";
+        if (da !== db2) return da.localeCompare(db2);
+        return (a.createdAtMs || 0) - (b.createdAtMs || 0);
+      });
+
+      chronoOrders.forEach((o) => {
+        if (pool <= 0) return;
+        const total = Number(o.totalAmount) || 0;
+        const need = Math.max(0, total - orderPaidMap[o.id]);
+        const apply = Math.min(pool, need);
+        orderPaidMap[o.id] += apply;
+        pool -= apply;
+      });
+
+      return { orders, payments, totalBilled, totalPaid, balance, openOrders, openPieces, orderPaidMap };
+    }
+
+    function getOrderPaymentStatus(order, paidAmount) {
+      const total = Number(order.totalAmount) || 0;
+      if (total === 0 || paidAmount >= total) return { key: "paid", label: "Paid", cls: "badge-green", remaining: 0 };
+      if (paidAmount > 0) return { key: "partial", label: `Partial (${fmtINR(paidAmount)} paid)`, cls: "badge-amber", remaining: total - paidAmount };
+      return { key: "unpaid", label: "Unpaid", cls: "badge-red", remaining: total };
+    }
+
+    // --- RENDERING ---
+    function switchView(view, shopId = null) {
+      state.currentView = view;
+      if (shopId !== null) state.activeShopId = shopId;
+
+      $("viewShops").classList.toggle("hidden", view !== "shops");
+      $("viewOrders").classList.toggle("hidden", view !== "orders");
+      $("viewShopDetail").classList.toggle("hidden", view !== "detail");
+      $("viewSettings").classList.toggle("hidden", view !== "settings");
+      $("backBtn").classList.toggle("hidden", view !== "detail");
+
+      document.querySelectorAll(".nav-btn").forEach((b) => {
+        const nav = b.dataset.nav;
+        const active = (view === nav) || (view === "detail" && nav === "shops");
+        b.classList.toggle("active", active);
+      });
+
+      if (view === "shops") $("topbarTitle").textContent = "Shop Ledger";
+      else if (view === "orders") $("topbarTitle").textContent = "Work Queue";
+      else if (view === "settings") $("topbarTitle").textContent = "Rates & Account";
+      else if (view === "detail") {
+        const sh = state.shops.find((s) => s.id === state.activeShopId);
+        $("topbarTitle").textContent = sh ? sh.name : "Shop Details";
+      }
+
+      render();
+      window.scrollTo(0, 0);
+    }
+
+    function render() {
+      if (!state.user) return;
+      renderShopsView();
+      renderAllOrdersView();
+      if (state.currentView === "detail") renderShopDetailView();
+    }
+
+    function renderShopsView() {
+      let grandPending = 0;
+      let grandOpenPcs = 0;
+      let grandOpenOrders = 0;
+
+      const enriched = state.shops.map((sh) => {
+        const m = computeShopMetrics(sh.id);
+        if (m.balance > 0) grandPending += m.balance;
+        grandOpenPcs += m.openPieces;
+        grandOpenOrders += m.openOrders;
+        return { shop: sh, m };
+      });
+
+      $("statPending").textContent = fmtINR(grandPending);
+      $("statShopsCount").textContent = `${state.shops.length} dealer ${state.shops.length === 1 ? "shop" : "shops"}`;
+      $("statInProgress").textContent = `${grandOpenPcs} pcs`;
+      $("statOrdersCount").textContent = `${grandOpenOrders} open ${grandOpenOrders === 1 ? "order" : "orders"}`;
+
+      const q = state.searchQuery.trim().toLowerCase();
+      const filtered = enriched.filter(({ shop, m }) => {
+        if (q) {
+          const hay = `${shop.name || ""} ${shop.location || ""} ${shop.phone || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        if (state.shopFilter === "dues" && m.balance <= 0) return false;
+        if (state.shopFilter === "working" && m.openOrders === 0) return false;
+        return true;
+      });
+
+      // Sort by highest pending balance first, then alphabetical
+      filtered.sort((a, b) => {
+        if (b.m.balance !== a.m.balance) return b.m.balance - a.m.balance;
+        return (a.shop.name || "").localeCompare(b.shop.name || "");
+      });
+
+      const list = $("shopsList");
+      if (state.shops.length === 0) {
+        list.innerHTML = `
+          <div class="empty-box">
+            <h3>Welcome to Your Private Ledger</h3>
+            <p>Add your first dealer work entry, or load a sample entry for Beauty Tailor (Nagra) to test how everything works.</p>
+            <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+              <button class="btn btn-primary btn-sm" id="emptyAddBtn">+ Add First Work</button>
+              <button class="btn btn-outline btn-sm" id="loadSampleBtn">Load Sample (Beauty Tailor)</button>
+            </div>
+          </div>
+        `;
+        $("emptyAddBtn").addEventListener("click", () => openOrderModal());
+        $("loadSampleBtn").addEventListener("click", loadSampleData);
+        return;
+      }
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="empty-box"><p style="margin:0;">No shops match your filter.</p></div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(({ shop, m }) => {
+        let rightHtml = "";
+        if (m.balance > 0) {
+          rightHtml = `<div class="shop-due text-red">${fmtINR(m.balance)}</div><div class="shop-due-label text-red">Pending</div>`;
+        } else if (m.balance < 0) {
+          rightHtml = `<div class="shop-due text-blue">${fmtINR(Math.abs(m.balance))}</div><div class="shop-due-label text-blue">Advance</div>`;
+        } else {
+          rightHtml = `<div class="shop-due text-green">₹0</div><div class="shop-due-label text-green">Settled</div>`;
+        }
+
+        const openBadge = m.openOrders > 0
+          ? `<span class="badge badge-amber">${m.openPieces} pcs working</span>`
+          : `<span class="badge badge-gray">${m.orders.length} orders</span>`;
+
+        return `
+          <div class="card shop-card" data-open-shop="${shop.id}">
+            <div style="min-width:0;">
+              <div class="shop-name">${esc(shop.name)}</div>
+              <div class="shop-meta">
+                ${shop.location ? `<span>${esc(shop.location)}</span><span>&bull;</span>` : ""}
+                ${openBadge}
+              </div>
+            </div>
+            <div class="shop-right">${rightHtml}</div>
+          </div>
+        `;
+      }).join("");
+
+      list.querySelectorAll("[data-open-shop]").forEach((el) => {
+        el.addEventListener("click", () => switchView("detail", el.dataset.openShop));
+      });
+    }
+
+    function renderOrderCard(order, paidAmt, showShopName = false) {
+      const st = getOrderPaymentStatus(order, paidAmt);
+      const isDel = order.status === "delivered";
+      const statusBadge = isDel
+        ? `<span class="badge badge-green">Delivered ${fmtDate(order.deliveredDate)}</span>`
+        : `<span class="badge badge-amber">In Progress</span>`;
+
+      const itemsHtml = (order.items || []).map((it) => {
+        const chakText = it.chak ? ` + Chak (${fmtINR(it.chakFee || state.chakFee)}/pc)` : "";
+        return `
+          <div class="item-row">
+            <div>
+              <span class="item-name">${it.qty} &times; ${esc(it.type)}</span>
+              <span class="item-sub">@ ${fmtINR(it.rate)}${chakText}</span>
+            </div>
+            <div style="font-weight:700;">${fmtINR(it.lineTotal)}</div>
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <div class="card">
+          <div class="order-head">
+            <div>
+              ${showShopName ? `<div style="font-weight:700; font-size:15px;">${esc(order.shopName)}${order.shopLocation ? ` <span style="font-weight:500; color:var(--text-muted);">(${esc(order.shopLocation)})</span>` : ""}</div>` : ""}
+              <div class="order-dates">Received: <strong>${fmtDate(order.receivedDate)}</strong></div>
+            </div>
+            <div style="display:flex; flex-direction:column; align-items:flex-end; gap:4px;">
+              ${statusBadge}
+              <span class="badge ${st.cls}">${st.label}</span>
+            </div>
+          </div>
+          <div class="item-list">${itemsHtml}</div>
+          ${order.notes ? `<div style="font-size:13px; color:var(--text-muted); margin-bottom:8px;">Note: ${esc(order.notes)}</div>` : ""}
+          <div class="order-foot">
+            <span style="font-size:13px; color:var(--text-muted);">Order Bill</span>
+            <strong style="font-size:17px;">${fmtINR(order.totalAmount)}</strong>
+          </div>
+          <div class="order-actions">
+            ${!isDel ? `<button class="btn btn-primary btn-sm" data-deliver-order="${order.id}">Mark Delivered</button>` : ""}
+            ${st.remaining > 0 ? `<button class="btn btn-green btn-sm" data-pay-order="${order.id}" data-pay-shop="${order.shopId}" data-pay-rem="${st.remaining}">Receive ${fmtINR(st.remaining)}</button>` : ""}
+            <button class="btn btn-soft btn-sm" data-edit-order="${order.id}">Edit</button>
+            <button class="btn btn-red btn-sm" data-del-order="${order.id}">Delete</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindOrderCardButtons(container) {
+      container.querySelectorAll("[data-deliver-order]").forEach((btn) => {
+        btn.addEventListener("click", () => openDeliverModal(btn.dataset.deliverOrder));
+      });
+      container.querySelectorAll("[data-pay-order]").forEach((btn) => {
+        btn.addEventListener("click", () => openPaymentModal(btn.dataset.payShop, btn.dataset.payOrder, Number(btn.dataset.payRem)));
+      });
+      container.querySelectorAll("[data-edit-order]").forEach((btn) => {
+        btn.addEventListener("click", () => openOrderModal(null, btn.dataset.editOrder));
+      });
+      container.querySelectorAll("[data-del-order]").forEach((btn) => {
+        btn.addEventListener("click", () => deleteOrder(btn.dataset.delOrder));
+      });
+    }
+
+    function renderAllOrdersView() {
+      // Precompute paid amounts per shop
+      const paidMap = {};
+      state.shops.forEach((sh) => {
+        const m = computeShopMetrics(sh.id);
+        Object.assign(paidMap, m.orderPaidMap);
+      });
+
+      const filtered = state.orders.filter((o) => {
+        if (state.orderFilter === "in_progress") return o.status !== "delivered";
+        if (state.orderFilter === "delivered") return o.status === "delivered";
+        if (state.orderFilter === "unpaid") {
+          const st = getOrderPaymentStatus(o, paidMap[o.id] || 0);
+          return st.key !== "paid";
+        }
+        return true;
+      });
+
+      const list = $("allOrdersList");
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="empty-box"><p style="margin:0;">No work entries in this tab.</p></div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map((o) => renderOrderCard(o, paidMap[o.id] || 0, true)).join("");
+      bindOrderCardButtons(list);
+    }
+
+    function renderShopDetailView() {
+      const shop = state.shops.find((s) => s.id === state.activeShopId);
+      if (!shop) {
+        switchView("shops");
+        return;
+      }
+      $("topbarTitle").textContent = shop.name;
+      const m = computeShopMetrics(shop.id);
+
+      const balColor = m.balance > 0 ? "#fca5a5" : (m.balance < 0 ? "#93c5fd" : "#6ee7b7");
+      const balLabel = m.balance > 0 ? "Pending Due" : (m.balance < 0 ? "Advance Credit" : "Settled");
+
+      $("shopDetailHeader").innerHTML = `
+        <div class="detail-banner">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+            <div>
+              <h2>${esc(shop.name)}</h2>
+              <div class="detail-loc">${esc(shop.location || "No location set")}${shop.phone ? ` &bull; ${esc(shop.phone)}` : ""}</div>
+            </div>
+            <button id="openEditShopBtn" class="btn btn-sm" style="background:rgba(255,255,255,0.14); color:#fff;">Edit</button>
+          </div>
+          <div class="detail-nums">
+            <div><span>Total Billed</span><strong>${fmtINR(m.totalBilled)}</strong></div>
+            <div><span>Total Paid</span><strong>${fmtINR(m.totalPaid)}</strong></div>
+            <div><span>${balLabel}</span><strong style="color:${balColor};">${fmtINR(Math.abs(m.balance))}</strong></div>
+          </div>
+        </div>
+      `;
+      $("openEditShopBtn").addEventListener("click", () => openEditShopModal(shop));
+
+      const isWork = state.detailTab === "work";
+      $("segWorkBtn").classList.toggle("active", isWork);
+      $("segPayBtn").classList.toggle("active", !isWork);
+      $("shopWorkList").classList.toggle("hidden", !isWork);
+      $("shopPayList").classList.toggle("hidden", isWork);
+
+      if (m.orders.length === 0) {
+        $("shopWorkList").innerHTML = `<div class="empty-box"><p style="margin:0;">No work recorded for ${esc(shop.name)} yet.</p></div>`;
+      } else {
+        $("shopWorkList").innerHTML = m.orders.map((o) => renderOrderCard(o, m.orderPaidMap[o.id] || 0, false)).join("");
+        bindOrderCardButtons($("shopWorkList"));
+      }
+
+      if (m.payments.length === 0) {
+        $("shopPayList").innerHTML = `<div class="empty-box"><p style="margin:0;">No payments recorded yet.</p></div>`;
+      } else {
+        $("shopPayList").innerHTML = m.payments.map((p) => `
+          <div class="card" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+            <div>
+              <div style="font-size:17px; font-weight:800; color:var(--green);">+ ${fmtINR(p.amount)}</div>
+              <div style="font-size:13px; color:var(--text-muted);">${fmtDate(p.date)}${p.note ? ` &bull; ${esc(p.note)}` : ""}</div>
+            </div>
+            <button class="btn btn-red btn-sm" data-del-pay="${p.id}">Delete</button>
+          </div>
+        `).join("");
+        $("shopPayList").querySelectorAll("[data-del-pay]").forEach((btn) => {
+          btn.addEventListener("click", () => deletePayment(btn.dataset.delPay));
+        });
+      }
+    }
+
+    // --- ORDER MODAL & ITEM LINES ---
+    function openOrderModal(preselectShopId = null, editOrderId = null) {
+      const sel = $("orderShopSelect");
+      const editOrder = editOrderId ? state.orders.find((o) => o.id === editOrderId) : null;
+
+      $("orderModalTitle").textContent = editOrder ? "Edit Work Entry" : "New Work Entry";
+      $("editOrderId").value = editOrder ? editOrder.id : "";
+
+      let opts = `<option value="__new__">+ Add New Dealer Shop</option>`;
+      state.shops.forEach((s) => {
+        const loc = s.location ? ` (${s.location})` : "";
+        opts += `<option value="${s.id}">${esc(s.name + loc)}</option>`;
+      });
+      sel.innerHTML = opts;
+
+      const targetShop = editOrder ? editOrder.shopId : (preselectShopId || (state.shops[0]?.id || "__new__"));
+      sel.value = targetShop;
+      toggleNewShopFields();
+
+      $("newShopName").value = "";
+      $("newShopLoc").value = "";
+      $("newShopPhone").value = "";
+
+      $("orderRecDate").value = editOrder ? (editOrder.receivedDate || todayISO()) : todayISO();
+      $("orderDelDate").value = editOrder ? (editOrder.deliveredDate || "") : "";
+      $("orderNote").value = editOrder ? (editOrder.notes || "") : "";
+
+      // Advance payment section only for new orders
+      $("advanceSection").classList.toggle("hidden", !!editOrder);
+      setPayMode("unpaid");
+      $("advanceAmountInput").value = "";
+
+      const container = $("orderItemsContainer");
+      container.innerHTML = "";
+      if (editOrder && editOrder.items?.length) {
+        editOrder.items.forEach((it) => addItemLine(it));
+      } else {
+        addItemLine({ type: "Coat", qty: 1, rate: state.rates["Coat"] ?? 1300, chak: false });
+      }
+      recalcOrderTotal();
+      $("orderModal").classList.remove("hidden");
+    }
+
+    function toggleNewShopFields() {
+      const isNew = $("orderShopSelect").value === "__new__";
+      $("newShopFields").classList.toggle("hidden", !isNew);
+      $("newShopName").required = isNew;
+    }
+    $("orderShopSelect").addEventListener("change", toggleNewShopFields);
+
+    function addItemLine(preset = {}) {
+      const container = $("orderItemsContainer");
+      const garmentNames = Object.keys(state.rates);
+      const selectedType = preset.type || garmentNames[0] || "Coat";
+      const rateVal = preset.rate !== undefined ? preset.rate : (state.rates[selectedType] ?? 500);
+      const qtyVal = preset.qty || 1;
+      const chakVal = !!preset.chak;
+
+      const div = document.createElement("div");
+      div.className = "line-box item-line";
+      const optionsHtml = garmentNames.map((g) => `<option value="${esc(g)}" ${g === selectedType ? "selected" : ""}>${esc(g)}</option>`).join("")
+        + (!garmentNames.includes(selectedType) ? `<option value="${esc(selectedType)}" selected>${esc(selectedType)}</option>` : "")
+        + `<option value="__custom__">Other / Custom...</option>`;
+
+      div.innerHTML = `
+        <div class="line-top">
+          <select class="il-type">${optionsHtml}</select>
+          <button type="button" class="icon-btn il-remove" title="Remove">&times;</button>
+        </div>
+        <input type="text" class="il-custom hidden" placeholder="Type garment name..." style="margin-bottom:8px;" />
+        <div class="line-grid">
+          <div>
+            <label style="display:block;font-size:11px;font-weight:600;color:var(--text-muted);margin-bottom:3px;">QTY</label>
+            <input type="number" class="il-qty" min="1" step="1" value="${qtyVal}" required />
+          </div>
+          <div>
+            <label style="display:block;font-size:11px;font-weight:600;color:var(--text-muted);margin-bottom:3px;">RATE (₹ / PC)</label>
+            <input type="number" class="il-rate" min="0" step="10" value="${rateVal}" required />
+          </div>
+        </div>
+        <div class="chak-row">
+          <label class="chak-toggle">
+            <input type="checkbox" class="il-chak" ${chakVal ? "checked" : ""} />
+            <span>Chak (+${fmtINR(state.chakFee)}/pc)</span>
+          </label>
+          <span class="il-sub" style="font-weight:800;">₹0</span>
+        </div>
+      `;
+
+      const typeSel = div.querySelector(".il-type");
+      const customInp = div.querySelector(".il-custom");
+      const qtyInp = div.querySelector(".il-qty");
+      const rateInp = div.querySelector(".il-rate");
+      const chakInp = div.querySelector(".il-chak");
+
+      typeSel.addEventListener("change", () => {
+        if (typeSel.value === "__custom__") {
+          customInp.classList.remove("hidden");
+          customInp.required = true;
+          customInp.focus();
+        } else {
+          customInp.classList.add("hidden");
+          customInp.required = false;
+          if (state.rates[typeSel.value] !== undefined) {
+            rateInp.value = state.rates[typeSel.value];
+          }
+        }
+        recalcOrderTotal();
+      });
+
+      [qtyInp, rateInp].forEach((el) => el.addEventListener("input", recalcOrderTotal));
+      chakInp.addEventListener("change", recalcOrderTotal);
+      div.querySelector(".il-remove").addEventListener("click", () => {
+        if (container.querySelectorAll(".item-line").length > 1) {
+          div.remove();
+          recalcOrderTotal();
+        }
+      });
+
+      container.appendChild(div);
+      recalcOrderTotal();
+    }
+
+    function readOrderItems() {
+      const lines = [...document.querySelectorAll("#orderItemsContainer .item-line")];
+      return lines.map((div) => {
+        const typeSel = div.querySelector(".il-type").value;
+        const type = typeSel === "__custom__" ? (div.querySelector(".il-custom").value.trim() || "Custom") : typeSel;
+        const qty = Math.max(1, parseInt(div.querySelector(".il-qty").value, 10) || 1);
+        const rate = Math.max(0, Number(div.querySelector(".il-rate").value) || 0);
+        const chak = div.querySelector(".il-chak").checked;
+        const chakFee = chak ? state.chakFee : 0;
+        const lineTotal = qty * (rate + chakFee);
+        div.querySelector(".il-sub").textContent = fmtINR(lineTotal);
+        return { type, qty, rate, chak, chakFee, lineTotal };
+      });
+    }
+
+    function recalcOrderTotal() {
+      const items = readOrderItems();
+      const total = items.reduce((s, it) => s + it.lineTotal, 0);
+      const pcs = items.reduce((s, it) => s + it.qty, 0);
+      $("orderTotalDisplay").textContent = fmtINR(total);
+      $("orderPcsSummary").textContent = `${pcs} ${pcs === 1 ? "piece" : "pieces"}`;
+      return total;
+    }
+
+    function setPayMode(mode) {
+      state.payMode = mode;
+      document.querySelectorAll("[data-paymode]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.paymode === mode);
+      });
+      $("advanceAmountWrap").classList.toggle("hidden", mode !== "partial");
+      if (mode === "partial") $("advanceAmountInput").focus();
+    }
+
+    document.querySelectorAll("[data-paymode]").forEach((b) => {
+      b.addEventListener("click", () => setPayMode(b.dataset.paymode));
+    });
+    $("addItemLineBtn").addEventListener("click", () => addItemLine({ type: "Kurta", qty: 1, rate: state.rates["Kurta"] ?? 400, chak: false }));
+
+    $("orderForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = $("saveOrderBtn");
+      btn.disabled = true;
+      btn.textContent = "Saving...";
+      try {
+        let shopId = $("orderShopSelect").value;
+        let shopName = "";
+        let shopLocation = "";
+
+        if (shopId === "__new__") {
+          shopName = $("newShopName").value.trim();
+          shopLocation = $("newShopLoc").value.trim();
+          const phone = $("newShopPhone").value.trim();
+          if (!shopName) {
+            showToast("Please enter a shop name.");
+            return;
+          }
+          const shopRef = await addDoc(collection(db, "shops"), {
+            name: shopName,
+            location: shopLocation,
+            phone,
+            createdAt: serverTimestamp(),
+            createdAtMs: Date.now()
+          });
+          shopId = shopRef.id;
+        } else {
+          const found = state.shops.find((s) => s.id === shopId);
+          shopName = found?.name || "";
+          shopLocation = found?.location || "";
+        }
+
+        const items = readOrderItems();
+        const totalAmount = items.reduce((s, it) => s + it.lineTotal, 0);
+        const receivedDate = $("orderRecDate").value || todayISO();
+        const deliveredDate = $("orderDelDate").value || "";
+        const status = deliveredDate ? "delivered" : "in_progress";
+        const notes = $("orderNote").value.trim();
+
+        const editId = $("editOrderId").value;
+        if (editId) {
+          await updateDoc(doc(db, "orders", editId), {
+            shopId, shopName, shopLocation,
+            receivedDate, deliveredDate, status,
+            items, totalAmount, notes
+          });
+          showToast("Work entry updated");
+        } else {
+          const orderRef = await addDoc(collection(db, "orders"), {
+            shopId, shopName, shopLocation,
+            receivedDate, deliveredDate, status,
+            items, totalAmount, notes,
+            createdAt: serverTimestamp(),
+            createdAtMs: Date.now()
+          });
+
+          let paidNow = 0;
+          if (state.payMode === "full") paidNow = totalAmount;
+          else if (state.payMode === "partial") paidNow = Math.max(0, Number($("advanceAmountInput").value) || 0);
+
+          if (paidNow > 0) {
+            await addDoc(collection(db, "payments"), {
+              shopId,
+              orderId: orderRef.id,
+              amount: paidNow,
+              date: receivedDate,
+              note: state.payMode === "full" ? "Paid in full with order" : "Advance with order",
+              createdAt: serverTimestamp(),
+              createdAtMs: Date.now()
+            });
+          }
+          showToast("Work entry saved");
+        }
+
+        closeModal("orderModal");
+      } catch (err) {
+        console.error(err);
+        showToast("Failed to save: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Save Work Entry";
+      }
+    });
+
+    // --- DELIVER MODAL ---
+    function openDeliverModal(orderId) {
+      $("deliverOrderId").value = orderId;
+      $("deliverDateInput").value = todayISO();
+      $("deliverPayNow").value = "";
+      $("deliverModal").classList.remove("hidden");
+    }
+
+    $("deliverForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const orderId = $("deliverOrderId").value;
+      const delDate = $("deliverDateInput").value || todayISO();
+      const payNow = Math.max(0, Number($("deliverPayNow").value) || 0);
+      const order = state.orders.find((o) => o.id === orderId);
+      if (!order) return;
+
+      try {
+        await updateDoc(doc(db, "orders", orderId), {
+          status: "delivered",
+          deliveredDate: delDate
+        });
+        if (payNow > 0) {
+          await addDoc(collection(db, "payments"), {
+            shopId: order.shopId,
+            orderId: order.id,
+            amount: payNow,
+            date: delDate,
+            note: "Paid on delivery",
+            createdAt: serverTimestamp(),
+            createdAtMs: Date.now()
+          });
+        }
+        closeModal("deliverModal");
+        showToast("Marked as delivered");
+      } catch (err) {
+        showToast("Error: " + err.message);
+      }
+    });
+
+    // --- PAYMENT MODAL ---
+    function openPaymentModal(shopId, orderId = "", suggestedAmt = 0) {
+      const shop = state.shops.find((s) => s.id === shopId);
+      if (!shop) return;
+      const m = computeShopMetrics(shopId);
+      $("payShopId").value = shopId;
+      $("payOrderId").value = orderId || "";
+      $("payShopSummary").innerHTML = `<strong>${esc(shop.name)}</strong> &bull; Current Pending: <strong class="text-red">${fmtINR(Math.max(0, m.balance))}</strong>`;
+      $("payAmount").value = suggestedAmt > 0 ? suggestedAmt : (m.balance > 0 ? m.balance : "");
+      $("payDate").value = todayISO();
+      $("payNote").value = "";
+      $("paymentModal").classList.remove("hidden");
+    }
+
+    $("paymentForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const shopId = $("payShopId").value;
+      const orderId = $("payOrderId").value || null;
+      const amount = Number($("payAmount").value) || 0;
+      const date = $("payDate").value || todayISO();
+      const note = $("payNote").value.trim();
+      if (amount <= 0) return;
+
+      const btn = $("savePaymentBtn");
+      btn.disabled = true;
+      try {
+        await addDoc(collection(db, "payments"), {
+          shopId, orderId, amount, date, note,
+          createdAt: serverTimestamp(),
+          createdAtMs: Date.now()
+        });
+        closeModal("paymentModal");
+        showToast(`Payment of ${fmtINR(amount)} saved`);
+      } catch (err) {
+        showToast("Error: " + err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    async function deleteOrder(orderId) {
+      if (!confirm("Delete this work entry permanently?")) return;
+      try {
+        await deleteDoc(doc(db, "orders", orderId));
+        showToast("Work entry deleted");
+      } catch (err) {
+        showToast("Error: " + err.message);
+      }
+    }
+
+    async function deletePayment(payId) {
+      if (!confirm("Delete this payment record?")) return;
+      try {
+        await deleteDoc(doc(db, "payments", payId));
+        showToast("Payment deleted");
+      } catch (err) {
+        showToast("Error: " + err.message);
+      }
+    }
+
+    // --- EDIT SHOP MODAL ---
+    function openEditShopModal(shop) {
+      $("editShopId").value = shop.id;
+      $("editShopNameInput").value = shop.name || "";
+      $("editShopLocInput").value = shop.location || "";
+      $("editShopPhoneInput").value = shop.phone || "";
+      $("editShopModal").classList.remove("hidden");
+    }
+
+    $("editShopForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = $("editShopId").value;
+      const name = $("editShopNameInput").value.trim();
+      const location = $("editShopLocInput").value.trim();
+      const phone = $("editShopPhoneInput").value.trim();
+      if (!name) return;
+      try {
+        await updateDoc(doc(db, "shops", id), { name, location, phone });
+        // Also update cached shopName on orders for clean Work Queue labels
+        const relOrders = state.orders.filter((o) => o.shopId === id);
+        await Promise.all(relOrders.map((o) => updateDoc(doc(db, "orders", o.id), { shopName: name, shopLocation: location })));
+        closeModal("editShopModal");
+        showToast("Shop updated");
+      } catch (err) {
+        showToast("Error: " + err.message);
+      }
+    });
+
+    $("deleteShopBtn").addEventListener("click", async () => {
+      const id = $("editShopId").value;
+      if (!confirm("Delete this shop along with ALL its work and payment history?")) return;
+      try {
+        const relOrders = state.orders.filter((o) => o.shopId === id);
+        const relPays = state.payments.filter((p) => p.shopId === id);
+        await Promise.all([
+          ...relOrders.map((o) => deleteDoc(doc(db, "orders", o.id))),
+          ...relPays.map((p) => deleteDoc(doc(db, "payments", p.id))),
+          deleteDoc(doc(db, "shops", id))
+        ]);
+        closeModal("editShopModal");
+        switchView("shops");
+        showToast("Shop deleted");
+      } catch (err) {
+        showToast("Error: " + err.message);
+      }
+    });
+
+    // --- WHATSAPP STATEMENT ---
+    function shareWhatsAppStatement() {
+      const shop = state.shops.find((s) => s.id === state.activeShopId);
+      if (!shop) return;
+      const m = computeShopMetrics(shop.id);
+      const lines = [
+        `*Statement — ${shop.name}${shop.location ? ` (${shop.location})` : ""}*`,
+        `Date: ${fmtDate(todayISO())}`,
+        ``,
+        `Total Billed: ${fmtINR(m.totalBilled)}`,
+        `Total Paid: ${fmtINR(m.totalPaid)}`,
+        m.balance > 0 ? `*Pending Balance: ${fmtINR(m.balance)}*` : `*Status: Settled (${fmtINR(Math.abs(m.balance))})*`
+      ];
+
+      const recent = m.orders.slice(0, 6);
+      if (recent.length) {
+        lines.push("", "*Recent Work:*");
+        recent.forEach((o) => {
+          const desc = (o.items || []).map((i) => `${i.qty} ${i.type}${i.chak ? " (Chak)" : ""}`).join(", ");
+          const del = o.status === "delivered" ? `Del: ${fmtDate(o.deliveredDate)}` : "In Progress";
+          lines.push(`• ${fmtDate(o.receivedDate)}: ${desc} — ${fmtINR(o.totalAmount)} [${del}]`);
+        });
+      }
+
+      const text = lines.join("\n");
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+      const phone = (shop.phone || "").replace(/\D/g, "");
+      const waUrl = phone.length >= 10
+        ? `https://wa.me/${phone.length === 10 ? "91" + phone : phone}?text=${encodeURIComponent(text)}`
+        : `https://wa.me/?text=${encodeURIComponent(text)}`;
+      showToast("Statement copied — opening WhatsApp...");
+      window.open(waUrl, "_blank");
+    }
+
+    // --- SAMPLE DATA ---
+    async function loadSampleData() {
+      try {
+        const shopRef = await addDoc(collection(db, "shops"), {
+          name: "Beauty Tailor",
+          location: "Nagra",
+          phone: "",
+          createdAt: serverTimestamp(),
+          createdAtMs: Date.now()
+        });
+        const items = [
+          { type: "Coat", qty: 2, rate: 1300, chak: true, chakFee: 50, lineTotal: 2700 },
+          { type: "Kurta", qty: 2, rate: 400, chak: false, chakFee: 0, lineTotal: 800 },
+          { type: "Waistcoat", qty: 1, rate: 510, chak: false, chakFee: 0, lineTotal: 510 }
+        ];
+        const ordRef = await addDoc(collection(db, "orders"), {
+          shopId: shopRef.id,
+          shopName: "Beauty Tailor",
+          shopLocation: "Nagra",
+          receivedDate: todayISO(),
+          deliveredDate: "",
+          status: "in_progress",
+          items,
+          totalAmount: 4010,
+          notes: "2 coats with side chak",
+          createdAt: serverTimestamp(),
+          createdAtMs: Date.now()
+        });
+        await addDoc(collection(db, "payments"), {
+          shopId: shopRef.id,
+          orderId: ordRef.id,
+          amount: 1500,
+          date: todayISO(),
+          note: "Same-day advance",
+          createdAt: serverTimestamp(),
+          createdAtMs: Date.now()
+        });
+        showToast("Sample added for Beauty Tailor");
+      } catch (err) {
+        showToast("Error: " + err.message);
+      }
+    }
+
+    // --- RATE CARD & EXPORTS ---
+    function renderRatesEditor() {
+      $("chakFeeInput").value = state.chakFee;
+      const box = $("ratesEditor");
+      box.innerHTML = "";
+      Object.entries(state.rates).forEach(([name, price]) => {
+        appendRateRow(name, price);
+      });
+    }
+
+    function appendRateRow(name = "", price = 500) {
+      const row = document.createElement("div");
+      row.className = "rate-row";
+      row.innerHTML = `
+        <input type="text" class="rr-name" value="${esc(name)}" placeholder="Garment name" />
+        <input type="number" class="rr-price" value="${price}" min="0" step="10" placeholder="₹ Rate" />
+        <button type="button" class="icon-btn rr-del">&times;</button>
+      `;
+      row.querySelector(".rr-del").addEventListener("click", () => row.remove());
+      $("ratesEditor").appendChild(row);
+    }
+
+    $("addRateRowBtn").addEventListener("click", () => appendRateRow("", 500));
+
+    $("saveRatesBtn").addEventListener("click", async () => {
+      const newRates = {};
+      document.querySelectorAll("#ratesEditor .rate-row").forEach((r) => {
+        const k = r.querySelector(".rr-name").value.trim();
+        const v = Math.max(0, Number(r.querySelector(".rr-price").value) || 0);
+        if (k) newRates[k] = v;
+      });
+      const chakFee = Math.max(0, Number($("chakFeeInput").value) || 0);
+      try {
+        await setDoc(doc(db, "settings", "rateCard"), { rates: newRates, chakFee, updatedAt: serverTimestamp() });
+        state.rates = newRates;
+        state.chakFee = chakFee;
+        showToast("Rate card saved across all devices");
+      } catch (err) {
+        showToast("Error: " + err.message);
+      }
+    });
+
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    $("exportCsvBtn").addEventListener("click", () => {
+      const rows = [["Shop Name","Location","Received Date","Delivered Date","Status","Items","Order Total (INR)","Notes"]];
+      state.orders.forEach((o) => {
+        const itemsStr = (o.items || []).map((i) => `${i.qty}x ${i.type}${i.chak ? " (Chak)" : ""} @${i.rate}`).join("; ");
+        rows.push([
+          o.shopName || "",
+          o.shopLocation || "",
+          o.receivedDate || "",
+          o.deliveredDate || "",
+          o.status || "",
+          itemsStr,
+          o.totalAmount || 0,
+          o.notes || ""
+        ]);
+      });
+      const csv = rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n");
+      downloadFile(`shop-ledger-${todayISO()}.csv`, csv, "text/csv;charset=utf-8;");
+      showToast("CSV downloaded");
+    });
+
+    $("exportJsonBtn").addEventListener("click", () => {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        rates: state.rates,
+        chakFee: state.chakFee,
+        shops: state.shops,
+        orders: state.orders,
+        payments: state.payments
+      };
+      downloadFile(`shop-ledger-backup-${todayISO()}.json`, JSON.stringify(payload, null, 2), "application/json");
+      showToast("JSON backup downloaded");
+    });
+
+    // --- UI EVENT BINDINGS ---
+    function closeModal(id) { $(id).classList.add("hidden"); }
+
+    document.querySelectorAll("[data-close]").forEach((btn) => {
+      btn.addEventListener("click", () => closeModal(btn.dataset.close));
+    });
+    document.querySelectorAll(".modal-backdrop").forEach((bg) => {
+      bg.addEventListener("click", (e) => {
+        if (e.target === bg) bg.classList.add("hidden");
+      });
+    });
+
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchView(btn.dataset.nav));
+    });
+    $("backBtn").addEventListener("click", () => switchView("shops"));
+    $("fabNewWork").addEventListener("click", () => openOrderModal(state.currentView === "detail" ? state.activeShopId : null));
+
+    $("detailNewWorkBtn").addEventListener("click", () => openOrderModal(state.activeShopId));
+    $("detailPayBtn").addEventListener("click", () => openPaymentModal(state.activeShopId));
+    $("detailWaBtn").addEventListener("click", shareWhatsAppStatement);
+
+    $("segWorkBtn").addEventListener("click", () => { state.detailTab = "work"; renderShopDetailView(); });
+    $("segPayBtn").addEventListener("click", () => { state.detailTab = "payments"; renderShopDetailView(); });
+
+    $("shopSearch").addEventListener("input", (e) => {
+      state.searchQuery = e.target.value;
+      renderShopsView();
+    });
+
+    document.querySelectorAll("[data-shop-filter]").forEach((c) => {
+      c.addEventListener("click", () => {
+        state.shopFilter = c.dataset.shopFilter;
+        document.querySelectorAll("[data-shop-filter]").forEach((x) => x.classList.toggle("active", x === c));
+        renderShopsView();
+      });
+    });
+
+    document.querySelectorAll("[data-order-filter]").forEach((c) => {
+      c.addEventListener("click", () => {
+        state.orderFilter = c.dataset.orderFilter;
+        document.querySelectorAll("[data-order-filter]").forEach((x) => x.classList.toggle("active", x === c));
+        renderAllOrdersView();
+      });
+    });
+
+    renderRatesEditor();
+  </script>
+</body>
+</html>
