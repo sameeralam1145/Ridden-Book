@@ -3,13 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Shop Ledger" />
   <meta name="theme-color" content="#0f172a" />
   <title>Shop Ledger — Private Dealer Khata</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Cpath d='M18 18h28v6H18zm0 11h28v4H18zm0 9h18v4H18zm0 9h14v4H18z' fill='%23ffffff'/%3E%3Ccircle cx='44' cy='45' r='8' fill='%2310b981'/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%230f172a'/%3E%3Cpath d='M48 52h84v16H48zm0 32h84v12H48zm0 26h54v12H48zm0 26h42v12H48z' fill='%23ffffff'/%3E%3Ccircle cx='124' cy='128' r='22' fill='%2310b981'/%3E%3C/svg%3E" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
   <style>
     :root {
       --bg: #f8fafc;
@@ -634,6 +636,15 @@
     </header>
 
     <main class="content">
+      <!-- One-Tap PWA Install Banner (appears automatically on Android Chrome) -->
+      <div id="installBanner" class="card hidden" style="display:flex; align-items:center; justify-content:space-between; gap:12px; background:#0f172a; color:#fff; border-color:#0f172a;">
+        <div>
+          <div style="font-weight:700; font-size:15px;">Install Shop Ledger App</div>
+          <div style="font-size:12px; opacity:0.8;">Full-screen app icon, no browser bar</div>
+        </div>
+        <button id="installAppBtn" class="btn btn-green btn-sm" style="flex-shrink:0;">Install</button>
+      </div>
+
       <!-- Permission / Error Notice -->
       <div id="dbErrorBox" class="error-box hidden"></div>
 
@@ -2087,6 +2098,43 @@
     });
 
     renderRatesEditor();
+
+    // --- PWA SERVICE WORKER & ONE-TAP INSTALL ---
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch((err) => {
+          console.warn("Service worker registration failed:", err);
+        });
+      });
+    }
+
+    let deferredInstallPrompt = null;
+    const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (!isStandalone) {
+        $("installBanner").classList.remove("hidden");
+      }
+    });
+
+    $("installAppBtn").addEventListener("click", async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      const choice = await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      $("installBanner").classList.add("hidden");
+      if (choice && choice.outcome === "accepted") {
+        showToast("Installing Shop Ledger app...");
+      }
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      $("installBanner").classList.add("hidden");
+      showToast("Shop Ledger installed!");
+    });
   </script>
 </body>
 </html>
