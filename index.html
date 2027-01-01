@@ -645,10 +645,16 @@
       gap: 8px;
       margin-bottom: 8px;
     }
-    .chak-row {
+    .addon-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .addon-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -661,8 +667,44 @@
       align-items: center;
       gap: 8px;
       cursor: pointer;
+      width: 100%;
     }
-    .chak-toggle input { width: 18px; height: 18px; accent-color: var(--primary); }
+    .chak-toggle input { width: 18px; height: 18px; accent-color: var(--primary); flex-shrink: 0; }
+    .custom-fields {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 9px 10px;
+      display: grid;
+      grid-template-columns: 118px 1fr;
+      gap: 8px;
+    }
+    .custom-fields label {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 3px;
+      letter-spacing: 0.03em;
+    }
+    .custom-fields input {
+      font-size: 14px;
+      padding: 8px 10px;
+    }
+    .line-subtotal-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .line-subtotal-row span:first-child {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
 
     .total-bar {
       background: var(--primary);
@@ -728,7 +770,7 @@
   <!-- Loading Splash -->
   <div id="loadingScreen" class="auth-screen">
     <div class="splash-wrap">
-      <svg class="brand-mark" width="38" height="52" viewBox="0 0 508 714" fill="#000000" aria-hidden="true">
+      <svg class="brand-mark" width="26" height="36" viewBox="0 0 508 714" fill="#000000" aria-hidden="true">
         <path d="M26 0H482Q508 0 508 26V280Q508 296 492 308L439 343Q421 361 439 379L492 414Q508 426 508 442V680Q508 726 468 705L278 582Q254 560 230 582L40 705Q0 726 0 680V26Q0 0 26 0Z" />
       </svg>
       <div style="font-size:22px; font-weight:800; letter-spacing:-0.02em;">Ridden Book</div>
@@ -740,7 +782,7 @@
   <div id="authScreen" class="auth-screen hidden">
     <div class="auth-card">
       <div class="auth-badge">
-        <svg class="brand-mark" width="30" height="41" viewBox="0 0 508 714" fill="#000000" aria-hidden="true">
+        <svg class="brand-mark" width="20" height="28" viewBox="0 0 508 714" fill="#000000" aria-hidden="true">
           <path d="M26 0H482Q508 0 508 26V280Q508 296 492 308L439 343Q421 361 439 379L492 414Q508 426 508 442V680Q508 726 468 705L278 582Q254 560 230 582L40 705Q0 726 0 680V26Q0 0 26 0Z" />
         </svg>
       </div>
@@ -767,7 +809,7 @@
       <div class="topbar-inner">
         <div class="topbar-left">
           <button id="backBtn" class="icon-btn hidden" aria-label="Back">&larr;</button>
-          <svg id="headerLogo" class="brand-mark" width="16" height="22" viewBox="0 0 508 714" fill="#000000" aria-hidden="true">
+          <svg id="headerLogo" class="brand-mark" width="12" height="17" viewBox="0 0 508 714" fill="#000000" aria-hidden="true">
             <path d="M26 0H482Q508 0 508 26V280Q508 296 492 308L439 343Q421 361 439 379L492 414Q508 426 508 442V680Q508 726 468 705L278 582Q254 560 230 582L40 705Q0 726 0 680V26Q0 0 26 0Z" />
           </svg>
           <div id="topbarTitle" class="topbar-title">Ridden Book</div>
@@ -856,7 +898,7 @@
             Auto-fills when creating work. You can always adjust rates on any individual order for market changes.
           </p>
           <div class="field">
-            <label for="chakFeeInput">Chak Extra Charge (₹ per piece)</label>
+            <label for="chakFeeInput">Chak Extra Charge (₹ / pc — Coat &amp; Waistcoat only)</label>
             <input type="number" id="chakFeeInput" min="0" step="10" />
           </div>
           <div id="ratesEditor"></div>
@@ -1531,12 +1573,21 @@
         : `<span class="badge badge-amber">In Progress</span>`;
 
       const itemsHtml = (order.items || []).map((it) => {
-        const chakText = it.chak ? ` + Chak (${fmtINR(it.chakFee || state.chakFee)}/pc)` : "";
+        const extras = [];
+        if (it.chak) extras.push(`+ Chak (${fmtINR(it.chakFee || state.chakFee)}/pc)`);
+        const cFee = Number(it.customFee) || 0;
+        const cNote = (it.customNote || "").trim();
+        if (cFee > 0) {
+          extras.push(`+ Custom (${fmtINR(cFee)}/pc)${cNote ? ` · ${esc(cNote)}` : ""}`);
+        } else if (cNote) {
+          extras.push(`Custom: ${esc(cNote)}`);
+        }
+        const extrasText = extras.length ? " " + extras.join(" ") : "";
         return `
           <div class="item-row">
             <div>
               <span class="item-name">${it.qty} &times; ${esc(it.type)}</span>
-              <span class="item-sub">@ ${fmtINR(it.rate)}${chakText}</span>
+              <span class="item-sub">@ ${fmtINR(it.rate)}${extrasText}</span>
             </div>
             <div style="font-weight:700;">${fmtINR(it.lineTotal)}</div>
           </div>
@@ -1725,13 +1776,22 @@
     }
     $("orderShopSelect").addEventListener("change", toggleNewShopFields);
 
+    function supportsChak(garmentType) {
+      const norm = String(garmentType || "").trim().toLowerCase().replace(/[\s_-]+/g, "");
+      return norm === "coat" || norm === "waistcoat" || norm === "westcoat";
+    }
+
     function addItemLine(preset = {}) {
       const container = $("orderItemsContainer");
       const garmentNames = Object.keys(state.rates);
       const selectedType = preset.type || garmentNames[0] || "Coat";
       const rateVal = preset.rate !== undefined ? preset.rate : (state.rates[selectedType] ?? 500);
       const qtyVal = preset.qty || 1;
-      const chakVal = !!preset.chak;
+      const canChak = supportsChak(selectedType);
+      const chakVal = canChak && !!preset.chak;
+      const customFeeVal = Number(preset.customFee) > 0 ? Number(preset.customFee) : "";
+      const customNoteVal = preset.customNote || "";
+      const customChecked = (Number(preset.customFee) > 0) || !!customNoteVal;
 
       const div = document.createElement("div");
       div.className = "line-box item-line";
@@ -1755,11 +1815,32 @@
             <input type="number" class="il-rate" min="0" step="10" value="${rateVal}" required />
           </div>
         </div>
-        <div class="chak-row">
-          <label class="chak-toggle">
-            <input type="checkbox" class="il-chak" ${chakVal ? "checked" : ""} />
-            <span>Chak (+${fmtINR(state.chakFee)}/pc)</span>
-          </label>
+        <div class="addon-stack">
+          <div class="addon-row il-chak-wrap ${canChak ? "" : "hidden"}">
+            <label class="chak-toggle">
+              <input type="checkbox" class="il-chak" ${chakVal ? "checked" : ""} />
+              <span>Chak (+${fmtINR(state.chakFee)}/pc)</span>
+            </label>
+          </div>
+          <div class="addon-row">
+            <label class="chak-toggle">
+              <input type="checkbox" class="il-custom-on" ${customChecked ? "checked" : ""} />
+              <span>Customization Charge</span>
+            </label>
+          </div>
+          <div class="custom-fields il-custom-fields ${customChecked ? "" : "hidden"}">
+            <div>
+              <label>Charge (₹ / pc)</label>
+              <input type="number" class="il-custom-fee" min="0" step="10" value="${customFeeVal}" placeholder="e.g. 100" />
+            </div>
+            <div>
+              <label>Details (optional)</label>
+              <input type="text" class="il-custom-note" value="${esc(customNoteVal)}" placeholder="Piping, pocket, etc." />
+            </div>
+          </div>
+        </div>
+        <div class="line-subtotal-row">
+          <span>Item Subtotal</span>
           <span class="il-sub" style="font-weight:800;">₹0</span>
         </div>
       `;
@@ -1768,7 +1849,18 @@
       const customInp = div.querySelector(".il-custom");
       const qtyInp = div.querySelector(".il-qty");
       const rateInp = div.querySelector(".il-rate");
+      const chakWrap = div.querySelector(".il-chak-wrap");
       const chakInp = div.querySelector(".il-chak");
+      const customOnInp = div.querySelector(".il-custom-on");
+      const customFields = div.querySelector(".il-custom-fields");
+      const customFeeInp = div.querySelector(".il-custom-fee");
+
+      function syncChakVisibility() {
+        const activeType = typeSel.value === "__custom__" ? customInp.value.trim() : typeSel.value;
+        const allowed = supportsChak(activeType);
+        chakWrap.classList.toggle("hidden", !allowed);
+        if (!allowed) chakInp.checked = false;
+      }
 
       typeSel.addEventListener("change", () => {
         if (typeSel.value === "__custom__") {
@@ -1782,10 +1874,25 @@
             rateInp.value = state.rates[typeSel.value];
           }
         }
+        syncChakVisibility();
         recalcOrderTotal();
       });
 
-      [qtyInp, rateInp].forEach((el) => el.addEventListener("input", recalcOrderTotal));
+      customInp.addEventListener("input", () => {
+        syncChakVisibility();
+        recalcOrderTotal();
+      });
+
+      customOnInp.addEventListener("change", () => {
+        const on = customOnInp.checked;
+        customFields.classList.toggle("hidden", !on);
+        if (on && !customFeeInp.value) {
+          customFeeInp.focus();
+        }
+        recalcOrderTotal();
+      });
+
+      [qtyInp, rateInp, customFeeInp].forEach((el) => el.addEventListener("input", recalcOrderTotal));
       chakInp.addEventListener("change", recalcOrderTotal);
       div.querySelector(".il-remove").addEventListener("click", () => {
         if (container.querySelectorAll(".item-line").length > 1) {
@@ -1795,6 +1902,7 @@
       });
 
       container.appendChild(div);
+      syncChakVisibility();
       recalcOrderTotal();
     }
 
@@ -1805,11 +1913,14 @@
         const type = typeSel === "__custom__" ? (div.querySelector(".il-custom").value.trim() || "Custom") : typeSel;
         const qty = Math.max(1, parseInt(div.querySelector(".il-qty").value, 10) || 1);
         const rate = Math.max(0, Number(div.querySelector(".il-rate").value) || 0);
-        const chak = div.querySelector(".il-chak").checked;
+        const chak = supportsChak(type) && div.querySelector(".il-chak").checked;
         const chakFee = chak ? state.chakFee : 0;
-        const lineTotal = qty * (rate + chakFee);
+        const customOn = div.querySelector(".il-custom-on").checked;
+        const customFee = customOn ? Math.max(0, Number(div.querySelector(".il-custom-fee").value) || 0) : 0;
+        const customNote = customOn ? div.querySelector(".il-custom-note").value.trim() : "";
+        const lineTotal = qty * (rate + chakFee + customFee);
         div.querySelector(".il-sub").textContent = fmtINR(lineTotal);
-        return { type, qty, rate, chak, chakFee, lineTotal };
+        return { type, qty, rate, chak, chakFee, customFee, customNote, lineTotal };
       });
     }
 
@@ -2084,7 +2195,15 @@
       if (recent.length) {
         lines.push("", "*Recent Work:*");
         recent.forEach((o) => {
-          const desc = (o.items || []).map((i) => `${i.qty} ${i.type}${i.chak ? " (Chak)" : ""}`).join(", ");
+          const desc = (o.items || []).map((i) => {
+            const tags = [];
+            if (i.chak) tags.push("Chak");
+            const cf = Number(i.customFee) || 0;
+            const cn = (i.customNote || "").trim();
+            if (cf > 0) tags.push(`Custom ${fmtINR(cf)}/pc${cn ? ": " + cn : ""}`);
+            else if (cn) tags.push(`Custom: ${cn}`);
+            return `${i.qty} ${i.type}${tags.length ? " (" + tags.join(", ") + ")" : ""}`;
+          }).join(", ");
           const del = o.status === "delivered" ? `Del: ${fmtDate(o.deliveredDate)}` : "In Progress";
           lines.push(`• ${fmtDate(o.receivedDate)}: ${desc} — ${fmtINR(o.totalAmount)} [${del}]`);
         });
@@ -2113,9 +2232,9 @@
           createdAtMs: Date.now()
         });
         const items = [
-          { type: "Coat", qty: 2, rate: 1300, chak: true, chakFee: 50, lineTotal: 2700 },
-          { type: "Kurta", qty: 2, rate: 400, chak: false, chakFee: 0, lineTotal: 800 },
-          { type: "Waistcoat", qty: 1, rate: 510, chak: false, chakFee: 0, lineTotal: 510 }
+          { type: "Coat", qty: 2, rate: 1300, chak: true, chakFee: 50, customFee: 0, customNote: "", lineTotal: 2700 },
+          { type: "Kurta", qty: 2, rate: 400, chak: false, chakFee: 0, customFee: 0, customNote: "", lineTotal: 800 },
+          { type: "Waistcoat", qty: 1, rate: 510, chak: false, chakFee: 0, customFee: 0, customNote: "", lineTotal: 510 }
         ];
         const ordRef = await addDoc(collection(db, "orders"), {
           shopId: shopRef.id,
@@ -2202,7 +2321,12 @@
     $("exportCsvBtn").addEventListener("click", () => {
       const rows = [["Shop Name","Location","Received Date","Delivered Date","Status","Items","Order Total (INR)","Notes"]];
       state.orders.forEach((o) => {
-        const itemsStr = (o.items || []).map((i) => `${i.qty}x ${i.type}${i.chak ? " (Chak)" : ""} @${i.rate}`).join("; ");
+        const itemsStr = (o.items || []).map((i) => {
+          const cf = Number(i.customFee) || 0;
+          const cn = (i.customNote || "").trim();
+          const cText = cf > 0 ? ` Custom +${cf}/pc${cn ? " (" + cn + ")" : ""}` : (cn ? ` Custom (${cn})` : "");
+          return `${i.qty}x ${i.type}${i.chak ? " (Chak)" : ""} @${i.rate}${cText}`;
+        }).join("; ");
         rows.push([
           o.shopName || "",
           o.shopLocation || "",
