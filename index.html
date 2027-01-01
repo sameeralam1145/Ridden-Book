@@ -320,6 +320,7 @@
     .content {
       flex: 1;
       min-height: 0;
+      overflow-x: hidden;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       overscroll-behavior-y: contain;
@@ -335,7 +336,8 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 22px;
+      align-items: stretch;
     }
     .stat-card {
       background: var(--surface);
@@ -343,19 +345,132 @@
       border-radius: var(--radius);
       padding: 14px;
       box-shadow: var(--shadow);
+      min-width: 0;
+    }
+    .stat-stack {
+      position: relative;
+      display: grid;
+      min-width: 0;
+      z-index: 2;
+      touch-action: pan-y;
+      cursor: pointer;
+    }
+    .stat-stack:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 3px;
+      border-radius: var(--radius);
+    }
+    .stack-card {
+      grid-area: 1 / 1;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      will-change: transform, opacity;
+      transform-origin: center center;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.24s ease,
+                  background-color 0.24s ease,
+                  border-color 0.24s ease,
+                  box-shadow 0.24s ease;
+    }
+    .stack-card.is-front {
+      z-index: 2;
+      transform: translate3d(0, 0, 0) scale(1);
+      opacity: 1;
+      background: var(--surface);
+      border-color: var(--border);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+    .stack-card.is-back {
+      z-index: 1;
+      transform: translate3d(0, 8px, 0) scale(0.935);
+      opacity: 0.92;
+      background: #efefef;
+      border-color: #d9d9d9;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+      pointer-events: none;
+    }
+    .stack-card.is-dragging {
+      transition: none;
+    }
+    @keyframes deckSendBackRight {
+      0%   { z-index: 2; transform: translate3d(0, 0, 0) scale(1) rotate(0deg); opacity: 1; }
+      45%  { z-index: 2; transform: translate3d(26px, -6px, 0) scale(0.97) rotate(2.5deg); opacity: 0.94; }
+      52%  { z-index: 1; transform: translate3d(18px, 4px, 0) scale(0.945) rotate(1.2deg); opacity: 0.92; }
+      100% { z-index: 1; transform: translate3d(0, 8px, 0) scale(0.935) rotate(0deg); opacity: 0.92; }
+    }
+    @keyframes deckSendBackLeft {
+      0%   { z-index: 2; transform: translate3d(0, 0, 0) scale(1) rotate(0deg); opacity: 1; }
+      45%  { z-index: 2; transform: translate3d(-18px, -6px, 0) scale(0.97) rotate(-2.5deg); opacity: 0.94; }
+      52%  { z-index: 1; transform: translate3d(-12px, 4px, 0) scale(0.945) rotate(-1.2deg); opacity: 0.92; }
+      100% { z-index: 1; transform: translate3d(0, 8px, 0) scale(0.935) rotate(0deg); opacity: 0.92; }
+    }
+    @keyframes deckBringFront {
+      0%   { z-index: 1; transform: translate3d(0, 8px, 0) scale(0.935); opacity: 0.92; }
+      45%  { z-index: 1; transform: translate3d(0, -3px, 0) scale(0.985); opacity: 0.98; }
+      52%  { z-index: 2; transform: translate3d(0, -3px, 0) scale(0.99); opacity: 1; }
+      100% { z-index: 2; transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+    }
+    .stack-card.anim-back-right {
+      animation: deckSendBackRight 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .stack-card.anim-back-left {
+      animation: deckSendBackLeft 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .stack-card.anim-front {
+      animation: deckBringFront 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .stat-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .stat-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .stat-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #d4d4d4;
+      transition: background-color 0.22s ease, transform 0.22s ease;
+    }
+    .stat-dot.active {
+      background: var(--primary);
+      transform: scale(1.2);
     }
     .stat-label {
       font-size: 12px;
       color: var(--text-muted);
       font-weight: 600;
       margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
+    .stat-card-top .stat-label { margin-bottom: 0; }
     .stat-val {
       font-size: 22px;
       font-weight: 800;
       letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .stat-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .stat-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
     .text-red { color: var(--red); }
     .text-green { color: var(--green); }
     .text-amber { color: var(--amber); }
@@ -804,6 +919,10 @@
     .empty-box h3 { margin: 0 0 6px; font-size: 17px; }
     .empty-box p { margin: 0 0 16px; font-size: 14px; color: var(--text-muted); }
 
+    @keyframes toastIn {
+      from { opacity: 0; transform: translate(-50%, -8px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
     .toast {
       position: fixed;
       top: calc(16px + var(--safe-top));
@@ -813,12 +932,15 @@
       background: var(--primary);
       color: #fff;
       padding: 10px 16px;
-      border-radius: 10px;
-      font-size: 14px;
+      border-radius: 12px;
+      font-size: 13px;
       font-weight: 600;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.22);
       max-width: 90vw;
       text-align: center;
+      white-space: nowrap;
+      pointer-events: none;
+      animation: toastIn 0.16s ease-out;
     }
   </style>
 </head>
@@ -907,10 +1029,29 @@
       <!-- TAB 1: SHOPS -->
       <section id="viewShops">
         <div class="summary-grid">
-          <div class="stat-card">
-            <div class="stat-label">Total Pending</div>
-            <div id="statPending" class="stat-val text-red">₹0</div>
-            <div id="statShopsCount" class="stat-sub">0 dealer shops</div>
+          <div id="statDeck" class="stat-stack" role="button" tabindex="0" aria-label="Switch between Total Pending and Total Earning">
+            <div id="statCardPending" class="stat-card stack-card is-front">
+              <div class="stat-card-top">
+                <div class="stat-label">Total Pending</div>
+                <div class="stat-dots" aria-hidden="true">
+                  <span class="stat-dot active"></span>
+                  <span class="stat-dot"></span>
+                </div>
+              </div>
+              <div id="statPending" class="stat-val text-red">₹0</div>
+              <div id="statShopsCount" class="stat-sub">0 dealer shops</div>
+            </div>
+            <div id="statCardEarning" class="stat-card stack-card is-back" aria-hidden="true">
+              <div class="stat-card-top">
+                <div class="stat-label">Total Earning</div>
+                <div class="stat-dots" aria-hidden="true">
+                  <span class="stat-dot"></span>
+                  <span class="stat-dot active"></span>
+                </div>
+              </div>
+              <div id="statEarned" class="stat-val text-green">₹0</div>
+              <div id="statBilledSub" class="stat-sub">₹0 billed</div>
+            </div>
           </div>
           <div class="stat-card">
             <div class="stat-label">In Progress</div>
@@ -1186,23 +1327,6 @@
     </div>
   </div>
 
-  <!-- MODAL: EXIT CONFIRMATION -->
-  <div id="exitModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="exitModalTitle">
-    <div class="modal-sheet">
-      <div class="modal-header" style="margin-bottom:8px;">
-        <h3 id="exitModalTitle">Exit Ridden Book?</h3>
-        <button class="icon-btn" id="exitStayXBtn" type="button" aria-label="Stay">&times;</button>
-      </div>
-      <p style="margin:0 0 18px; font-size:14px; color:var(--text-muted);">
-        Your records are saved automatically. Are you sure you want to quit?
-      </p>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-        <button type="button" id="exitStayBtn" class="btn btn-outline btn-full">Stay</button>
-        <button type="button" id="exitConfirmBtn" class="btn btn-primary btn-full">Exit</button>
-      </div>
-    </div>
-  </div>
-
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import {
@@ -1262,6 +1386,7 @@
       orderFilter: "in_progress",
       searchQuery: "",
       payMode: "unpaid",
+      activeStatCard: "pending", // pending | earning
       unsubs: []
     };
 
@@ -1297,12 +1422,15 @@
     }
 
     let toastTimer = null;
-    function showToast(msg) {
+    function showToast(msg, duration = 2600) {
       const el = $("toast");
       el.textContent = msg;
       el.classList.remove("hidden");
+      el.style.animation = "none";
+      void el.offsetWidth;
+      el.style.animation = "";
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add("hidden"), 2600);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), duration);
     }
 
     function setSyncStatus(ok, text) {
@@ -1328,7 +1456,7 @@
       } else {
         $("appShell").classList.add("hidden");
         $("authScreen").classList.remove("hidden");
-        $("exitModal").classList.add("hidden");
+        clearExitArm();
         historyInitialized = false;
         state.shops = [];
         state.orders = [];
@@ -1588,12 +1716,16 @@
 
     function renderShopsView() {
       let grandPending = 0;
+      let grandEarned = 0;
+      let grandBilled = 0;
       let grandOpenPcs = 0;
       let grandOpenOrders = 0;
 
       const enriched = state.shops.map((sh) => {
         const m = computeShopMetrics(sh.id);
         if (m.balance > 0) grandPending += m.balance;
+        grandEarned += m.totalPaid;
+        grandBilled += m.totalBilled;
         grandOpenPcs += m.openPieces;
         grandOpenOrders += m.openOrders;
         return { shop: sh, m };
@@ -1601,6 +1733,8 @@
 
       $("statPending").textContent = fmtINR(grandPending);
       $("statShopsCount").textContent = `${state.shops.length} dealer ${state.shops.length === 1 ? "shop" : "shops"}`;
+      $("statEarned").textContent = fmtINR(grandEarned);
+      $("statBilledSub").textContent = `${fmtINR(grandBilled)} billed`;
       $("statInProgress").textContent = `${grandOpenPcs} ${grandOpenPcs === 1 ? "pc" : "pcs"}`;
       $("statOrdersCount").textContent = `${grandOpenOrders} open ${grandOpenOrders === 1 ? "order" : "orders"}`;
 
@@ -2472,16 +2606,38 @@
       showToast("JSON backup downloaded");
     });
 
-    // --- BACK BUTTON & EXIT CONFIRMATION MANAGER ---
+    // --- BACK BUTTON & DOUBLE-PRESS EXIT (NO POPUP) ---
     const REGULAR_MODALS = ["orderModal", "paymentModal", "deliverModal", "editShopModal"];
     let historyInitialized = false;
     let suppressNextPop = false;
     let suppressTimer = null;
-    let isExitingApp = false;
+    let exitArmed = false;
+    let exitTimer = null;
+
+    function clearExitArm() {
+      exitArmed = false;
+      clearTimeout(exitTimer);
+      exitTimer = null;
+    }
+
+    function armDoubleBackExit() {
+      clearExitArm();
+      exitArmed = true;
+      showToast("Press back again to exit", 2000);
+      exitTimer = setTimeout(() => {
+        exitArmed = false;
+        exitTimer = null;
+        // User didn't press Back a 2nd time within 2s — restore home guard so next Back warns again
+        if (state.user && state.currentView === "shops" && (!history.state || history.state.rb === "exit")) {
+          ensureHomeGuard();
+        }
+      }, 2000);
+    }
 
     function initAppHistory() {
       if (historyInitialized || !("history" in window)) return;
       historyInitialized = true;
+      clearExitArm();
       try {
         history.replaceState({ rb: "exit" }, "");
         history.pushState({ rb: "home" }, "");
@@ -2509,6 +2665,7 @@
     }
 
     function syncHistoryForView(view, prevView) {
+      clearExitArm();
       if (!historyInitialized) initAppHistory();
       try {
         if (view === "shops") {
@@ -2518,20 +2675,20 @@
             ensureHomeGuard();
           }
         } else if (view === "detail") {
-          if (history.state?.rb === "exit") {
+          if (!history.state || history.state.rb === "exit") {
             history.pushState({ rb: "home" }, "");
             history.pushState({ rb: "sub", view: "detail" }, "");
-          } else if (history.state?.rb === "sub" && history.state?.view === "detail") {
+          } else if (history.state.rb === "sub" && history.state.view === "detail") {
             history.replaceState({ rb: "sub", view: "detail" }, "");
           } else {
             history.pushState({ rb: "sub", view: "detail" }, "");
           }
         } else {
           // Work (orders) or Rates (settings): keep a single sub-tab step above home
-          if (history.state?.rb === "exit") {
+          if (!history.state || history.state.rb === "exit") {
             history.pushState({ rb: "home" }, "");
             history.pushState({ rb: "sub", view }, "");
-          } else if (history.state?.rb === "sub" || history.state?.rb === "search") {
+          } else if (history.state.rb === "sub" || history.state.rb === "search") {
             history.replaceState({ rb: "sub", view }, "");
           } else {
             history.pushState({ rb: "sub", view }, "");
@@ -2554,6 +2711,7 @@
       const wasHidden = el.classList.contains("hidden");
       el.classList.remove("hidden");
       if (wasHidden && state.user) {
+        clearExitArm();
         ensureHomeGuard();
         try { history.pushState({ rb: "modal", id }, ""); } catch {}
       }
@@ -2568,31 +2726,14 @@
       }
     }
 
-    function showExitModal() {
-      $("exitModal").classList.remove("hidden");
-    }
-
-    function cancelExitApp() {
-      $("exitModal").classList.add("hidden");
-      ensureHomeGuard();
-    }
-
-    function confirmExitApp() {
-      isExitingApp = true;
-      $("exitModal").classList.add("hidden");
-      try { history.back(); } catch {}
-      setTimeout(() => {
-        try { window.close(); } catch {}
-        isExitingApp = false;
-      }, 150);
-    }
-
-    $("exitStayBtn").addEventListener("click", cancelExitApp);
-    $("exitStayXBtn").addEventListener("click", cancelExitApp);
-    $("exitConfirmBtn").addEventListener("click", confirmExitApp);
+    // Re-arm home guard on first genuine user tap if browser skipped non-gesture pushState
+    document.addEventListener("pointerdown", () => {
+      if (state.user && historyInitialized && !exitArmed && (!history.state || history.state.rb === "exit")) {
+        ensureHomeGuard();
+      }
+    }, { passive: true });
 
     window.addEventListener("popstate", (e) => {
-      if (isExitingApp) return;
       if (suppressNextPop) {
         suppressNextPop = false;
         clearTimeout(suppressTimer);
@@ -2600,7 +2741,7 @@
       }
       if (!state.user) return;
 
-      // 1. Close any open regular modal first
+      // 1. Close any open modal first
       const openMod = getOpenRegularModalId();
       if (openMod) {
         closeModal(openMod, true);
@@ -2611,6 +2752,7 @@
 
       // 2. If leaving Shop Detail, go back to Shops (and restore search bar if it was active)
       if (state.currentView === "detail") {
+        clearExitArm();
         switchView("shops", null, { fromBack: true });
         if (hState.rb === "exit") {
           try { history.pushState({ rb: "home" }, ""); } catch {}
@@ -2620,6 +2762,7 @@
 
       // 3. If header search is open on Shops, close search first
       if (!$("topbarSearch").classList.contains("hidden")) {
+        clearExitArm();
         closeHeaderSearch(true);
         if (hState.rb === "exit") {
           try { history.pushState({ rb: "home" }, ""); } catch {}
@@ -2629,10 +2772,10 @@
 
       // 4. If on Work or Rates tab, step back to Shops (home) tab first
       if (state.currentView !== "shops") {
+        clearExitArm();
         switchView("shops", null, { fromBack: true });
         if (hState.rb === "search" && !state.searchQuery) {
-          // Skip stale search entry from earlier Detail -> Work navigation so next Back asks to exit
-          try { history.back(); } catch {}
+          popHistorySilently(-1);
           return;
         }
         if (hState.rb === "exit") {
@@ -2641,10 +2784,8 @@
         return;
       }
 
-      // 5. Already on Shops (home) with no modals or search open: ask before exiting
-      if ($("exitModal").classList.contains("hidden")) {
-        showExitModal();
-      }
+      // 5. Already on Shops (home) with nothing open: arm 2-second double-back to exit natively!
+      armDoubleBackExit();
     });
 
     // --- UI EVENT BINDINGS ---
@@ -2653,9 +2794,7 @@
     });
     document.querySelectorAll(".modal-backdrop").forEach((bg) => {
       bg.addEventListener("click", (e) => {
-        if (e.target !== bg) return;
-        if (bg.id === "exitModal") cancelExitApp();
-        else closeModal(bg.id, false);
+        if (e.target === bg) closeModal(bg.id, false);
       });
     });
 
@@ -2683,6 +2822,7 @@
       $("topbarSearch").classList.remove("hidden");
       $("searchClearBtn").classList.toggle("hidden", !$("shopSearch").value);
       if (state.user) {
+        clearExitArm();
         ensureHomeGuard();
         if (history.state?.rb !== "search") {
           try { history.pushState({ rb: "search" }, ""); } catch {}
@@ -2755,6 +2895,140 @@
     document.addEventListener("selectstart", (e) => {
       if (!isSelectableTarget(e.target)) e.preventDefault();
     });
+
+    // --- SWIPABLE / TAPPABLE CARD DECK (Total Pending <-> Total Earning) ---
+    (function initStatDeck() {
+      const deck = $("statDeck");
+      const cardPending = $("statCardPending");
+      const cardEarning = $("statCardEarning");
+      if (!deck || !cardPending || !cardEarning) return;
+
+      let animating = false;
+      let startX = 0;
+      let startY = 0;
+      let lastDx = 0;
+      let pointerActive = false;
+      let activePointerId = null;
+      let mode = null; // null | "h" | "v"
+
+      function getFrontBack() {
+        const isPendingFront = state.activeStatCard !== "earning";
+        return isPendingFront
+          ? { front: cardPending, back: cardEarning, nextKey: "earning" }
+          : { front: cardEarning, back: cardPending, nextKey: "pending" };
+      }
+
+      function resetInlineStyles(el) {
+        el.style.transform = "";
+        el.style.opacity = "";
+        el.classList.remove("is-dragging");
+      }
+
+      function flipDeck(direction = "right") {
+        if (animating) return;
+        animating = true;
+        const { front, back, nextKey } = getFrontBack();
+        state.activeStatCard = nextKey;
+
+        resetInlineStyles(front);
+        resetInlineStyles(back);
+
+        // Clear any previous anim classes
+        front.classList.remove("anim-back-right", "anim-back-left", "anim-front");
+        back.classList.remove("anim-back-right", "anim-back-left", "anim-front");
+        void front.offsetWidth;
+
+        const outAnim = direction === "left" ? "anim-back-left" : "anim-back-right";
+        front.classList.add(outAnim);
+        back.classList.add("anim-front");
+
+        setTimeout(() => {
+          front.classList.remove(outAnim, "is-front");
+          front.classList.add("is-back");
+          front.setAttribute("aria-hidden", "true");
+
+          back.classList.remove("anim-front", "is-back");
+          back.classList.add("is-front");
+          back.setAttribute("aria-hidden", "false");
+
+          animating = false;
+        }, 390);
+      }
+
+      deck.addEventListener("pointerdown", (e) => {
+        if (animating || (e.button !== undefined && e.button !== 0)) return;
+        pointerActive = true;
+        activePointerId = e.pointerId;
+        startX = e.clientX;
+        startY = e.clientY;
+        lastDx = 0;
+        mode = null;
+      });
+
+      deck.addEventListener("pointermove", (e) => {
+        if (!pointerActive || e.pointerId !== activePointerId) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        if (!mode) {
+          if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
+            mode = "h";
+            try { deck.setPointerCapture(e.pointerId); } catch {}
+          } else if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) {
+            mode = "v";
+            return;
+          } else {
+            return;
+          }
+        }
+        if (mode === "h") {
+          lastDx = dx;
+          const { front } = getFrontBack();
+          const clamped = Math.max(-32, Math.min(32, dx * 0.55));
+          const rot = clamped * 0.08;
+          front.classList.add("is-dragging");
+          front.style.transform = `translate3d(${clamped}px, ${-Math.abs(clamped) * 0.14}px, 0) rotate(${rot}deg) scale(${1 - Math.abs(clamped) * 0.001})`;
+        }
+      });
+
+      function endDrag(e) {
+        if (!pointerActive || (e && e.pointerId !== activePointerId)) return;
+        pointerActive = false;
+        if (mode === "h") {
+          const { front } = getFrontBack();
+          resetInlineStyles(front);
+          if (Math.abs(lastDx) >= 26) {
+            flipDeck(lastDx < 0 ? "left" : "right");
+          }
+        } else if (mode === null && e && e.type === "pointerup") {
+          const moveDist = Math.hypot(e.clientX - startX, e.clientY - startY);
+          if (moveDist < 10) {
+            flipDeck("right");
+          }
+        }
+        mode = null;
+        lastDx = 0;
+        activePointerId = null;
+      }
+
+      deck.addEventListener("pointerup", endDrag);
+      deck.addEventListener("pointercancel", (e) => {
+        if (mode === "h") {
+          const { front } = getFrontBack();
+          resetInlineStyles(front);
+        }
+        pointerActive = false;
+        mode = null;
+        lastDx = 0;
+        activePointerId = null;
+      });
+
+      deck.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          flipDeck("right");
+        }
+      });
+    })();
 
     renderRatesEditor();
 
