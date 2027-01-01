@@ -1,4 +1,4 @@
-const CACHE_NAME = "shop-ledger-v1";
+const CACHE_NAME = "ridden-book-v3";
 const APP_SHELL = [
   "./",
   "./index.html",

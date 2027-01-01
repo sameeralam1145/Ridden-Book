@@ -5,23 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Shop Ledger" />
-  <meta name="theme-color" content="#0f172a" />
-  <title>Shop Ledger — Private Dealer Khata</title>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Ridden Book" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>Ridden Book</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
   <style>
     :root {
-      --bg: #f8fafc;
+      --bg: #f6f6f6;
       --surface: #ffffff;
-      --surface-2: #f1f5f9;
-      --text: #0f172a;
-      --text-muted: #64748b;
-      --border: #e2e8f0;
-      --primary: #0f172a;
-      --primary-hover: #1e293b;
+      --surface-2: #f0f0f0;
+      --text: #0a0a0a;
+      --text-muted: #666666;
+      --border: #e5e5e5;
+      --primary: #000000;
+      --primary-hover: #1f1f1f;
       --accent: #2563eb;
       --green: #059669;
       --green-bg: #ecfdf5;
@@ -31,51 +31,97 @@
       --amber-bg: #fffbeb;
       --blue-bg: #eff6ff;
       --radius: 14px;
-      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
       --safe-top: env(safe-area-inset-top, 0px);
     }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+
+    input, textarea, select, [contenteditable="true"], .selectable {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      -ms-user-select: text;
+      user-select: text;
+      -webkit-touch-callout: default;
+    }
+
+    img, svg {
+      -webkit-user-drag: none;
+      user-drag: none;
+    }
+
     html, body {
-      margin: 0; padding: 0;
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
+      overscroll-behavior-y: none;
+      touch-action: manipulation;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      min-height: 100%;
       line-height: 1.45;
       -webkit-font-smoothing: antialiased;
     }
 
     .hidden { display: none !important; }
 
-    /* Auth Screen */
+    /* Brand Bookmark Logo */
+    .brand-mark {
+      display: block;
+      flex-shrink: 0;
+      pointer-events: none;
+    }
+
+    /* Splash & Auth Screen */
     .auth-screen {
-      min-height: 100vh;
+      position: fixed;
+      inset: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 24px 18px;
-      background: linear-gradient(160deg, #0f172a 0%, #1e293b 100%);
+      background: #ffffff;
+    }
+    .splash-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      color: #000000;
+      text-align: center;
     }
     .auth-card {
       width: 100%;
       max-width: 390px;
       background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 28px 24px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      padding: 30px 24px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.06);
     }
     .auth-badge {
-      width: 48px; height: 48px;
-      border-radius: 14px;
-      background: var(--primary);
-      color: #fff;
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 700; font-size: 20px;
-      margin-bottom: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
     }
-    .auth-card h1 { margin: 0 0 4px; font-size: 22px; font-weight: 700; }
+    .auth-card h1 { margin: 0 0 4px; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
     .auth-card p { margin: 0 0 22px; font-size: 14px; color: var(--text-muted); }
 
     /* Form Controls */
@@ -139,6 +185,8 @@
     .btn-full { width: 100%; }
 
     .error-box {
+      -webkit-user-select: text;
+      user-select: text;
       background: var(--red-bg);
       color: var(--red);
       border: 1px solid #fecaca;
@@ -148,32 +196,44 @@
       margin-bottom: 14px;
     }
 
-    /* App Shell */
+    /* App Shell — locked full-height native layout */
     .app-shell {
-      max-width: 680px;
-      margin: 0 auto;
-      min-height: 100vh;
-      padding-bottom: calc(86px + var(--safe-bottom));
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--bg);
     }
 
     .topbar {
-      position: sticky;
-      top: 0;
+      flex-shrink: 0;
       z-index: 20;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: #ffffff;
       border-bottom: 1px solid var(--border);
       padding: calc(12px + var(--safe-top)) 16px 12px;
+    }
+    .topbar-inner {
+      max-width: 680px;
+      margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
     }
-    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
     .topbar-title {
-      font-size: 18px;
-      font-weight: 700;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -196,7 +256,18 @@
       background: currentColor;
     }
 
-    .content { padding: 16px; }
+    .content {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
+      padding: 16px 16px 28px;
+    }
+    .content-inner {
+      max-width: 680px;
+      margin: 0 auto;
+    }
 
     /* Summary Grid */
     .summary-grid {
@@ -273,7 +344,7 @@
       cursor: pointer;
       transition: border-color 0.15s;
     }
-    .shop-card:active { background: #f8fafc; }
+    .shop-card:active { background: #f5f5f5; transform: scale(0.99); }
     .shop-name { font-size: 16px; font-weight: 700; margin-bottom: 2px; }
     .shop-meta {
       font-size: 13px;
@@ -396,16 +467,11 @@
       box-shadow: var(--shadow);
     }
 
-    /* Bottom Navigation */
+    /* Bottom Navigation — docked cleanly inside app shell */
     .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
+      flex-shrink: 0;
       z-index: 30;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: #ffffff;
       border-top: 1px solid var(--border);
       padding: 6px 12px calc(8px + var(--safe-bottom));
     }
@@ -431,8 +497,10 @@
       padding: 6px 4px;
       cursor: pointer;
       border-radius: 10px;
+      transition: color 0.12s, transform 0.08s;
     }
-    .nav-btn.active { color: var(--primary); }
+    .nav-btn:active { transform: scale(0.94); }
+    .nav-btn.active { color: var(--primary); font-weight: 700; }
     .nav-btn svg { width: 22px; height: 22px; }
     .fab-btn {
       background: var(--primary);
@@ -447,8 +515,10 @@
       align-items: center;
       gap: 6px;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+      transition: transform 0.08s, opacity 0.12s;
     }
+    .fab-btn:active { transform: scale(0.96); }
 
     /* Modals */
     .modal-backdrop {
@@ -463,14 +533,21 @@
     @media (min-width: 600px) {
       .modal-backdrop { align-items: center; padding: 16px; }
     }
+    @keyframes sheetUp {
+      from { transform: translateY(24px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
     .modal-sheet {
       width: 100%;
       max-width: 560px;
-      max-height: 92vh;
+      max-height: 92dvh;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
       background: var(--surface);
       border-radius: 20px 20px 0 0;
       padding: 18px 18px calc(22px + var(--safe-bottom));
+      animation: sheetUp 0.18s ease-out;
     }
     @media (min-width: 600px) {
       .modal-sheet { border-radius: 20px; padding: 22px; }
@@ -595,17 +672,24 @@
 
   <!-- Loading Splash -->
   <div id="loadingScreen" class="auth-screen">
-    <div style="color:#fff; text-align:center;">
-      <div style="font-size:20px; font-weight:700; margin-bottom:6px;">Shop Ledger</div>
-      <div style="font-size:13px; opacity:0.75;">Connecting securely...</div>
+    <div class="splash-wrap">
+      <svg class="brand-mark" width="38" height="52" viewBox="0 0 508 714" fill="#000000" aria-hidden="true">
+        <path d="M26 0H482Q508 0 508 26V280Q508 296 492 308L439 343Q421 361 439 379L492 414Q508 426 508 442V680Q508 726 468 705L278 582Q254 560 230 582L40 705Q0 726 0 680V26Q0 0 26 0Z" />
+      </svg>
+      <div style="font-size:22px; font-weight:800; letter-spacing:-0.02em;">Ridden Book</div>
+      <div style="font-size:13px; color:#666666;">Connecting securely...</div>
     </div>
   </div>
 
   <!-- Private Login Screen -->
   <div id="authScreen" class="auth-screen hidden">
     <div class="auth-card">
-      <div class="auth-badge">SL</div>
-      <h1>Private Shop Ledger</h1>
+      <div class="auth-badge">
+        <svg class="brand-mark" width="30" height="41" viewBox="0 0 508 714" fill="#000000" aria-hidden="true">
+          <path d="M26 0H482Q508 0 508 26V280Q508 296 492 308L439 343Q421 361 439 379L492 414Q508 426 508 442V680Q508 726 468 705L278 582Q254 560 230 582L40 705Q0 726 0 680V26Q0 0 26 0Z" />
+        </svg>
+      </div>
+      <h1>Ridden Book</h1>
       <p>Sign in with your owner account to sync dealer work &amp; payments across your devices.</p>
       <div id="authError" class="error-box hidden"></div>
       <form id="loginForm">
@@ -625,21 +709,27 @@
   <!-- Main App -->
   <div id="appShell" class="app-shell hidden">
     <header class="topbar">
-      <div class="topbar-left">
-        <button id="backBtn" class="icon-btn hidden" aria-label="Back">&larr;</button>
-        <div id="topbarTitle" class="topbar-title">Shop Ledger</div>
-      </div>
-      <div id="syncPill" class="sync-pill">
-        <span class="sync-dot"></span>
-        <span id="syncText">Synced</span>
+      <div class="topbar-inner">
+        <div class="topbar-left">
+          <button id="backBtn" class="icon-btn hidden" aria-label="Back">&larr;</button>
+          <svg id="headerLogo" class="brand-mark" width="16" height="22" viewBox="0 0 508 714" fill="#000000" aria-hidden="true">
+            <path d="M26 0H482Q508 0 508 26V280Q508 296 492 308L439 343Q421 361 439 379L492 414Q508 426 508 442V680Q508 726 468 705L278 582Q254 560 230 582L40 705Q0 726 0 680V26Q0 0 26 0Z" />
+          </svg>
+          <div id="topbarTitle" class="topbar-title">Ridden Book</div>
+        </div>
+        <div id="syncPill" class="sync-pill">
+          <span class="sync-dot"></span>
+          <span id="syncText">Synced</span>
+        </div>
       </div>
     </header>
 
-    <main class="content">
+    <main id="mainScroll" class="content">
+      <div class="content-inner">
       <!-- One-Tap PWA Install Banner (appears automatically on Android Chrome) -->
-      <div id="installBanner" class="card hidden" style="display:flex; align-items:center; justify-content:space-between; gap:12px; background:#0f172a; color:#fff; border-color:#0f172a;">
+      <div id="installBanner" class="card hidden" style="display:flex; align-items:center; justify-content:space-between; gap:12px; background:#000000; color:#fff; border-color:#000000;">
         <div>
-          <div style="font-weight:700; font-size:15px;">Install Shop Ledger App</div>
+          <div style="font-weight:700; font-size:15px;">Install Ridden Book</div>
           <div style="font-size:12px; opacity:0.8;">Full-screen app icon, no browser bar</div>
         </div>
         <button id="installAppBtn" class="btn btn-green btn-sm" style="flex-shrink:0;">Install</button>
@@ -740,6 +830,7 @@
           <button id="logoutBtn" class="btn btn-red btn-sm">Sign Out</button>
         </div>
       </section>
+      </div>
     </main>
 
     <!-- Bottom Navigation -->
@@ -1081,7 +1172,7 @@
     });
 
     $("logoutBtn").addEventListener("click", async () => {
-      if (confirm("Sign out of Shop Ledger on this device?")) {
+      if (confirm("Sign out of Ridden Book on this device?")) {
         await signOut(auth);
       }
     });
@@ -1226,6 +1317,7 @@
       $("viewShopDetail").classList.toggle("hidden", view !== "detail");
       $("viewSettings").classList.toggle("hidden", view !== "settings");
       $("backBtn").classList.toggle("hidden", view !== "detail");
+      $("headerLogo").classList.toggle("hidden", view !== "shops");
 
       document.querySelectorAll(".nav-btn").forEach((b) => {
         const nav = b.dataset.nav;
@@ -1233,7 +1325,7 @@
         b.classList.toggle("active", active);
       });
 
-      if (view === "shops") $("topbarTitle").textContent = "Shop Ledger";
+      if (view === "shops") $("topbarTitle").textContent = "Ridden Book";
       else if (view === "orders") $("topbarTitle").textContent = "Work Queue";
       else if (view === "settings") $("topbarTitle").textContent = "Rates & Account";
       else if (view === "detail") {
@@ -1242,7 +1334,7 @@
       }
 
       render();
-      window.scrollTo(0, 0);
+      const ms = $("mainScroll"); if (ms) ms.scrollTop = 0;
     }
 
     function render() {
@@ -1291,7 +1383,7 @@
       if (state.shops.length === 0) {
         list.innerHTML = `
           <div class="empty-box">
-            <h3>Welcome to Your Private Ledger</h3>
+            <h3>Welcome to Ridden Book</h3>
             <p>Add your first dealer work entry, or load a sample entry for Beauty Tailor (Nagra) to test how everything works.</p>
             <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
               <button class="btn btn-primary btn-sm" id="emptyAddBtn">+ Add First Work</button>
@@ -2034,7 +2126,7 @@
         ]);
       });
       const csv = rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n");
-      downloadFile(`shop-ledger-${todayISO()}.csv`, csv, "text/csv;charset=utf-8;");
+      downloadFile(`ridden-book-${todayISO()}.csv`, csv, "text/csv;charset=utf-8;");
       showToast("CSV downloaded");
     });
 
@@ -2047,7 +2139,7 @@
         orders: state.orders,
         payments: state.payments
       };
-      downloadFile(`shop-ledger-backup-${todayISO()}.json`, JSON.stringify(payload, null, 2), "application/json");
+      downloadFile(`ridden-book-backup-${todayISO()}.json`, JSON.stringify(payload, null, 2), "application/json");
       showToast("JSON backup downloaded");
     });
 
@@ -2097,6 +2189,18 @@
       });
     });
 
+    // Block accidental long-press popups and text selection outside form inputs
+    function isSelectableTarget(target) {
+      const el = target && target.nodeType === 1 ? target : target?.parentElement;
+      return !!(el && el.closest("input, textarea, select, .selectable"));
+    }
+    document.addEventListener("contextmenu", (e) => {
+      if (!isSelectableTarget(e.target)) e.preventDefault();
+    });
+    document.addEventListener("selectstart", (e) => {
+      if (!isSelectableTarget(e.target)) e.preventDefault();
+    });
+
     renderRatesEditor();
 
     // --- PWA SERVICE WORKER & ONE-TAP INSTALL ---
@@ -2126,14 +2230,14 @@
       deferredInstallPrompt = null;
       $("installBanner").classList.add("hidden");
       if (choice && choice.outcome === "accepted") {
-        showToast("Installing Shop Ledger app...");
+        showToast("Installing Ridden Book...");
       }
     });
 
     window.addEventListener("appinstalled", () => {
       deferredInstallPrompt = null;
       $("installBanner").classList.add("hidden");
-      showToast("Shop Ledger installed!");
+      showToast("Ridden Book installed!");
     });
   </script>
 </body>

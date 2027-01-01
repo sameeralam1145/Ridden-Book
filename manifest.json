@@ -1,14 +1,14 @@
 {
-  "name": "Shop Ledger",
-  "short_name": "Shop Ledger",
+  "name": "Ridden Book",
+  "short_name": "Ridden Book",
   "description": "Private Dealer Order & Payment Ledger",
   "id": "/Ridden-Book/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0f172a",
-  "theme_color": "#0f172a",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "icons": [
     {
       "src": "./icon-192.png",
