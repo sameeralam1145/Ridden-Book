@@ -314,10 +314,16 @@
       flex-shrink: 0;
     }
     .sync-pill.offline { background: var(--amber-bg); color: var(--amber); }
+    @keyframes syncBreath {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(0.75); opacity: 0.45; }
+    }
     .sync-dot {
       width: 7px; height: 7px; border-radius: 50%;
       background: currentColor;
+      animation: syncBreath 2.4s ease-in-out infinite;
     }
+    .sync-pill.offline .sync-dot { animation: none; }
     .topbar-inner, .topbar-search {
       min-height: 36px;
     }
@@ -486,6 +492,7 @@
       font-size: 22px;
       font-weight: 800;
       letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -713,8 +720,84 @@
     .work-group.collapsed .work-group-chev {
       transform: rotate(-90deg);
     }
+    @keyframes groupReveal {
+      from { opacity: 0; transform: translate3d(0, -6px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    .work-group-body {
+      animation: groupReveal 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
     .work-group.collapsed .work-group-body {
       display: none;
+    }
+
+    /* Ather-Style Skeleton Shimmer Loading */
+    @keyframes skelShimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    .skel-wrap {
+      animation: appFadeIn 0.18s ease-out;
+    }
+    .skel-bone {
+      background: linear-gradient(90deg, #ececec 25%, #f7f7f7 50%, #ececec 75%);
+      background-size: 200% 100%;
+      animation: skelShimmer 1.35s ease-in-out infinite;
+      border-radius: 8px;
+    }
+    .skel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 10px;
+    }
+
+    /* Ather-Style Expanding Pill Switcher (Today | W | M) */
+    .exp-pill-group {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface-2);
+      padding: 3px;
+      border-radius: 999px;
+      gap: 2px;
+    }
+    .exp-pill-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      height: 28px;
+      min-width: 28px;
+      padding: 0 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      transition: background-color 0.24s ease, color 0.22s ease, padding 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.12s ease;
+    }
+    .exp-pill-btn:active { transform: scale(0.93); }
+    .exp-pill-btn .pill-rest {
+      display: inline-block;
+      max-width: 0;
+      opacity: 0;
+      overflow: hidden;
+      vertical-align: bottom;
+      transition: max-width 0.30s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.20s ease;
+    }
+    .exp-pill-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 0 13px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+    }
+    .exp-pill-btn.active .pill-rest {
+      max-width: 52px;
+      opacity: 1;
     }
     .work-group-meta {
       font-size: 12px;
@@ -864,6 +947,7 @@
       font-weight: 800;
       color: var(--text);
       margin: 2px 0;
+      font-variant-numeric: tabular-nums;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -1454,12 +1538,29 @@
       55% { transform: scale(1.18) translateY(-1px); }
       100% { transform: scale(1) translateY(0); }
     }
-    @keyframes tabFadeUp {
-      from { opacity: 0.45; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+    @keyframes viewFadeIn {
+      from { opacity: 0; transform: translate3d(0, 7px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    @keyframes viewSlideFromRight {
+      from { opacity: 0; transform: translate3d(18px, 0, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    @keyframes viewSlideFromLeft {
+      from { opacity: 0; transform: translate3d(-18px, 0, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
     }
     .view-animate {
-      animation: tabFadeUp 0.22s ease-out;
+      animation: viewFadeIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+      will-change: transform, opacity;
+    }
+    .view-animate-right {
+      animation: viewSlideFromRight 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+      will-change: transform, opacity;
+    }
+    .view-animate-left {
+      animation: viewSlideFromLeft 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+      will-change: transform, opacity;
     }
 
     .bottom-nav {
@@ -1526,33 +1627,64 @@
       animation: navIconPop 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    /* Floating Curvy Square (+) Button — bottom-right, just above Rates */
+    /* Floating Morphing Pill / Curvy Square (+) Button — Ather scroll-morph style */
     .fab-btn {
       position: fixed;
       z-index: 25;
       right: max(18px, calc(50% - 340px + 18px));
       bottom: calc(88px + var(--safe-bottom));
-      width: 56px;
-      height: 56px;
-      padding: 0;
+      height: 54px;
+      min-width: 54px;
+      padding: 0 18px 0 15px;
       background: #000000;
       color: #ffffff;
       border: none;
       border-radius: 18px;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 0;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
       cursor: pointer;
+      overflow: hidden;
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.24), 0 2px 6px rgba(0, 0, 0, 0.12);
-      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.16s ease, opacity 0.16s ease;
+      transition: padding 0.30s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  box-shadow 0.20s ease,
+                  opacity 0.20s ease;
+      will-change: transform, opacity;
     }
     .fab-btn svg {
-      width: 26px;
-      height: 26px;
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
       pointer-events: none;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .fab-label {
+      display: inline-block;
+      max-width: 96px;
+      margin-left: 7px;
+      opacity: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      transition: max-width 0.30s cubic-bezier(0.22, 1, 0.36, 1),
+                  margin-left 0.30s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.20s ease;
+    }
+    .fab-btn.is-compact {
+      padding: 0 15px;
+    }
+    .fab-btn.is-compact .fab-label {
+      max-width: 0;
+      margin-left: 0;
+      opacity: 0;
     }
     .fab-btn:active {
-      transform: scale(0.89);
+      transform: scale(0.92);
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.20);
     }
 
@@ -1867,6 +1999,25 @@
     .toast.is-leaving {
       animation: toastOut 0.18s ease-in forwards;
     }
+    .drawer-panel.is-dragging {
+      animation: none !important;
+      transition: none !important;
+    }
+    .drawer-panel.is-snapping {
+      animation: none !important;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    .chip {
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.1s ease;
+    }
+    .chip:active { transform: scale(0.95); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1967,6 +2118,39 @@
 
       <!-- TAB 1: SHOPS -->
       <section id="viewShops">
+        <div id="homeSkeleton" class="skel-wrap hidden" aria-hidden="true">
+          <div class="summary-grid">
+            <div class="skel-card" style="min-height:108px; margin-bottom:0;">
+              <div class="skel-bone" style="width:55%; height:11px; margin-bottom:14px;"></div>
+              <div class="skel-bone" style="width:68%; height:24px; margin-bottom:10px;"></div>
+              <div class="skel-bone" style="width:45%; height:11px;"></div>
+            </div>
+            <div class="skel-card" style="min-height:108px; margin-bottom:0;">
+              <div class="skel-bone" style="width:52%; height:11px; margin-bottom:14px;"></div>
+              <div class="skel-bone" style="width:58%; height:24px; margin-bottom:10px;"></div>
+              <div class="skel-bone" style="width:72%; height:11px;"></div>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; margin-bottom:14px;">
+            <div class="skel-bone" style="width:82px; height:32px; border-radius:999px;"></div>
+            <div class="skel-bone" style="width:128px; height:32px; border-radius:999px;"></div>
+            <div class="skel-bone" style="width:112px; height:32px; border-radius:999px;"></div>
+          </div>
+          <div class="skel-card" style="display:flex; justify-content:space-between; align-items:center;">
+            <div style="width:56%;"><div class="skel-bone" style="width:72%; height:15px; margin-bottom:8px;"></div><div class="skel-bone" style="width:50%; height:12px;"></div></div>
+            <div style="width:24%;"><div class="skel-bone" style="width:100%; height:16px; margin-bottom:6px;"></div><div class="skel-bone" style="width:65%; height:10px; margin-left:auto;"></div></div>
+          </div>
+          <div class="skel-card" style="display:flex; justify-content:space-between; align-items:center;">
+            <div style="width:56%;"><div class="skel-bone" style="width:62%; height:15px; margin-bottom:8px;"></div><div class="skel-bone" style="width:42%; height:12px;"></div></div>
+            <div style="width:24%;"><div class="skel-bone" style="width:100%; height:16px; margin-bottom:6px;"></div><div class="skel-bone" style="width:65%; height:10px; margin-left:auto;"></div></div>
+          </div>
+          <div class="skel-card" style="display:flex; justify-content:space-between; align-items:center;">
+            <div style="width:56%;"><div class="skel-bone" style="width:68%; height:15px; margin-bottom:8px;"></div><div class="skel-bone" style="width:46%; height:12px;"></div></div>
+            <div style="width:24%;"><div class="skel-bone" style="width:100%; height:16px; margin-bottom:6px;"></div><div class="skel-bone" style="width:65%; height:10px; margin-left:auto;"></div></div>
+          </div>
+        </div>
+
+        <div id="homeLiveContent">
         <div class="summary-grid">
           <div id="statDeck" class="stat-carousel" role="button" tabindex="0" aria-label="Swipe or tap between Total Pending and Total Earning">
             <div class="stat-dots-overlay" aria-hidden="true">
@@ -2017,6 +2201,7 @@
         </div>
 
         <div id="shopsList"></div>
+        </div>
       </section>
 
       <!-- TAB 2: WORK QUEUE (ORDERS) — Clean canvas; all filters live in top ☰ menu -->
@@ -2048,10 +2233,10 @@
               <h3 style="margin:0;">Business Summary</h3>
               <div id="summaryRangeText" class="summary-range">—</div>
             </div>
-            <div class="group-seg" role="tablist" aria-label="Summary period">
-              <button type="button" class="group-seg-btn" data-sum-period="today">Today</button>
-              <button type="button" class="group-seg-btn active" data-sum-period="week">Week</button>
-              <button type="button" class="group-seg-btn" data-sum-period="month">Month</button>
+            <div class="exp-pill-group" role="tablist" aria-label="Summary period">
+              <button type="button" class="exp-pill-btn" data-sum-period="today"><span>T</span><span class="pill-rest">oday</span></button>
+              <button type="button" class="exp-pill-btn active" data-sum-period="week"><span>W</span><span class="pill-rest">eek</span></button>
+              <button type="button" class="exp-pill-btn" data-sum-period="month"><span>M</span><span class="pill-rest">onth</span></button>
             </div>
           </div>
           <div class="coll-grid">
@@ -2118,7 +2303,7 @@
           <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
             <button id="logoutBtn" class="btn btn-red btn-sm">Sign Out</button>
             <div style="display:flex; align-items:center; gap:8px;">
-              <span class="ver-pill">v15</span>
+              <span class="ver-pill">v16</span>
               <div id="syncPill" class="sync-pill">
                 <span class="sync-dot"></span>
                 <span id="syncText">Synced</span>
@@ -2150,6 +2335,7 @@
       <svg fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M12 5v14M5 12h14"/>
       </svg>
+      <span class="fab-label">New Work</span>
     </button>
 
     <!-- Bottom Navigation -->
@@ -2551,6 +2737,8 @@
       trashedShops: [],
       trashedOrders: [],
       trashedPayments: [],
+      dataReady: false,
+      loadedFlags: { shops: false, orders: false, payments: false },
       summaryPeriod: "week", // today | week | month
       batchMode: false,
       selectedOrderIds: new Set(),
@@ -2593,6 +2781,44 @@
     function fmtINR(n) {
       const num = Number(n) || 0;
       return "₹" + Math.round(num).toLocaleString("en-IN");
+    }
+
+    // Smooth Ather-style rolling number animator (60fps RAF, tabular-nums, zero jitter)
+    const numAnimVals = new Map();
+    const numAnimRafs = new Map();
+    function animateNumber(elOrId, targetNum, formatter, duration = 340) {
+      const el = typeof elOrId === "string" ? $(elOrId) : elOrId;
+      if (!el) return;
+      const key = typeof elOrId === "string" ? elOrId : (el.id || el);
+      const toVal = Number(targetNum) || 0;
+      const hasPrev = numAnimVals.has(key);
+      const fromVal = hasPrev ? numAnimVals.get(key) : toVal;
+
+      if (numAnimRafs.has(key)) {
+        cancelAnimationFrame(numAnimRafs.get(key));
+        numAnimRafs.delete(key);
+      }
+
+      numAnimVals.set(key, toVal);
+      if (!hasPrev || fromVal === toVal) {
+        el.textContent = formatter(toVal);
+        return;
+      }
+
+      const start = performance.now();
+      function step(now) {
+        const p = Math.min(1, (now - start) / duration);
+        // Smooth cubic ease-out
+        const eased = 1 - Math.pow(1 - p, 3);
+        const cur = fromVal + (toVal - fromVal) * eased;
+        el.textContent = formatter(p >= 1 ? toVal : Math.round(cur));
+        if (p < 1) {
+          numAnimRafs.set(key, requestAnimationFrame(step));
+        } else {
+          numAnimRafs.delete(key);
+        }
+      }
+      numAnimRafs.set(key, requestAnimationFrame(step));
     }
 
     function fmtDate(iso) {
@@ -3060,8 +3286,32 @@
       setSyncStatus(false, "Error");
     }
 
+    function setHomeSkeletonVisible(loading) {
+      const skel = $("homeSkeleton");
+      const live = $("homeLiveContent");
+      if (!skel || !live) return;
+      skel.classList.toggle("hidden", !loading);
+      live.classList.toggle("hidden", loading);
+      if (!loading) {
+        live.classList.remove("view-animate");
+        void live.offsetWidth;
+        live.classList.add("view-animate");
+      }
+    }
+
+    function markLoaded(part) {
+      state.loadedFlags[part] = true;
+      if (!state.dataReady && state.loadedFlags.shops && state.loadedFlags.orders && state.loadedFlags.payments) {
+        state.dataReady = true;
+        setHomeSkeletonVisible(false);
+      }
+    }
+
     function startListeners() {
       $("dbErrorBox").classList.add("hidden");
+      state.dataReady = false;
+      state.loadedFlags = { shops: false, orders: false, payments: false };
+      setHomeSkeletonVisible(true);
       setSyncStatus(navigator.onLine, navigator.onLine ? "Synced" : "Offline");
 
       const u1 = onSnapshot(collection(db, "shops"), (snap) => {
@@ -3070,8 +3320,9 @@
         state.trashedShops = all.filter((x) => !!x.deleted);
         state.shops.sort((a, b) => (a.name || "").localeCompare(b.name || ""));
         $("dbErrorBox").classList.add("hidden");
+        markLoaded("shops");
         render();
-      }, handleDbError);
+      }, (err) => { setHomeSkeletonVisible(false); handleDbError(err); });
 
       const u2 = onSnapshot(collection(db, "orders"), (snap) => {
         const all = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
@@ -3083,11 +3334,11 @@
           if (da !== db2) return da.localeCompare(db2);
           return (b.createdAtMs || 0) - (a.createdAtMs || 0);
         });
-        // Prune selected IDs that are no longer active
         const activeIds = new Set(state.orders.map((o) => o.id));
         state.selectedOrderIds.forEach((id) => { if (!activeIds.has(id)) state.selectedOrderIds.delete(id); });
+        markLoaded("orders");
         render();
-      }, handleDbError);
+      }, (err) => { setHomeSkeletonVisible(false); handleDbError(err); });
 
       const u3 = onSnapshot(collection(db, "payments"), (snap) => {
         const all = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
@@ -3099,8 +3350,9 @@
           if (da !== db2) return da.localeCompare(db2);
           return (b.createdAtMs || 0) - (a.createdAtMs || 0);
         });
+        markLoaded("payments");
         render();
-      }, handleDbError);
+      }, (err) => { setHomeSkeletonVisible(false); handleDbError(err); });
 
       const u4 = onSnapshot(doc(db, "settings", "rateCard"), (snap) => {
         if (snap.exists()) {
@@ -3267,9 +3519,16 @@
       };
       const activeSec = $(activeSecMap[view]);
       if (activeSec) {
-        activeSec.classList.remove("view-animate");
+        const prevIdx = navMap[prevView] ?? 0;
+        let animCls = "view-animate";
+        if (view === "detail" && prevView !== "detail") animCls = "view-animate-right";
+        else if (prevView === "detail" && view === "shops") animCls = "view-animate-left";
+        else if (activeIdx > prevIdx) animCls = "view-animate-right";
+        else if (activeIdx < prevIdx) animCls = "view-animate-left";
+
+        activeSec.classList.remove("view-animate", "view-animate-right", "view-animate-left");
         void activeSec.offsetWidth;
-        activeSec.classList.add("view-animate");
+        activeSec.classList.add(animCls);
       }
 
       if (view === "shops") $("topbarTitle").textContent = "Ridden Book";
@@ -3295,6 +3554,7 @@
         }
       }
       const ms = $("mainScroll"); if (ms) ms.scrollTop = 0;
+      updateFabMorphForScroll();
     }
 
     function render() {
@@ -3315,11 +3575,11 @@
     function renderBusinessSummary() {
       const s = computeBusinessSummary(state.summaryPeriod);
       if ($("summaryRangeText")) $("summaryRangeText").textContent = s.label;
-      if ($("sumBilledVal")) $("sumBilledVal").textContent = fmtINR(s.billed);
+      animateNumber("sumBilledVal", s.billed, fmtINR);
       if ($("sumBilledSub")) $("sumBilledSub").textContent = `${s.orderCount} ${s.orderCount === 1 ? "order" : "orders"}`;
-      if ($("sumCollVal")) $("sumCollVal").textContent = fmtINR(s.collected);
+      animateNumber("sumCollVal", s.collected, fmtINR);
       if ($("sumCollSub")) $("sumCollSub").textContent = `Cash ${fmtINR(s.cash)} · UPI ${fmtINR(s.upi)}`;
-      if ($("sumPcsVal")) $("sumPcsVal").textContent = `${s.totalPcs} ${s.totalPcs === 1 ? "pc" : "pcs"}`;
+      animateNumber("sumPcsVal", s.totalPcs, (n) => `${n} ${n === 1 ? "pc" : "pcs"}`);
       if ($("sumPcsSub")) $("sumPcsSub").textContent = `${s.deliveredPcs} delivered`;
       if ($("sumTopGarmentVal")) $("sumTopGarmentVal").textContent = s.topGarment ? s.topGarment.name : "—";
       if ($("sumTopGarmentSub")) {
@@ -3427,11 +3687,11 @@
         return { shop: sh, m };
       });
 
-      $("statPending").textContent = fmtINR(grandPending);
+      animateNumber("statPending", grandPending, fmtINR);
       $("statShopsCount").textContent = `${state.shops.length} dealer ${state.shops.length === 1 ? "shop" : "shops"}`;
-      $("statEarned").textContent = fmtINR(grandEarned);
+      animateNumber("statEarned", grandEarned, fmtINR);
       $("statBilledSub").textContent = `${fmtINR(grandBilled)} billed`;
-      $("statInProgress").textContent = `${grandOpenPcs} ${grandOpenPcs === 1 ? "pc" : "pcs"}`;
+      animateNumber("statInProgress", grandOpenPcs, (n) => `${n} ${n === 1 ? "pc" : "pcs"}`);
 
       const gEntries = Object.entries(openGarments).sort((a, b) => b[1] - a[1]);
       let mixText = "All clear";
@@ -3462,7 +3722,7 @@
         }
       }
 
-      $("statActiveValue").textContent = fmtINR(grandActiveVal);
+      animateNumber("statActiveValue", grandActiveVal, fmtINR);
       $("statOrdersCount").textContent = `${grandOpenOrders} ${grandOpenOrders === 1 ? "order" : "orders"} · ${grandOpenShops} ${grandOpenShops === 1 ? "shop" : "shops"}`;
 
       const q = state.searchQuery.trim().toLowerCase();
@@ -5935,6 +6195,114 @@
       state.activeProgressIdx = idx;
     });
 
+    // --- SCROLL-MORPHING FLOATING BUTTON (+ New Work <-> compact +) ---
+    let fabScrollRaf = null;
+    function updateFabMorphForScroll() {
+      const fab = $("fabNewWork");
+      const scroller = $("mainScroll");
+      if (!fab || !scroller) return;
+      // Show compact + on Rates tab or whenever scrolled past 28px; expanded pill at top of Shops/Work/Detail
+      const shouldCompact = state.currentView === "settings" || scroller.scrollTop > 28;
+      fab.classList.toggle("is-compact", shouldCompact);
+    }
+    $("mainScroll").addEventListener("scroll", () => {
+      if (fabScrollRaf) return;
+      fabScrollRaf = requestAnimationFrame(() => {
+        fabScrollRaf = null;
+        updateFabMorphForScroll();
+      });
+    }, { passive: true });
+
+    // --- SWIPE-LEFT-TO-CLOSE GESTURE FOR ☰ WORK DRAWER ---
+    (function initDrawerSwipeClose() {
+      const backdrop = $("workDrawerModal");
+      const panel = backdrop?.querySelector(".drawer-panel");
+      if (!backdrop || !panel) return;
+
+      let active = false;
+      let pid = null;
+      let sx = 0, sy = 0, lastDx = 0;
+      let mode = null;
+
+      panel.addEventListener("pointerdown", (e) => {
+        if (backdrop.classList.contains("hidden") || backdrop.classList.contains("is-closing")) return;
+        active = true;
+        pid = e.pointerId;
+        sx = e.clientX;
+        sy = e.clientY;
+        lastDx = 0;
+        mode = null;
+      });
+
+      panel.addEventListener("pointermove", (e) => {
+        if (!active || e.pointerId !== pid) return;
+        const dx = e.clientX - sx;
+        const dy = e.clientY - sy;
+        if (!mode) {
+          if (dx < -8 && Math.abs(dx) > Math.abs(dy)) {
+            mode = "h";
+            panel.classList.add("is-dragging");
+            panel.classList.remove("is-snapping");
+            try { panel.setPointerCapture(e.pointerId); } catch {}
+          } else if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) {
+            mode = "v";
+            return;
+          } else {
+            return;
+          }
+        }
+        if (mode === "h") {
+          lastDx = Math.min(0, dx);
+          panel.style.transform = `translate3d(${lastDx}px, 0, 0)`;
+          const ratio = Math.max(0, 1 + lastDx / Math.max(200, panel.clientWidth));
+          backdrop.style.backgroundColor = `rgba(15, 23, 42, ${(0.48 * ratio).toFixed(3)})`;
+        }
+      });
+
+      function endDrawerDrag(e) {
+        if (!active || (e && e.pointerId !== pid)) return;
+        active = false;
+        pid = null;
+        if (mode === "h") {
+          const threshold = Math.max(68, panel.clientWidth * 0.28);
+          panel.classList.remove("is-dragging");
+          if (Math.abs(lastDx) >= threshold) {
+            panel.classList.add("is-snapping");
+            panel.style.transform = "translate3d(-100%, 0, 0)";
+            backdrop.style.backgroundColor = "rgba(15, 23, 42, 0)";
+            setTimeout(() => {
+              panel.classList.remove("is-snapping");
+              panel.style.transform = "";
+              backdrop.style.backgroundColor = "";
+              closeModal("workDrawerModal", false, false, true);
+            }, 220);
+          } else {
+            panel.classList.add("is-snapping");
+            panel.style.transform = "translate3d(0, 0, 0)";
+            backdrop.style.backgroundColor = "";
+            setTimeout(() => {
+              panel.classList.remove("is-snapping");
+              panel.style.transform = "";
+            }, 240);
+          }
+        }
+        mode = null;
+        lastDx = 0;
+      }
+
+      panel.addEventListener("pointerup", endDrawerDrag);
+      panel.addEventListener("pointercancel", () => {
+        active = false;
+        pid = null;
+        mode = null;
+        lastDx = 0;
+        panel.classList.remove("is-dragging", "is-snapping");
+        panel.style.transform = "";
+        backdrop.style.backgroundColor = "";
+      });
+    })();
+
+    updateFabMorphForScroll();
     renderRatesEditor();
 
     // --- PWA SERVICE WORKER & ONE-TAP INSTALL ---
