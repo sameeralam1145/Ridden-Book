@@ -97,6 +97,21 @@
       padding: 24px 18px;
       background: #ffffff;
     }
+    @keyframes logoBreathe {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.07); opacity: 0.78; }
+    }
+    @keyframes appFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .auth-screen {
+      transition: opacity 0.24s ease;
+    }
+    .auth-screen.is-fading {
+      opacity: 0;
+      pointer-events: none;
+    }
     .splash-wrap {
       display: flex;
       flex-direction: column;
@@ -105,6 +120,12 @@
       gap: 14px;
       color: #000000;
       text-align: center;
+    }
+    .splash-wrap .brand-mark {
+      animation: logoBreathe 1.8s ease-in-out infinite;
+    }
+    .app-shell {
+      animation: appFadeIn 0.26s ease-out;
     }
     .auth-card {
       width: 100%;
@@ -373,132 +394,94 @@
       margin: 0 auto;
     }
 
-    /* Summary Grid */
+    /* Summary Grid — Silky 1:1 Horizontal Swipe Carousels */
     .summary-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 22px;
+      margin-bottom: 16px;
       align-items: stretch;
     }
-    .stat-card {
+    .stat-carousel {
+      position: relative;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px;
-      box-shadow: var(--shadow);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.045), 0 1px 2px rgba(0, 0, 0, 0.03);
+      overflow: hidden;
       min-width: 0;
-    }
-    .stat-stack {
-      position: relative;
-      display: grid;
-      min-width: 0;
-      z-index: 2;
+      min-height: 108px;
       touch-action: pan-y;
       cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.2s ease;
     }
-    .stat-stack:focus-visible {
+    .stat-carousel:active {
+      transform: scale(0.988);
+    }
+    .stat-carousel:focus-visible {
       outline: 2px solid var(--primary);
-      outline-offset: 3px;
-      border-radius: var(--radius);
+      outline-offset: 2px;
     }
-    .stack-card {
-      grid-area: 1 / 1;
-      position: relative;
+    .stat-track {
+      display: flex;
+      width: 200%;
+      height: 100%;
+      will-change: transform;
+      transform: translate3d(0%, 0, 0);
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .stat-track.is-dragging {
+      transition: none;
+    }
+    .stat-slide {
+      width: 50%;
+      flex: 0 0 50%;
+      padding: 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 112px;
-      overflow: hidden;
-      will-change: transform, opacity;
-      transform-origin: center center;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-                  opacity 0.24s ease,
-                  background-color 0.24s ease,
-                  border-color 0.24s ease,
-                  box-shadow 0.24s ease;
+      min-width: 0;
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
     }
-    .stack-card.is-front {
-      z-index: 2;
-      transform: translate3d(0, 0, 0) scale(1);
+    .stat-slide.is-inactive {
+      transform: scale(0.95);
+      opacity: 0.55;
+    }
+    .stat-slide.is-active {
+      transform: scale(1);
       opacity: 1;
-      background: var(--surface);
-      border-color: var(--border);
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
     }
-    .stack-card.is-back {
-      z-index: 1;
-      transform: translate3d(0, 8px, 0) scale(0.935);
-      opacity: 0.92;
-      background: #efefef;
-      border-color: #d9d9d9;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-      pointer-events: none;
-    }
-    .stack-card.is-dragging {
-      transition: none;
-    }
-    @keyframes deckSendBackRight {
-      0%   { z-index: 2; transform: translate3d(0, 0, 0) scale(1) rotate(0deg); opacity: 1; }
-      45%  { z-index: 2; transform: translate3d(26px, -6px, 0) scale(0.97) rotate(2.5deg); opacity: 0.94; }
-      52%  { z-index: 1; transform: translate3d(18px, 4px, 0) scale(0.945) rotate(1.2deg); opacity: 0.92; }
-      100% { z-index: 1; transform: translate3d(0, 8px, 0) scale(0.935) rotate(0deg); opacity: 0.92; }
-    }
-    @keyframes deckSendBackLeft {
-      0%   { z-index: 2; transform: translate3d(0, 0, 0) scale(1) rotate(0deg); opacity: 1; }
-      45%  { z-index: 2; transform: translate3d(-18px, -6px, 0) scale(0.97) rotate(-2.5deg); opacity: 0.94; }
-      52%  { z-index: 1; transform: translate3d(-12px, 4px, 0) scale(0.945) rotate(-1.2deg); opacity: 0.92; }
-      100% { z-index: 1; transform: translate3d(0, 8px, 0) scale(0.935) rotate(0deg); opacity: 0.92; }
-    }
-    @keyframes deckBringFront {
-      0%   { z-index: 1; transform: translate3d(0, 8px, 0) scale(0.935); opacity: 0.92; }
-      45%  { z-index: 1; transform: translate3d(0, -3px, 0) scale(0.985); opacity: 0.98; }
-      52%  { z-index: 2; transform: translate3d(0, -3px, 0) scale(0.99); opacity: 1; }
-      100% { z-index: 2; transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
-    }
-    .stack-card.anim-back-right {
-      animation: deckSendBackRight 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    .stack-card.anim-back-left {
-      animation: deckSendBackLeft 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    .stack-card.anim-front {
-      animation: deckBringFront 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    .stat-card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      margin-bottom: 4px;
-    }
-    .stat-dots {
+    .stat-dots-overlay {
+      position: absolute;
+      top: 14px;
+      right: 13px;
+      z-index: 3;
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      flex-shrink: 0;
+      pointer-events: none;
     }
     .stat-dot {
       width: 5px;
       height: 5px;
-      border-radius: 50%;
+      border-radius: 999px;
       background: #d4d4d4;
-      transition: background-color 0.22s ease, transform 0.22s ease;
+      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.24s ease;
     }
     .stat-dot.active {
+      width: 14px;
       background: var(--primary);
-      transform: scale(1.2);
     }
     .stat-label {
       font-size: 12px;
       color: var(--text-muted);
       font-weight: 600;
       margin-bottom: 4px;
+      padding-right: 28px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .stat-card-top .stat-label { margin-bottom: 0; }
     .stat-val {
       font-size: 22px;
       font-weight: 800;
@@ -547,7 +530,12 @@
     }
 
     /* Mini segmented progress bar inside In Progress card */
+    @keyframes barShimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(220%); }
+    }
     .mini-bar {
+      position: relative;
       display: flex;
       gap: 2px;
       height: 4px;
@@ -556,10 +544,45 @@
       background: var(--surface-2);
       margin-top: 8px;
     }
+    .mini-bar.is-running::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      animation: barShimmer 2.4s ease-in-out infinite;
+      pointer-events: none;
+    }
     .mini-bar-seg {
       height: 100%;
       border-radius: 999px;
-      transition: width 0.25s ease;
+      transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes runDotPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.75); }
+    }
+    .run-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      margin-right: 5px;
+      flex-shrink: 0;
+      animation: runDotPulse 1.7s ease-in-out infinite;
+    }
+    @keyframes cardEnter {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .card-enter {
+      animation: cardEnter 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .fab-btn.is-hidden-scale {
+      opacity: 0;
+      transform: scale(0.65) translateY(16px);
+      pointer-events: none;
     }
     .stat-jump-link {
       display: inline-flex;
@@ -1105,13 +1128,18 @@
       0%, 100% { opacity: 1; transform: scale(1); }
       50% { opacity: 0.45; transform: scale(0.85); }
     }
+    @keyframes liveRing {
+      0% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.45); }
+      70% { box-shadow: 0 0 0 6px rgba(5, 150, 105, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0); }
+    }
     .live-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
       background: var(--green);
       flex-shrink: 0;
-      animation: pulseDot 1.6s ease-in-out infinite;
+      animation: liveRing 1.8s ease-out infinite;
     }
     .live-dot.paused {
       background: var(--text-muted);
@@ -1528,24 +1556,50 @@
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.20);
     }
 
-    /* Modals */
+    /* Modals & Drawers — Smooth Open + Smooth Close Animations */
+    @keyframes backdropFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes backdropFadeOut {
+      from { opacity: 1; }
+      to { opacity: 0; }
+    }
+    @keyframes sheetIn {
+      from { transform: translate3d(0, 34px, 0) scale(0.985); opacity: 0; }
+      to { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+    }
+    @keyframes sheetOut {
+      from { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+      to { transform: translate3d(0, 32px, 0) scale(0.98); opacity: 0; }
+    }
+    @keyframes drawerInLeft {
+      from { transform: translate3d(-100%, 0, 0); }
+      to { transform: translate3d(0, 0, 0); }
+    }
+    @keyframes drawerOutLeft {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(-100%, 0, 0); }
+    }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 50;
-      background: rgba(15, 23, 42, 0.55);
+      background: rgba(15, 23, 42, 0.48);
       display: flex;
       align-items: flex-end;
       justify-content: center;
+      animation: backdropFadeIn 0.22s ease-out forwards;
+    }
+    .modal-backdrop.is-closing {
+      pointer-events: none;
+      animation: backdropFadeOut 0.20s ease-in forwards;
     }
     @media (min-width: 600px) {
       .modal-backdrop { align-items: center; padding: 16px; }
     }
-    /* Slide-Out Left Drawer — MUST come after .modal-backdrop media query */
-    @keyframes drawerInLeft {
-      from { transform: translateX(-100%); }
-      to { transform: translateX(0); }
-    }
+    /* Slide-Out Left Drawer — AFTER .modal-backdrop media query */
     .modal-backdrop.drawer-backdrop {
       align-items: stretch !important;
       justify-content: flex-start !important;
@@ -1562,9 +1616,13 @@
       overscroll-behavior-y: contain;
       border-radius: 0 20px 20px 0;
       box-shadow: 6px 0 30px rgba(0, 0, 0, 0.18);
-      animation: drawerInLeft 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: drawerInLeft 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
       display: flex;
       flex-direction: column;
+      will-change: transform;
+    }
+    .modal-backdrop.is-closing .drawer-panel {
+      animation: drawerOutLeft 0.20s cubic-bezier(0.4, 0, 1, 1) forwards;
     }
     .drawer-sec-label {
       font-size: 11px;
@@ -1595,9 +1653,9 @@
       gap: 10px;
       cursor: pointer;
       text-align: left;
-      transition: background 0.14s ease, color 0.14s ease, transform 0.08s ease;
+      transition: background 0.16s ease, color 0.16s ease, transform 0.1s ease;
     }
-    .drawer-item:active { transform: scale(0.98); }
+    .drawer-item:active { transform: scale(0.97); }
     .drawer-item.active {
       background: var(--primary);
       color: #ffffff;
@@ -1621,10 +1679,6 @@
       background: rgba(255, 255, 255, 0.22);
       color: #ffffff;
     }
-    @keyframes sheetUp {
-      from { transform: translateY(24px); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
-    }
     .modal-sheet {
       width: 100%;
       max-width: 560px;
@@ -1635,7 +1689,11 @@
       background: var(--surface);
       border-radius: 20px 20px 0 0;
       padding: 18px 18px calc(22px + var(--safe-bottom));
-      animation: sheetUp 0.18s ease-out;
+      animation: sheetIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      will-change: transform, opacity;
+    }
+    .modal-backdrop.is-closing .modal-sheet {
+      animation: sheetOut 0.19s cubic-bezier(0.4, 0, 1, 1) forwards;
     }
     @media (min-width: 600px) {
       .modal-sheet { border-radius: 20px; padding: 22px; }
@@ -1656,7 +1714,9 @@
       font-size: 18px;
       cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center;
+      transition: transform 0.1s ease, background 0.14s ease;
     }
+    .icon-btn:active { transform: scale(0.92); }
 
     /* Order Line Item Editor */
     .line-box {
@@ -1778,8 +1838,12 @@
     .empty-box p { margin: 0 0 16px; font-size: 14px; color: var(--text-muted); }
 
     @keyframes toastIn {
-      from { opacity: 0; transform: translate(-50%, -8px); }
-      to { opacity: 1; transform: translate(-50%, 0); }
+      from { opacity: 0; transform: translate(-50%, -12px) scale(0.95); }
+      to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    }
+    @keyframes toastOut {
+      from { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      to { opacity: 0; transform: translate(-50%, -10px) scale(0.96); }
     }
     .toast {
       position: fixed;
@@ -1798,7 +1862,10 @@
       text-align: center;
       white-space: nowrap;
       pointer-events: none;
-      animation: toastIn 0.16s ease-out;
+      animation: toastIn 0.20s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .toast.is-leaving {
+      animation: toastOut 0.18s ease-in forwards;
     }
   </style>
 </head>
@@ -1863,6 +1930,12 @@
           </div>
         </div>
         <div class="topbar-right">
+          <button id="workSelectBtn" class="search-icon-btn hidden" type="button" aria-label="Select multiple orders" title="Select orders">
+            <svg fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3.5" y="3.5" width="17" height="17" rx="4.5" />
+              <path d="M8.5 12.2l2.4 2.4 4.8-5.1" />
+            </svg>
+          </button>
           <button id="searchToggleBtn" class="search-icon-btn" aria-label="Search" title="Search">
             <svg fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="11" cy="11" r="7" />
@@ -1895,56 +1968,44 @@
       <!-- TAB 1: SHOPS -->
       <section id="viewShops">
         <div class="summary-grid">
-          <div id="statDeck" class="stat-stack" role="button" tabindex="0" aria-label="Switch between Total Pending and Total Earning">
-            <div id="statCardPending" class="stat-card stack-card is-front">
-              <div class="stat-card-top">
-                <div class="stat-label">Total Pending</div>
-                <div class="stat-dots" aria-hidden="true">
-                  <span class="stat-dot active"></span>
-                  <span class="stat-dot"></span>
-                </div>
-              </div>
-              <div id="statPending" class="stat-val text-red">₹0</div>
-              <div id="statShopsCount" class="stat-sub">0 dealer shops</div>
+          <div id="statDeck" class="stat-carousel" role="button" tabindex="0" aria-label="Swipe or tap between Total Pending and Total Earning">
+            <div class="stat-dots-overlay" aria-hidden="true">
+              <span class="stat-dot active"></span>
+              <span class="stat-dot"></span>
             </div>
-            <div id="statCardEarning" class="stat-card stack-card is-back" aria-hidden="true">
-              <div class="stat-card-top">
-                <div class="stat-label">Total Earning</div>
-                <div class="stat-dots" aria-hidden="true">
-                  <span class="stat-dot"></span>
-                  <span class="stat-dot active"></span>
-                </div>
+            <div class="stat-track">
+              <div class="stat-slide is-active">
+                <div class="stat-label">Total Pending</div>
+                <div id="statPending" class="stat-val text-red">₹0</div>
+                <div id="statShopsCount" class="stat-sub">0 dealer shops</div>
               </div>
-              <div id="statEarned" class="stat-val text-green">₹0</div>
-              <div id="statBilledSub" class="stat-sub">₹0 billed</div>
+              <div class="stat-slide is-inactive">
+                <div class="stat-label">Total Earning</div>
+                <div id="statEarned" class="stat-val text-green">₹0</div>
+                <div id="statBilledSub" class="stat-sub">₹0 billed</div>
+              </div>
             </div>
           </div>
 
-          <div id="progressDeck" class="stat-stack" role="button" tabindex="0" aria-label="Switch between In Progress and Active Value">
-            <div id="progCardPcs" class="stat-card stack-card is-front">
-              <div class="stat-card-top">
-                <div class="stat-label">In Progress</div>
-                <div class="stat-dots" aria-hidden="true">
-                  <span class="stat-dot active"></span>
-                  <span class="stat-dot"></span>
-                </div>
-              </div>
-              <div id="statInProgress" class="stat-val text-amber">0 pcs</div>
-              <div>
-                <div id="statGarmentMix" class="stat-sub">All clear</div>
-                <div id="statProgBar" class="mini-bar" aria-hidden="true"></div>
-              </div>
+          <div id="progressDeck" class="stat-carousel" role="button" tabindex="0" aria-label="Swipe or tap between In Progress and Active Value">
+            <div class="stat-dots-overlay" aria-hidden="true">
+              <span class="stat-dot active"></span>
+              <span class="stat-dot"></span>
             </div>
-            <div id="progCardVal" class="stat-card stack-card is-back" aria-hidden="true">
-              <div class="stat-card-top">
-                <div class="stat-label">Active Value</div>
-                <div class="stat-dots" aria-hidden="true">
-                  <span class="stat-dot"></span>
-                  <span class="stat-dot active"></span>
+            <div class="stat-track">
+              <div class="stat-slide is-active">
+                <div class="stat-label">In Progress</div>
+                <div id="statInProgress" class="stat-val text-amber">0 pcs</div>
+                <div>
+                  <div id="statGarmentMix" class="stat-sub">All clear</div>
+                  <div id="statProgBar" class="mini-bar" aria-hidden="true"></div>
                 </div>
               </div>
-              <div id="statActiveValue" class="stat-val text-blue">₹0</div>
-              <div id="statOrdersCount" class="stat-sub">0 orders · 0 shops</div>
+              <div class="stat-slide is-inactive">
+                <div class="stat-label">Active Value</div>
+                <div id="statActiveValue" class="stat-val text-blue">₹0</div>
+                <div id="statOrdersCount" class="stat-sub">0 orders · 0 shops</div>
+              </div>
             </div>
           </div>
         </div>
@@ -2057,7 +2118,7 @@
           <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
             <button id="logoutBtn" class="btn btn-red btn-sm">Sign Out</button>
             <div style="display:flex; align-items:center; gap:8px;">
-              <span class="ver-pill">v14</span>
+              <span class="ver-pill">v15</span>
               <div id="syncPill" class="sync-pill">
                 <span class="sync-dot"></span>
                 <span id="syncText">Synced</span>
@@ -2211,8 +2272,9 @@
           <label>Tags (Optional)</label>
           <div class="tag-chips-row" id="orderTagChips">
             <button type="button" class="tag-chip" data-tag="Urgent">Urgent</button>
-            <button type="button" class="tag-chip" data-tag="Fitting">Fitting</button>
-            <button type="button" class="tag-chip" data-tag="Pasting">Pasting</button>
+            <button type="button" class="tag-chip" data-tag="Trial">Trial</button>
+            <button type="button" class="tag-chip" data-tag="Alteration">Alteration</button>
+            <button type="button" class="tag-chip" data-tag="VIP">VIP</button>
           </div>
         </div>
 
@@ -2386,13 +2448,8 @@
         <button type="button" class="group-seg-btn" data-work-group="garment">Garment</button>
       </div>
 
-      <div class="drawer-divider"></div>
-      <div class="drawer-sec-label" style="margin-top:6px;">Actions</div>
-      <div class="drawer-filter-list">
-        <button type="button" class="drawer-item" id="drawerBatchBtn">
-          <span>Select Multiple</span>
-          <span class="drawer-count">&#10003;</span>
-        </button>
+      <div class="drawer-divider" style="margin-top:auto;"></div>
+      <div class="drawer-filter-list" style="margin-top:6px;">
         <button type="button" class="drawer-item" id="drawerTrashBtn">
           <span>Trash Bin</span>
           <span class="drawer-count" id="trashDrawerCount">0</span>
@@ -2798,21 +2855,83 @@
       };
     }
 
+    const STAGE_RANK = { received: 0, cutting: 1, stitching: 2, ready: 3, delivered: 4 };
+
+    function inferEventStage(ev) {
+      if (ev?.stage && STAGE_RANK[ev.stage] !== undefined) return ev.stage;
+      if (ev?.type === "received") return "received";
+      if (ev?.type === "delivered") return "delivered";
+      const lbl = String(ev?.label || "").trim().toLowerCase();
+      if (STAGE_RANK[lbl] !== undefined) return lbl;
+      return null;
+    }
+
+    // Strict forward-only timeline: each stage appears at most once in order up to currentStage.
+    // Stepping backwards automatically removes any later stages (and cleans up legacy duplicates!).
+    function buildForwardTimeline(order, targetStage, nowMs = Date.now(), overrideRecMs = null) {
+      const target = STAGE_RANK[targetStage] !== undefined ? targetStage : "received";
+      const targetRank = STAGE_RANK[target];
+      const recMs = overrideRecMs !== null ? overrideRecMs : getOrderIntakeMs(order);
+
+      // Collect latest timestamp recorded for each valid stage <= targetRank
+      const stageMap = {};
+      if (Array.isArray(order?.timeline)) {
+        order.timeline.forEach((ev) => {
+          const stKey = inferEventStage(ev);
+          if (!stKey) return;
+          const r = STAGE_RANK[stKey];
+          if (r <= targetRank) {
+            // Keep first recorded received time, or update stage timestamp cleanly
+            if (stKey === "received") {
+              if (!stageMap.received) stageMap.received = Number(ev.atMs) || recMs;
+            } else {
+              stageMap[stKey] = Number(ev.atMs) || 0;
+            }
+          }
+        });
+      }
+
+      // Always keep Received first
+      stageMap.received = recMs || stageMap.received || 0;
+
+      // Ensure targetStage itself has a fresh timestamp if newly reached (or if missing)
+      if (target !== "received" && (!stageMap[target] || getOrderStage(order) !== target)) {
+        stageMap[target] = nowMs;
+      }
+
+      const out = [];
+      WORK_STAGES.forEach((s) => {
+        const r = STAGE_RANK[s.key];
+        if (r > targetRank) return;
+        if (s.key === "received") {
+          const ts = stageMap.received || 0;
+          out.push({
+            type: "received",
+            stage: "received",
+            label: "Received",
+            atMs: ts,
+            dateOnly: !ts ? (order?.receivedDate || "") : ""
+          });
+        } else if (stageMap[s.key] !== undefined) {
+          const ts = stageMap[s.key] || 0;
+          out.push({
+            type: s.key === "delivered" ? "delivered" : "stage",
+            stage: s.key,
+            label: s.label,
+            atMs: ts,
+            dateOnly: (s.key === "delivered" && !ts) ? (order?.deliveredDate || "") : ""
+          });
+        }
+      });
+      return out;
+    }
+
     function getOrderTimeline(order) {
-      if (Array.isArray(order.timeline) && order.timeline.length > 0) {
-        return order.timeline;
-      }
-      const list = [];
-      const recMs = getOrderIntakeMs(order);
-      list.push({ type: "received", label: "Received", atMs: recMs, dateOnly: !recMs ? order.receivedDate : "" });
-      const stg = getOrderStage(order);
-      if (stg !== "received" && stg !== "delivered") {
-        list.push({ type: "stage", label: getStageMeta(stg).label, atMs: Number(order.stageUpdatedAtMs) || 0 });
-      }
-      if (stg === "delivered") {
-        list.push({ type: "delivered", label: "Delivered", atMs: Number(order.deliveredAtMs) || 0, dateOnly: !order.deliveredAtMs ? order.deliveredDate : "" });
-      }
-      return list;
+      const curStage = getOrderStage(order);
+      const fallbackMs = curStage === "delivered"
+        ? (Number(order?.deliveredAtMs) || Number(order?.stageUpdatedAtMs) || 0)
+        : (Number(order?.stageUpdatedAtMs) || 0);
+      return buildForwardTimeline(order, curStage, fallbackMs);
     }
 
     function esc(str) {
@@ -2824,15 +2943,23 @@
     }
 
     let toastTimer = null;
+    let toastHideTimer = null;
     function showToast(msg, duration = 2600) {
       const el = $("toast");
+      clearTimeout(toastTimer);
+      clearTimeout(toastHideTimer);
       el.textContent = msg;
-      el.classList.remove("hidden");
+      el.classList.remove("hidden", "is-leaving");
       el.style.animation = "none";
       void el.offsetWidth;
       el.style.animation = "";
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add("hidden"), duration);
+      toastTimer = setTimeout(() => {
+        el.classList.add("is-leaving");
+        toastHideTimer = setTimeout(() => {
+          el.classList.add("hidden");
+          el.classList.remove("is-leaving");
+        }, 190);
+      }, duration);
     }
 
     function setSyncStatus(ok, text) {
@@ -2846,7 +2973,14 @@
 
     // --- AUTH ---
     onAuthStateChanged(auth, (user) => {
-      $("loadingScreen").classList.add("hidden");
+      const splash = $("loadingScreen");
+      if (!splash.classList.contains("hidden")) {
+        splash.classList.add("is-fading");
+        setTimeout(() => {
+          splash.classList.add("hidden");
+          splash.classList.remove("is-fading");
+        }, 220);
+      }
       clearListeners();
       state.user = user;
       if (user) {
@@ -3068,6 +3202,7 @@
       $("viewSettings").classList.toggle("hidden", view !== "settings");
       $("backBtn").classList.toggle("hidden", view !== "detail");
       $("workMenuBtn").classList.toggle("hidden", view !== "orders");
+      $("workSelectBtn").classList.toggle("hidden", view !== "orders");
       $("topbarSub").classList.toggle("hidden", view !== "orders");
       $("headerLogo").classList.toggle("hidden", view !== "shops");
       const canSearch = (view === "shops" || view === "orders");
@@ -3150,6 +3285,15 @@
       }
 
       render();
+      if (activeSec) {
+        const cards = activeSec.querySelectorAll(".card");
+        for (let i = 0; i < Math.min(6, cards.length); i++) {
+          cards[i].classList.remove("card-enter");
+          cards[i].style.animationDelay = `${i * 28}ms`;
+          void cards[i].offsetWidth;
+          cards[i].classList.add("card-enter");
+        }
+      }
       const ms = $("mainScroll"); if (ms) ms.scrollTop = 0;
     }
 
@@ -3303,6 +3447,7 @@
       // Stage-colored mini bar (slate=Received, blue=Cutting, amber=Stitching, teal=Ready)
       const barEl = $("statProgBar");
       if (barEl) {
+        barEl.classList.toggle("is-running", grandOpenOrders > 0);
         if (grandOpenOrders === 0) {
           barEl.innerHTML = `<div class="mini-bar-seg" style="width:100%; background:#e5e5e5;"></div>`;
         } else {
@@ -3488,7 +3633,7 @@
       }
       const meta = getStageMeta(newStage);
       const nowMs = Date.now();
-      const timeline = [...getOrderTimeline(order), { type: "stage", stage: newStage, label: meta.label, atMs: nowMs }];
+      const timeline = buildForwardTimeline(order, newStage, nowMs);
       try {
         await updateDoc(doc(db, "orders", orderId), {
           stage: newStage,
@@ -3507,7 +3652,9 @@
     function renderTagBadges(order) {
       return getOrderTags(order).map((t) => {
         if (t === "Urgent") return `<span class="badge badge-red">Urgent</span>`;
-        if (t === "Pasting") return `<span class="badge badge-dark">Pasting</span>`;
+        if (t === "Trial") return `<span class="badge badge-blue">Trial</span>`;
+        if (t === "Alteration") return `<span class="badge badge-amber">Alteration</span>`;
+        if (t === "VIP") return `<span class="badge badge-dark">VIP</span>`;
         return `<span class="badge badge-gray">${esc(t)}</span>`;
       }).join("");
     }
@@ -3526,7 +3673,7 @@
 
       const statusBadge = isDel
         ? `<span class="badge badge-green">Delivered ${fmtShortDate(order.deliveredDate)}</span>`
-        : `<span class="badge ${stgMeta.badgeCls}">${stgMeta.label}</span>`;
+        : `<span class="badge ${stgMeta.badgeCls}"><span class="run-dot"></span>${stgMeta.label}</span>`;
       const dueInline = due.hasDue ? `<span class="badge ${due.cls}" style="padding:1px 6px; font-size:10.5px;">${due.label}</span>` : "";
       const tagsHtml = renderTagBadges(order);
 
@@ -3751,7 +3898,39 @@
         });
       });
       container.querySelectorAll("[data-open-order]").forEach((card) => {
-        card.addEventListener("click", () => openOrderDetailModal(card.dataset.openOrder));
+        let lpTimer = null;
+        let lpTriggered = false;
+        let lpStartX = 0, lpStartY = 0;
+
+        card.addEventListener("pointerdown", (e) => {
+          if (state.currentView !== "orders" || state.batchMode) return;
+          if (e.target.closest("button")) return;
+          lpTriggered = false;
+          lpStartX = e.clientX;
+          lpStartY = e.clientY;
+          lpTimer = setTimeout(() => {
+            lpTriggered = true;
+            enterBatchModeWithOrder(card.dataset.openOrder);
+          }, 420);
+        });
+        card.addEventListener("pointermove", (e) => {
+          if (!lpTimer) return;
+          if (Math.hypot(e.clientX - lpStartX, e.clientY - lpStartY) > 10) {
+            clearTimeout(lpTimer);
+            lpTimer = null;
+          }
+        });
+        const cancelLP = () => {
+          if (lpTimer) { clearTimeout(lpTimer); lpTimer = null; }
+        };
+        card.addEventListener("pointerup", cancelLP);
+        card.addEventListener("pointercancel", cancelLP);
+        card.addEventListener("pointerleave", cancelLP);
+
+        card.addEventListener("click", () => {
+          if (lpTriggered) { lpTriggered = false; return; }
+          openOrderDetailModal(card.dataset.openOrder);
+        });
       });
       container.querySelectorAll("[data-toggle-select]").forEach((card) => {
         card.addEventListener("click", () => toggleOrderSelection(card.dataset.toggleSelect));
@@ -4478,18 +4657,7 @@
         if (editId) {
           const prev = state.orders.find((o) => o.id === editId);
           const prevStage = getOrderStage(prev);
-          const timeline = [...getOrderTimeline(prev)];
-          if (timeline.length && timeline[0].type === "received") {
-            timeline[0] = { ...timeline[0], atMs: receivedAtMs, dateOnly: "" };
-          }
-          if (stage !== prevStage) {
-            timeline.push({
-              type: stage === "delivered" ? "delivered" : "stage",
-              stage,
-              label: getStageMeta(stage).label,
-              atMs: nowMs
-            });
-          }
+          const timeline = buildForwardTimeline(prev, stage, nowMs, receivedAtMs);
           const patch = {
             shopId, shopName, shopLocation,
             receivedDate, receivedAtMs, dueDate, deliveredDate, status, stage, tags, pasting,
@@ -4580,7 +4748,7 @@
       try {
         const nowMs = Date.now();
         const deliveredAtMs = delDate === todayISO() ? nowMs : dateAndTimeToMs(delDate, msToTimeInput(nowMs));
-        const timeline = [...getOrderTimeline(order), { type: "delivered", stage: "delivered", label: "Delivered", atMs: deliveredAtMs }];
+        const timeline = buildForwardTimeline(order, "delivered", deliveredAtMs);
         await updateDoc(doc(db, "orders", orderId), {
           status: "delivered",
           stage: "delivered",
@@ -5188,16 +5356,22 @@
     function getOpenRegularModalId() {
       for (let i = REGULAR_MODALS.length - 1; i >= 0; i--) {
         const el = $(REGULAR_MODALS[i]);
-        if (el && !el.classList.contains("hidden")) return REGULAR_MODALS[i];
+        if (el && !el.classList.contains("hidden") && !el.classList.contains("is-closing")) return REGULAR_MODALS[i];
       }
       return null;
     }
 
+    const modalCloseTimers = {};
+
     function openModal(id, replaceHistory = false) {
       const el = $(id);
       if (!el) return;
-      const wasHidden = el.classList.contains("hidden");
-      el.classList.remove("hidden");
+      if (modalCloseTimers[id]) {
+        clearTimeout(modalCloseTimers[id]);
+        modalCloseTimers[id] = null;
+      }
+      const wasHidden = el.classList.contains("hidden") || el.classList.contains("is-closing");
+      el.classList.remove("is-closing", "hidden");
       if (wasHidden && state.user) {
         clearExitArm();
         ensureHomeGuard();
@@ -5211,19 +5385,37 @@
       }
     }
 
-    function closeModal(id, fromPop = false, skipHistory = false) {
+    function closeModal(id, fromPop = false, skipHistory = false, immediate = false) {
       const el = $(id);
       if (!el || el.classList.contains("hidden")) return;
       if (id === "orderModal") stopLiveClock();
       if (id === "orderDetailModal") state.activeDetailOrderId = null;
-      el.classList.add("hidden");
+
       if (!fromPop && !skipHistory && history.state?.rb === "modal" && history.state?.id === id) {
         popHistorySilently(-1);
       }
+
+      if (modalCloseTimers[id]) {
+        clearTimeout(modalCloseTimers[id]);
+        modalCloseTimers[id] = null;
+      }
+
+      if (immediate) {
+        el.classList.remove("is-closing");
+        el.classList.add("hidden");
+        return;
+      }
+
+      el.classList.add("is-closing");
+      modalCloseTimers[id] = setTimeout(() => {
+        el.classList.add("hidden");
+        el.classList.remove("is-closing");
+        modalCloseTimers[id] = null;
+      }, 205);
     }
 
     function swapFromDetailModal(openNextFn) {
-      closeModal("orderDetailModal", false, true);
+      closeModal("orderDetailModal", false, true, true);
       openNextFn();
     }
 
@@ -5444,11 +5636,11 @@
       const fab = $("fabNewWork");
       if (!state.batchMode || state.currentView !== "orders") {
         bar.classList.add("hidden");
-        fab.classList.remove("hidden");
+        fab.classList.remove("is-hidden-scale");
         return;
       }
       bar.classList.remove("hidden");
-      fab.classList.add("hidden");
+      fab.classList.add("is-hidden-scale");
 
       const visibleIds = state.lastFilteredOrderIds || [];
       const selCount = state.selectedOrderIds.size;
@@ -5494,15 +5686,29 @@
       renderAllOrdersView();
     }
 
-    $("drawerBatchBtn").addEventListener("click", () => {
-      closeModal("workDrawerModal", false, true);
-      if (history.state?.rb === "modal") {
-        try { history.replaceState({ rb: "batch" }, ""); } catch {}
+    $("workSelectBtn").addEventListener("click", () => {
+      if (state.batchMode) {
+        exitBatchMode(false);
+      } else {
+        enterBatchMode();
       }
+    });
+
+    function enterBatchModeWithOrder(orderId) {
+      if (state.currentView !== "orders") return;
       state.batchMode = true;
       state.selectedOrderIds.clear();
+      if (orderId) state.selectedOrderIds.add(orderId);
+      if (navigator.vibrate) { try { navigator.vibrate(18); } catch {} }
+      if (state.user) {
+        clearExitArm();
+        ensureHomeGuard();
+        if (history.state?.rb !== "batch") {
+          try { history.pushState({ rb: "batch" }, ""); } catch {}
+        }
+      }
       renderAllOrdersView();
-    });
+    }
 
     $("batchSelectAllBtn").addEventListener("click", () => {
       const visibleIds = state.lastFilteredOrderIds || [];
@@ -5525,7 +5731,7 @@
       btn.disabled = true;
       try {
         await Promise.all(targets.map((o) => {
-          const timeline = [...getOrderTimeline(o), { type: "delivered", stage: "delivered", label: "Delivered", atMs: nowMs }];
+          const timeline = buildForwardTimeline(o, "delivered", nowMs);
           return updateDoc(doc(db, "orders", o.id), {
             status: "delivered",
             stage: "delivered",
@@ -5577,7 +5783,7 @@
     // --- TRASH BIN BUTTON BINDINGS ---
     $("openTrashRatesBtn").addEventListener("click", openTrashModal);
     $("drawerTrashBtn").addEventListener("click", () => {
-      closeModal("workDrawerModal", false, true);
+      closeModal("workDrawerModal", false, true, true);
       state.trashSelectedKeys.clear();
       renderTrashModal();
       openModal("trashModal", true);
@@ -5610,70 +5816,38 @@
       permanentlyDeleteTrashKeys(entries.map((e) => e.key));
     });
 
-    // --- SWIPABLE / TAPPABLE CARD DECKS (Supports 2+ cards cleanly) ---
-    function setupCardDeck(deckId, cardIds, onIndexChange) {
-      const deck = $(deckId);
-      const cards = cardIds.map((id) => $(id)).filter(Boolean);
-      if (!deck || cards.length < 2) return;
+    // --- SILKY 1:1 HORIZONTAL CAROUSEL SWIPE (Home Summary Cards) ---
+    function setupStatCarousel(carouselId, onIndexChange) {
+      const box = $(carouselId);
+      if (!box) return;
+      const track = box.querySelector(".stat-track");
+      const slides = [...box.querySelectorAll(".stat-slide")];
+      const dots = [...box.querySelectorAll(".stat-dot")];
+      if (!track || slides.length < 2) return;
 
       let activeIdx = 0;
-      let animating = false;
+      let pointerActive = false;
+      let activePointerId = null;
       let startX = 0;
       let startY = 0;
       let lastDx = 0;
-      let pointerActive = false;
-      let activePointerId = null;
-      let mode = null;
+      let mode = null; // null | "h" | "v"
 
-      function applyStaticPositions() {
-        cards.forEach((c, idx) => {
-          c.style.transform = "";
-          c.style.opacity = "";
-          c.classList.remove("is-dragging", "anim-back-right", "anim-back-left", "anim-front");
-          const isFront = idx === activeIdx;
-          c.classList.toggle("is-front", isFront);
-          c.classList.toggle("is-back", !isFront);
-          c.setAttribute("aria-hidden", isFront ? "false" : "true");
-          if (!isFront && cards.length > 2) {
-            const nextIdx = (activeIdx + 1) % cards.length;
-            c.style.opacity = idx === nextIdx ? "" : "0";
-          }
+      function applyIndex(idx, animate = true) {
+        activeIdx = Math.max(0, Math.min(slides.length - 1, idx));
+        track.classList.toggle("is-dragging", !animate);
+        track.style.transform = `translate3d(${-activeIdx * 50}%, 0, 0)`;
+        slides.forEach((s, i) => {
+          s.classList.toggle("is-active", i === activeIdx);
+          s.classList.toggle("is-inactive", i !== activeIdx);
+          s.setAttribute("aria-hidden", i === activeIdx ? "false" : "true");
         });
-      }
-
-      function flipDeck(direction = "right") {
-        if (animating) return;
-        animating = true;
-        const prevIdx = activeIdx;
-        const nextIdx = direction === "left"
-          ? (activeIdx - 1 + cards.length) % cards.length
-          : (activeIdx + 1) % cards.length;
-        const front = cards[prevIdx];
-        const back = cards[nextIdx];
-
-        front.style.transform = "";
-        front.style.opacity = "";
-        back.style.transform = "";
-        back.style.opacity = "";
-        front.classList.remove("is-dragging", "anim-back-right", "anim-back-left", "anim-front");
-        back.classList.remove("is-dragging", "anim-back-right", "anim-back-left", "anim-front");
-        void front.offsetWidth;
-
-        const outAnim = direction === "left" ? "anim-back-left" : "anim-back-right";
-        front.classList.add(outAnim);
-        back.classList.add("anim-front");
-
-        activeIdx = nextIdx;
+        dots.forEach((d, i) => d.classList.toggle("active", i === activeIdx));
         if (typeof onIndexChange === "function") onIndexChange(activeIdx);
-
-        setTimeout(() => {
-          applyStaticPositions();
-          animating = false;
-        }, 390);
       }
 
-      deck.addEventListener("pointerdown", (e) => {
-        if (animating || (e.button !== undefined && e.button !== 0)) return;
+      box.addEventListener("pointerdown", (e) => {
+        if (e.button !== undefined && e.button !== 0) return;
         if (e.target.closest("button")) return;
         pointerActive = true;
         activePointerId = e.pointerId;
@@ -5683,15 +5857,16 @@
         mode = null;
       });
 
-      deck.addEventListener("pointermove", (e) => {
+      box.addEventListener("pointermove", (e) => {
         if (!pointerActive || e.pointerId !== activePointerId) return;
         const dx = e.clientX - startX;
         const dy = e.clientY - startY;
         if (!mode) {
-          if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
+          if (Math.abs(dx) > 7 && Math.abs(dx) > Math.abs(dy)) {
             mode = "h";
-            try { deck.setPointerCapture(e.pointerId); } catch {}
-          } else if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) {
+            track.classList.add("is-dragging");
+            try { box.setPointerCapture(e.pointerId); } catch {}
+          } else if (Math.abs(dy) > 9 && Math.abs(dy) > Math.abs(dx)) {
             mode = "v";
             return;
           } else {
@@ -5700,28 +5875,35 @@
         }
         if (mode === "h") {
           lastDx = dx;
-          const front = cards[activeIdx];
-          const clamped = Math.max(-32, Math.min(32, dx * 0.55));
-          const rot = clamped * 0.08;
-          front.classList.add("is-dragging");
-          front.style.transform = `translate3d(${clamped}px, ${-Math.abs(clamped) * 0.14}px, 0) rotate(${rot}deg) scale(${1 - Math.abs(clamped) * 0.001})`;
+          const w = Math.max(120, box.clientWidth);
+          // Soft rubber-band resistance past outer edges
+          let effDx = dx;
+          if ((activeIdx === 0 && dx > 0) || (activeIdx === slides.length - 1 && dx < 0)) {
+            effDx = dx * 0.25;
+          }
+          const pctShift = (effDx / w) * 50; // 50% of track == 1 full slide width
+          const basePct = -activeIdx * 50;
+          track.style.transform = `translate3d(${basePct + pctShift}%, 0, 0)`;
         }
       });
 
-      function endDrag(e) {
+      function finishPointer(e) {
         if (!pointerActive || (e && e.pointerId !== activePointerId)) return;
         pointerActive = false;
+        const w = Math.max(120, box.clientWidth);
         if (mode === "h") {
-          const front = cards[activeIdx];
-          front.style.transform = "";
-          front.classList.remove("is-dragging");
-          if (Math.abs(lastDx) >= 26) {
-            flipDeck(lastDx < 0 ? "left" : "right");
+          const threshold = Math.min(40, w * 0.22);
+          if (lastDx < -threshold && activeIdx < slides.length - 1) {
+            applyIndex(activeIdx + 1, true);
+          } else if (lastDx > threshold && activeIdx > 0) {
+            applyIndex(activeIdx - 1, true);
+          } else {
+            applyIndex(activeIdx, true);
           }
         } else if (mode === null && e && e.type === "pointerup") {
-          const moveDist = Math.hypot(e.clientX - startX, e.clientY - startY);
-          if (moveDist < 10) {
-            flipDeck("right");
+          const dist = Math.hypot(e.clientX - startX, e.clientY - startY);
+          if (dist < 10) {
+            applyIndex((activeIdx + 1) % slides.length, true);
           }
         }
         mode = null;
@@ -5729,33 +5911,27 @@
         activePointerId = null;
       }
 
-      deck.addEventListener("pointerup", endDrag);
-      deck.addEventListener("pointercancel", () => {
-        if (mode === "h") {
-          const front = cards[activeIdx];
-          front.style.transform = "";
-          front.classList.remove("is-dragging");
-        }
+      box.addEventListener("pointerup", finishPointer);
+      box.addEventListener("pointercancel", () => {
         pointerActive = false;
         mode = null;
         lastDx = 0;
         activePointerId = null;
+        applyIndex(activeIdx, true);
+      });
+      box.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") { e.preventDefault(); applyIndex(Math.min(slides.length - 1, activeIdx + 1), true); }
+        else if (e.key === "ArrowLeft") { e.preventDefault(); applyIndex(Math.max(0, activeIdx - 1), true); }
+        else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); applyIndex((activeIdx + 1) % slides.length, true); }
       });
 
-      deck.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          flipDeck("right");
-        }
-      });
-
-      applyStaticPositions();
+      applyIndex(0, false);
     }
 
-    setupCardDeck("statDeck", ["statCardPending", "statCardEarning"], (idx) => {
+    setupStatCarousel("statDeck", (idx) => {
       state.activeStatCard = idx === 1 ? "earning" : "pending";
     });
-    setupCardDeck("progressDeck", ["progCardPcs", "progCardVal"], (idx) => {
+    setupStatCarousel("progressDeck", (idx) => {
       state.activeProgressIdx = idx;
     });
 
