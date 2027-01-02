@@ -502,6 +502,160 @@
       border-color: var(--primary);
     }
 
+    /* Mini segmented progress bar inside In Progress card */
+    .mini-bar {
+      display: flex;
+      gap: 2px;
+      height: 4px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface-2);
+      margin-top: 8px;
+    }
+    .mini-bar-seg {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .stat-jump-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      margin-top: 6px;
+      padding: 3px 8px;
+      border: none;
+      border-radius: 6px;
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      align-self: flex-start;
+    }
+    .stat-jump-link:active { transform: scale(0.95); }
+
+    /* Work Queue Organizer Bar */
+    .work-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .group-seg {
+      display: inline-flex;
+      background: var(--surface-2);
+      padding: 3px;
+      border-radius: 10px;
+      gap: 2px;
+    }
+    .group-seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .group-seg-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+    .work-tools-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tool-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tool-pill:active { transform: scale(0.96); }
+    .tool-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .tool-icon-btn {
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .tool-icon-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .tool-icon-btn svg { width: 16px; height: 16px; pointer-events: none; }
+
+    /* Collapsible Work Groups */
+    .work-group { margin-bottom: 14px; }
+    .work-group-head {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 6px 2px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: left;
+    }
+    .work-group-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+    .work-group-chev {
+      display: inline-block;
+      font-size: 11px;
+      color: var(--text-muted);
+      transition: transform 0.18s ease;
+    }
+    .work-group.collapsed .work-group-chev {
+      transform: rotate(-90deg);
+    }
+    .work-group.collapsed .work-group-body {
+      display: none;
+    }
+    .work-group-meta {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
     /* Cards */
     .card {
       background: var(--surface);
@@ -510,6 +664,80 @@
       padding: 15px;
       margin-bottom: 10px;
       box-shadow: var(--shadow);
+    }
+    .order-card {
+      position: relative;
+      border-left: 3.5px solid var(--border);
+      cursor: pointer;
+      transition: transform 0.08s ease, background-color 0.12s ease;
+    }
+    .order-card:active {
+      background: #fafafa;
+      transform: scale(0.992);
+    }
+    .order-card.strip-amber { border-left-color: var(--amber); }
+    .order-card.strip-green { border-left-color: var(--green); }
+    .order-card.strip-red { border-left-color: var(--red); }
+
+    /* Compact 1-Row Order Card */
+    .order-compact {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 13px;
+      margin-bottom: 8px;
+    }
+    .order-compact-left { min-width: 0; flex: 1; }
+    .order-compact-title {
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .order-compact-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+    .order-compact-right {
+      text-align: right;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 3px;
+    }
+
+    /* Garment Batch Row */
+    .batch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      margin-bottom: 7px;
+    }
+
+    /* Order Detail Sheet Breakdown */
+    .detail-kv {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      padding: 6px 0;
+      gap: 10px;
+    }
+    .detail-kv span { color: var(--text-muted); font-size: 13px; }
+    .detail-actions-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 14px;
     }
     .shop-card {
       display: flex;
@@ -1053,10 +1281,44 @@
               <div id="statBilledSub" class="stat-sub">₹0 billed</div>
             </div>
           </div>
-          <div class="stat-card">
-            <div class="stat-label">In Progress</div>
-            <div id="statInProgress" class="stat-val text-amber">0 pcs</div>
-            <div id="statOrdersCount" class="stat-sub">0 open orders</div>
+          <div id="progressDeck" class="stat-stack" role="button" tabindex="0" aria-label="Switch In Progress views">
+            <div id="progCardPcs" class="stat-card stack-card is-front">
+              <div class="stat-card-top">
+                <div class="stat-label">In Progress</div>
+                <div class="stat-dots" aria-hidden="true">
+                  <span class="stat-dot active"></span>
+                  <span class="stat-dot"></span>
+                  <span class="stat-dot"></span>
+                </div>
+              </div>
+              <div id="statInProgress" class="stat-val text-amber">0 pcs</div>
+              <div id="statGarmentMix" class="stat-sub">0 open orders</div>
+              <div id="statProgBar" class="mini-bar" aria-hidden="true"></div>
+            </div>
+            <div id="progCardVal" class="stat-card stack-card is-back" aria-hidden="true">
+              <div class="stat-card-top">
+                <div class="stat-label">Active Value</div>
+                <div class="stat-dots" aria-hidden="true">
+                  <span class="stat-dot"></span>
+                  <span class="stat-dot active"></span>
+                  <span class="stat-dot"></span>
+                </div>
+              </div>
+              <div id="statActiveValue" class="stat-val text-blue">₹0</div>
+              <div id="statOrdersCount" class="stat-sub">0 orders · 0 shops</div>
+            </div>
+            <div id="progCardQueue" class="stat-card stack-card is-back" aria-hidden="true">
+              <div class="stat-card-top">
+                <div class="stat-label">Open Queue</div>
+                <div class="stat-dots" aria-hidden="true">
+                  <span class="stat-dot"></span>
+                  <span class="stat-dot"></span>
+                  <span class="stat-dot active"></span>
+                </div>
+              </div>
+              <div id="statOpenUnpaid" class="stat-val">0 unpaid</div>
+              <button type="button" id="jumpWorkQueueBtn" class="stat-jump-link">Open Work &rarr;</button>
+            </div>
           </div>
         </div>
 
@@ -1071,11 +1333,26 @@
 
       <!-- TAB 2: WORK QUEUE (ORDERS) -->
       <section id="viewOrders" class="hidden">
-        <div class="filter-row">
-          <button class="chip active" data-order-filter="in_progress">In Progress</button>
-          <button class="chip" data-order-filter="delivered">Delivered</button>
-          <button class="chip" data-order-filter="unpaid">Unpaid / Partial</button>
-          <button class="chip" data-order-filter="all">All Work</button>
+        <div class="filter-row" style="margin-bottom:10px;">
+          <button class="chip active" data-order-filter="in_progress" id="chipOrdInProg">In Progress</button>
+          <button class="chip" data-order-filter="delivered" id="chipOrdDel">Delivered</button>
+          <button class="chip" data-order-filter="unpaid" id="chipOrdUnpaid">Unpaid / Partial</button>
+          <button class="chip" data-order-filter="all" id="chipOrdAll">All Work</button>
+        </div>
+        <div class="work-toolbar">
+          <div class="group-seg" role="tablist" aria-label="Group work by">
+            <button type="button" class="group-seg-btn active" data-work-group="date">Date</button>
+            <button type="button" class="group-seg-btn" data-work-group="shop">Shop</button>
+            <button type="button" class="group-seg-btn" data-work-group="garment">Garment</button>
+          </div>
+          <div class="work-tools-right">
+            <button type="button" id="workSortBtn" class="tool-pill" title="Change sort order">Newest</button>
+            <button type="button" id="workCompactBtn" class="tool-icon-btn" aria-label="Toggle compact list" title="Compact list">
+              <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 7h16M4 12h16M4 17h16"/>
+              </svg>
+            </button>
+          </div>
         </div>
         <div id="allOrdersList"></div>
       </section>
@@ -1327,6 +1604,17 @@
     </div>
   </div>
 
+  <!-- MODAL: ORDER DETAILS -->
+  <div id="orderDetailModal" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="odTitle">Work Details</h3>
+        <button class="icon-btn" data-close="orderDetailModal">&times;</button>
+      </div>
+      <div id="orderDetailBody"></div>
+    </div>
+  </div>
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import {
@@ -1384,9 +1672,15 @@
       detailTab: "work", // work | payments
       shopFilter: "all",
       orderFilter: "in_progress",
+      workGroupBy: "date", // date | shop | garment
+      workSort: "newest",  // newest | oldest | amount
+      workCompact: false,
+      collapsedGroups: {},
       searchQuery: "",
+      workSearchQuery: "",
       payMode: "unpaid",
       activeStatCard: "pending", // pending | earning
+      activeProgressIdx: 0,      // 0 | 1 | 2
       unsubs: []
     };
 
@@ -1643,19 +1937,38 @@
       $("viewSettings").classList.toggle("hidden", view !== "settings");
       $("backBtn").classList.toggle("hidden", view !== "detail");
       $("headerLogo").classList.toggle("hidden", view !== "shops");
-      $("searchToggleBtn").classList.toggle("hidden", view !== "shops");
-      if (view !== "shops") {
+      const canSearch = (view === "shops" || view === "orders");
+      $("searchToggleBtn").classList.toggle("hidden", !canSearch);
+      if (view === "shops") {
+        $("shopSearch").placeholder = "Search shop or location";
+        $("shopSearch").value = state.searchQuery;
+        if (state.searchQuery) {
+          $("topbarMain").classList.add("hidden");
+          $("topbarSearch").classList.remove("hidden");
+          $("searchClearBtn").classList.remove("hidden");
+        } else {
+          $("topbarSearch").classList.add("hidden");
+          $("topbarMain").classList.remove("hidden");
+          $("searchClearBtn").classList.add("hidden");
+        }
+      } else if (view === "orders") {
+        $("shopSearch").placeholder = "Search shop, garment, or note";
+        $("shopSearch").value = state.workSearchQuery;
+        if (state.workSearchQuery) {
+          $("topbarMain").classList.add("hidden");
+          $("topbarSearch").classList.remove("hidden");
+          $("searchClearBtn").classList.remove("hidden");
+        } else {
+          $("topbarSearch").classList.add("hidden");
+          $("topbarMain").classList.remove("hidden");
+          $("searchClearBtn").classList.add("hidden");
+        }
+      } else {
         if (view !== "detail" && state.searchQuery) {
           state.searchQuery = "";
-          $("shopSearch").value = "";
-          $("searchClearBtn").classList.add("hidden");
         }
         $("topbarSearch").classList.add("hidden");
         $("topbarMain").classList.remove("hidden");
-      } else if (state.searchQuery) {
-        $("topbarMain").classList.add("hidden");
-        $("topbarSearch").classList.remove("hidden");
-        $("searchClearBtn").classList.remove("hidden");
       }
 
       const navMap = { shops: 0, detail: 0, orders: 1, settings: 2 };
@@ -1720,6 +2033,12 @@
       let grandBilled = 0;
       let grandOpenPcs = 0;
       let grandOpenOrders = 0;
+      let grandOpenShops = 0;
+      let grandActiveVal = 0;
+      let openPaidCount = 0;
+      let openPartialCount = 0;
+      let openUnpaidCount = 0;
+      const openGarments = {};
 
       const enriched = state.shops.map((sh) => {
         const m = computeShopMetrics(sh.id);
@@ -1728,6 +2047,20 @@
         grandBilled += m.totalBilled;
         grandOpenPcs += m.openPieces;
         grandOpenOrders += m.openOrders;
+        if (m.openOrders > 0) grandOpenShops++;
+        m.orders.forEach((o) => {
+          if (o.status !== "delivered") {
+            grandActiveVal += Number(o.totalAmount) || 0;
+            const st = getOrderPaymentStatus(o, m.orderPaidMap[o.id] || 0);
+            if (st.key === "paid") openPaidCount++;
+            else if (st.key === "partial") openPartialCount++;
+            else openUnpaidCount++;
+            (o.items || []).forEach((it) => {
+              const gName = (it.type || "Item").trim();
+              openGarments[gName] = (openGarments[gName] || 0) + (Number(it.qty) || 0);
+            });
+          }
+        });
         return { shop: sh, m };
       });
 
@@ -1736,7 +2069,35 @@
       $("statEarned").textContent = fmtINR(grandEarned);
       $("statBilledSub").textContent = `${fmtINR(grandBilled)} billed`;
       $("statInProgress").textContent = `${grandOpenPcs} ${grandOpenPcs === 1 ? "pc" : "pcs"}`;
-      $("statOrdersCount").textContent = `${grandOpenOrders} open ${grandOpenOrders === 1 ? "order" : "orders"}`;
+
+      const gEntries = Object.entries(openGarments).sort((a, b) => b[1] - a[1]);
+      let mixText = "All clear";
+      if (gEntries.length === 1) {
+        const [nm, qt] = gEntries[0];
+        mixText = `${qt} ${qt === 1 ? nm : (nm.endsWith("s") ? nm : nm + "s")}`;
+      } else if (gEntries.length >= 2) {
+        const topTwo = gEntries.slice(0, 2).map(([nm, qt]) => `${qt} ${qt === 1 ? nm : (nm.endsWith("s") ? nm : nm + "s")}`);
+        mixText = topTwo.join(" · ") + (gEntries.length > 2 ? ` +${gEntries.length - 2}` : "");
+      }
+      $("statGarmentMix").textContent = mixText;
+
+      const barEl = $("statProgBar");
+      if (barEl) {
+        if (grandOpenOrders === 0) {
+          barEl.innerHTML = `<div class="mini-bar-seg" style="width:100%; background:#e5e5e5;"></div>`;
+        } else {
+          const segs = [];
+          if (openPaidCount > 0) segs.push(`<div class="mini-bar-seg" style="width:${(openPaidCount / grandOpenOrders) * 100}%; background:var(--green);"></div>`);
+          if (openPartialCount > 0) segs.push(`<div class="mini-bar-seg" style="width:${(openPartialCount / grandOpenOrders) * 100}%; background:var(--amber);"></div>`);
+          if (openUnpaidCount > 0) segs.push(`<div class="mini-bar-seg" style="width:${(openUnpaidCount / grandOpenOrders) * 100}%; background:#f59e0b; opacity:0.55;"></div>`);
+          barEl.innerHTML = segs.join("");
+        }
+      }
+
+      $("statActiveValue").textContent = fmtINR(grandActiveVal);
+      $("statOrdersCount").textContent = `${grandOpenOrders} ${grandOpenOrders === 1 ? "order" : "orders"} · ${grandOpenShops} ${grandOpenShops === 1 ? "shop" : "shops"}`;
+      const unpaidTotal = openUnpaidCount + openPartialCount;
+      $("statOpenUnpaid").textContent = grandOpenOrders === 0 ? "0 open" : (unpaidTotal > 0 ? `${unpaidTotal} unpaid` : `${grandOpenOrders} paid`);
 
       const q = state.searchQuery.trim().toLowerCase();
       const filtered = enriched.filter(({ shop, m }) => {
@@ -1810,9 +2171,50 @@
       });
     }
 
-    function renderOrderCard(order, paidAmt, showShopName = false) {
+    function getOrderStripClass(order, st) {
+      if (order.status !== "delivered") return "strip-amber";
+      return st.key === "paid" ? "strip-green" : "strip-red";
+    }
+
+    function summarizeOrderItems(order) {
+      const items = order.items || [];
+      if (!items.length) return "No items";
+      return items.map((it) => `${it.qty}× ${it.type}`).join(", ");
+    }
+
+    function isSimpleSingleItem(order) {
+      const items = order.items || [];
+      if (items.length !== 1) return false;
+      const it = items[0];
+      return !it.chak && !(Number(it.customFee) > 0) && !(it.customNote || "").trim() && Number(it.lineTotal) === Number(order.totalAmount);
+    }
+
+    function renderOrderCard(order, paidAmt, showShopName = false, compact = false) {
       const st = getOrderPaymentStatus(order, paidAmt);
       const isDel = order.status === "delivered";
+      const stripCls = getOrderStripClass(order, st);
+
+      if (compact) {
+        const title = showShopName
+          ? `${esc(order.shopName)}${order.shopLocation ? ` · ${esc(order.shopLocation)}` : ""}`
+          : esc(summarizeOrderItems(order));
+        const sub = showShopName
+          ? `${esc(summarizeOrderItems(order))} · ${fmtDate(order.receivedDate)}`
+          : `Rec ${fmtDate(order.receivedDate)}${isDel ? ` · Del ${fmtDate(order.deliveredDate)}` : ""}`;
+        return `
+          <div class="card order-card order-compact ${stripCls}" data-open-order="${order.id}">
+            <div class="order-compact-left">
+              <div class="order-compact-title">${title}</div>
+              <div class="order-compact-sub">${sub}</div>
+            </div>
+            <div class="order-compact-right">
+              <strong style="font-size:15px;">${fmtINR(order.totalAmount)}</strong>
+              <span class="badge ${st.cls}">${st.key === "partial" ? "Partial" : st.label}</span>
+            </div>
+          </div>
+        `;
+      }
+
       const statusBadge = isDel
         ? `<span class="badge badge-green">Delivered ${fmtDate(order.deliveredDate)}</span>`
         : `<span class="badge badge-amber">In Progress</span>`;
@@ -1839,74 +2241,297 @@
         `;
       }).join("");
 
+      const hideRedundantBill = isSimpleSingleItem(order);
+      const hasPrimaryActions = !isDel || st.remaining > 0;
+
       return `
-        <div class="card">
+        <div class="card order-card ${stripCls}" data-open-order="${order.id}">
           <div class="order-head">
-            <div>
+            <div style="min-width:0;">
               ${showShopName ? `<div style="font-weight:700; font-size:15px;">${esc(order.shopName)}${order.shopLocation ? ` <span style="font-weight:500; color:var(--text-muted);">(${esc(order.shopLocation)})</span>` : ""}</div>` : ""}
               <div class="order-dates">Received: <strong>${fmtDate(order.receivedDate)}</strong></div>
             </div>
-            <div style="display:flex; flex-direction:column; align-items:flex-end; gap:4px;">
+            <div style="display:flex; flex-direction:column; align-items:flex-end; gap:4px; flex-shrink:0;">
               ${statusBadge}
               <span class="badge ${st.cls}">${st.label}</span>
             </div>
           </div>
-          <div class="item-list">${itemsHtml}</div>
-          ${order.notes ? `<div style="font-size:13px; color:var(--text-muted); margin-bottom:8px;">Note: ${esc(order.notes)}</div>` : ""}
+          <div class="item-list" style="${hideRedundantBill && !order.notes ? "border-bottom:none; padding-bottom:2px; margin-bottom:2px;" : ""}">${itemsHtml}</div>
+          ${order.notes ? `<div style="font-size:13px; color:var(--text-muted); margin-bottom:6px;">Note: ${esc(order.notes)}</div>` : ""}
+          ${!hideRedundantBill ? `
           <div class="order-foot">
             <span style="font-size:13px; color:var(--text-muted);">Order Bill</span>
             <strong style="font-size:17px;">${fmtINR(order.totalAmount)}</strong>
-          </div>
+          </div>` : ""}
           <div class="order-actions">
             ${!isDel ? `<button class="btn btn-primary btn-sm" data-deliver-order="${order.id}">Mark Delivered</button>` : ""}
             ${st.remaining > 0 ? `<button class="btn btn-green btn-sm" data-pay-order="${order.id}" data-pay-shop="${order.shopId}" data-pay-rem="${st.remaining}">Receive ${fmtINR(st.remaining)}</button>` : ""}
-            <button class="btn btn-soft btn-sm" data-edit-order="${order.id}">Edit</button>
-            <button class="btn btn-red btn-sm" data-del-order="${order.id}">Delete</button>
+            <button class="btn btn-soft btn-sm" data-open-order-btn="${order.id}" style="${hasPrimaryActions ? "margin-left:auto;" : ""}">Details</button>
           </div>
         </div>
       `;
     }
 
+    function openOrderDetailModal(orderId) {
+      const order = state.orders.find((o) => o.id === orderId);
+      if (!order) return;
+      const m = computeShopMetrics(order.shopId);
+      const paidAmt = m.orderPaidMap[order.id] || 0;
+      const st = getOrderPaymentStatus(order, paidAmt);
+      const isDel = order.status === "delivered";
+
+      $("odTitle").textContent = order.shopName || "Work Details";
+
+      const itemsHtml = (order.items || []).map((it) => {
+        const extras = [];
+        if (it.chak) extras.push(`Chak +${fmtINR(it.chakFee || state.chakFee)}/pc`);
+        const cFee = Number(it.customFee) || 0;
+        const cNote = (it.customNote || "").trim();
+        if (cFee > 0) extras.push(`Custom +${fmtINR(cFee)}/pc${cNote ? ` (${esc(cNote)})` : ""}`);
+        else if (cNote) extras.push(`Custom: ${esc(cNote)}`);
+        return `
+          <div class="item-row">
+            <div>
+              <div class="item-name">${it.qty} &times; ${esc(it.type)}</div>
+              <div class="item-sub">@ ${fmtINR(it.rate)}${extras.length ? " · " + extras.join(" · ") : ""}</div>
+            </div>
+            <div style="font-weight:700;">${fmtINR(it.lineTotal)}</div>
+          </div>
+        `;
+      }).join("");
+
+      $("orderDetailBody").innerHTML = `
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
+          <div style="font-size:13px; color:var(--text-muted);">${esc(order.shopLocation || "Dealer shop")}</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <span class="badge ${isDel ? "badge-green" : "badge-amber"}">${isDel ? "Delivered" : "In Progress"}</span>
+            <span class="badge ${st.cls}">${st.label}</span>
+          </div>
+        </div>
+        <div class="line-box" style="margin-bottom:12px;">
+          <div class="detail-kv"><span>Received Date</span><strong>${fmtDate(order.receivedDate)}</strong></div>
+          ${isDel ? `<div class="detail-kv"><span>Delivered Date</span><strong>${fmtDate(order.deliveredDate)}</strong></div>` : ""}
+          <div class="detail-kv"><span>Order Bill</span><strong>${fmtINR(order.totalAmount)}</strong></div>
+          <div class="detail-kv"><span>Allocated Paid</span><strong class="text-green">${fmtINR(paidAmt)}</strong></div>
+          ${st.remaining > 0 ? `<div class="detail-kv"><span>Remaining</span><strong class="text-red">${fmtINR(st.remaining)}</strong></div>` : ""}
+        </div>
+        <div class="item-list" style="margin-bottom:12px;">${itemsHtml}</div>
+        ${order.notes ? `<div class="line-box" style="font-size:13px; margin-bottom:12px;"><strong>Note:</strong> ${esc(order.notes)}</div>` : ""}
+        <div class="detail-actions-grid">
+          ${!isDel ? `<button type="button" class="btn btn-primary btn-sm btn-full" id="odDeliverBtn">Mark Delivered</button>` : ""}
+          ${st.remaining > 0 ? `<button type="button" class="btn btn-green btn-sm btn-full" id="odPayBtn">Receive ${fmtINR(st.remaining)}</button>` : ""}
+          <button type="button" class="btn btn-outline btn-sm btn-full" id="odEditBtn">Edit Entry</button>
+          <button type="button" class="btn btn-soft btn-sm btn-full" id="odOpenShopBtn">Open Shop</button>
+          <button type="button" class="btn btn-red btn-sm btn-full" id="odDeleteBtn" style="grid-column:1 / -1;">Delete Work Entry</button>
+        </div>
+      `;
+
+      const delBtn = $("odDeliverBtn");
+      if (delBtn) delBtn.addEventListener("click", () => { closeModal("orderDetailModal", false); openDeliverModal(order.id); });
+      const payBtn = $("odPayBtn");
+      if (payBtn) payBtn.addEventListener("click", () => { closeModal("orderDetailModal", false); openPaymentModal(order.shopId, order.id, st.remaining); });
+      $("odEditBtn").addEventListener("click", () => { closeModal("orderDetailModal", false); openOrderModal(null, order.id); });
+      $("odOpenShopBtn").addEventListener("click", () => { closeModal("orderDetailModal", false); switchView("detail", order.shopId); });
+      $("odDeleteBtn").addEventListener("click", async () => {
+        closeModal("orderDetailModal", false);
+        await deleteOrder(order.id);
+      });
+
+      openModal("orderDetailModal");
+    }
+
     function bindOrderCardButtons(container) {
       container.querySelectorAll("[data-deliver-order]").forEach((btn) => {
-        btn.addEventListener("click", () => openDeliverModal(btn.dataset.deliverOrder));
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openDeliverModal(btn.dataset.deliverOrder);
+        });
       });
       container.querySelectorAll("[data-pay-order]").forEach((btn) => {
-        btn.addEventListener("click", () => openPaymentModal(btn.dataset.payShop, btn.dataset.payOrder, Number(btn.dataset.payRem)));
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openPaymentModal(btn.dataset.payShop, btn.dataset.payOrder, Number(btn.dataset.payRem));
+        });
       });
-      container.querySelectorAll("[data-edit-order]").forEach((btn) => {
-        btn.addEventListener("click", () => openOrderModal(null, btn.dataset.editOrder));
+      container.querySelectorAll("[data-open-order-btn]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openOrderDetailModal(btn.dataset.openOrderBtn);
+        });
       });
-      container.querySelectorAll("[data-del-order]").forEach((btn) => {
-        btn.addEventListener("click", () => deleteOrder(btn.dataset.delOrder));
+      container.querySelectorAll("[data-open-order]").forEach((card) => {
+        card.addEventListener("click", () => openOrderDetailModal(card.dataset.openOrder));
+      });
+      container.querySelectorAll("[data-toggle-group]").forEach((head) => {
+        head.addEventListener("click", () => {
+          const key = head.dataset.toggleGroup;
+          state.collapsedGroups[key] = !state.collapsedGroups[key];
+          head.closest(".work-group")?.classList.toggle("collapsed", !!state.collapsedGroups[key]);
+        });
       });
     }
 
+    function getDateBucket(isoDate) {
+      if (!isoDate) return { key: "date_earlier", label: "Earlier", rank: 4 };
+      const todayStr = todayISO();
+      if (isoDate === todayStr) return { key: "date_today", label: "Today", rank: 0 };
+      const now = new Date(todayStr + "T00:00:00");
+      const dt = new Date(isoDate + "T00:00:00");
+      const diffDays = Math.round((now - dt) / 86400000);
+      if (diffDays === 1) return { key: "date_yesterday", label: "Yesterday", rank: 1 };
+      if (diffDays > 1 && diffDays <= 7) return { key: "date_week", label: "This Week", rank: 2 };
+      if (diffDays < 0) return { key: "date_upcoming", label: "Upcoming", rank: -1 };
+      return { key: "date_earlier", label: "Earlier", rank: 3 };
+    }
+
     function renderAllOrdersView() {
-      // Precompute paid amounts per shop
       const paidMap = {};
       state.shops.forEach((sh) => {
         const m = computeShopMetrics(sh.id);
         Object.assign(paidMap, m.orderPaidMap);
       });
 
+      let cInProg = 0, cDel = 0, cUnpaid = 0;
+      state.orders.forEach((o) => {
+        if (o.status !== "delivered") cInProg++;
+        else cDel++;
+        const st = getOrderPaymentStatus(o, paidMap[o.id] || 0);
+        if (st.key !== "paid") cUnpaid++;
+      });
+      $("chipOrdInProg").textContent = `In Progress (${cInProg})`;
+      $("chipOrdDel").textContent = `Delivered (${cDel})`;
+      $("chipOrdUnpaid").textContent = `Unpaid (${cUnpaid})`;
+      $("chipOrdAll").textContent = `All (${state.orders.length})`;
+
+      const wq = state.workSearchQuery.trim().toLowerCase();
       const filtered = state.orders.filter((o) => {
-        if (state.orderFilter === "in_progress") return o.status !== "delivered";
-        if (state.orderFilter === "delivered") return o.status === "delivered";
+        if (state.orderFilter === "in_progress" && o.status === "delivered") return false;
+        if (state.orderFilter === "delivered" && o.status !== "delivered") return false;
         if (state.orderFilter === "unpaid") {
           const st = getOrderPaymentStatus(o, paidMap[o.id] || 0);
-          return st.key !== "paid";
+          if (st.key === "paid") return false;
+        }
+        if (wq) {
+          const itemsHay = (o.items || []).map((it) => `${it.type || ""} ${it.customNote || ""}`).join(" ");
+          const hay = `${o.shopName || ""} ${o.shopLocation || ""} ${o.notes || ""} ${itemsHay}`.toLowerCase();
+          if (!hay.includes(wq)) return false;
         }
         return true;
       });
 
+      filtered.sort((a, b) => {
+        if (state.workSort === "oldest") {
+          const da = a.receivedDate || "";
+          const db2 = b.receivedDate || "";
+          if (da !== db2) return da.localeCompare(db2);
+          return (a.createdAtMs || 0) - (b.createdAtMs || 0);
+        }
+        if (state.workSort === "amount") {
+          return (Number(b.totalAmount) || 0) - (Number(a.totalAmount) || 0);
+        }
+        const da = b.receivedDate || "";
+        const db2 = a.receivedDate || "";
+        if (da !== db2) return da.localeCompare(db2);
+        return (b.createdAtMs || 0) - (a.createdAtMs || 0);
+      });
+
       const list = $("allOrdersList");
       if (filtered.length === 0) {
-        list.innerHTML = `<div class="empty-box"><p style="margin:0;">No work entries in this tab.</p></div>`;
+        list.innerHTML = `<div class="empty-box"><p style="margin:0;">${wq ? "No matching work entries." : "No work entries in this tab."}</p></div>`;
         return;
       }
 
-      list.innerHTML = filtered.map((o) => renderOrderCard(o, paidMap[o.id] || 0, true)).join("");
+      if (state.workGroupBy === "garment") {
+        const gMap = {};
+        filtered.forEach((o) => {
+          (o.items || []).forEach((it) => {
+            const gName = (it.type || "Other").trim();
+            if (!gMap[gName]) gMap[gName] = { name: gName, totalPcs: 0, totalVal: 0, entries: [] };
+            gMap[gName].totalPcs += Number(it.qty) || 0;
+            gMap[gName].totalVal += Number(it.lineTotal) || 0;
+            gMap[gName].entries.push({ order: o, item: it });
+          });
+        });
+
+        const groups = Object.values(gMap).sort((a, b) => b.totalPcs - a.totalPcs);
+        list.innerHTML = groups.map((g) => {
+          const gKey = "garment_" + g.name;
+          const isCol = !!state.collapsedGroups[gKey];
+          const rowsHtml = g.entries.map(({ order, item }) => {
+            const st = getOrderPaymentStatus(order, paidMap[order.id] || 0);
+            const stripCls = getOrderStripClass(order, st);
+            const tags = [];
+            if (item.chak) tags.push("Chak");
+            if (Number(item.customFee) > 0) tags.push(`Custom +${fmtINR(item.customFee)}`);
+            else if ((item.customNote || "").trim()) tags.push(item.customNote.trim());
+            const tagStr = tags.length ? ` · ${esc(tags.join(", "))}` : "";
+            return `
+              <div class="card order-card batch-row ${stripCls}" data-open-order="${order.id}">
+                <div class="order-compact-left">
+                  <div class="order-compact-title">${item.qty} &times; ${esc(order.shopName)}${order.shopLocation ? ` <span style="font-weight:500; color:var(--text-muted);">(${esc(order.shopLocation)})</span>` : ""}</div>
+                  <div class="order-compact-sub">${fmtDate(order.receivedDate)}${tagStr}</div>
+                </div>
+                <div class="order-compact-right">
+                  <strong style="font-size:14px;">${fmtINR(item.lineTotal)}</strong>
+                  <span class="badge ${order.status === "delivered" ? "badge-green" : "badge-amber"}">${order.status === "delivered" ? "Delivered" : "Working"}</span>
+                </div>
+              </div>
+            `;
+          }).join("");
+
+          return `
+            <div class="work-group ${isCol ? "collapsed" : ""}">
+              <button type="button" class="work-group-head" data-toggle-group="${esc(gKey)}">
+                <span class="work-group-title"><span class="work-group-chev">&#9662;</span> ${esc(g.name)} (${g.totalPcs} ${g.totalPcs === 1 ? "pc" : "pcs"})</span>
+                <span class="work-group-meta">${fmtINR(g.totalVal)}</span>
+              </button>
+              <div class="work-group-body">${rowsHtml}</div>
+            </div>
+          `;
+        }).join("");
+        bindOrderCardButtons(list);
+        return;
+      }
+
+      const groupsMap = {};
+      filtered.forEach((o) => {
+        let gKey, gLabel, gRank = 0;
+        if (state.workGroupBy === "shop") {
+          gKey = "shop_" + (o.shopId || o.shopName || "unknown");
+          gLabel = `${o.shopName || "Unknown Shop"}${o.shopLocation ? ` (${o.shopLocation})` : ""}`;
+        } else {
+          const b = getDateBucket(o.receivedDate);
+          gKey = b.key;
+          gLabel = b.label;
+          gRank = b.rank;
+        }
+        if (!groupsMap[gKey]) groupsMap[gKey] = { key: gKey, label: gLabel, rank: gRank, pcs: 0, total: 0, orders: [] };
+        const oPcs = (o.items || []).reduce((s, it) => s + (Number(it.qty) || 0), 0);
+        groupsMap[gKey].pcs += oPcs;
+        groupsMap[gKey].total += Number(o.totalAmount) || 0;
+        groupsMap[gKey].orders.push(o);
+      });
+
+      const groups = Object.values(groupsMap);
+      if (state.workGroupBy === "date") {
+        groups.sort((a, b) => state.workSort === "oldest" ? b.rank - a.rank : a.rank - b.rank);
+      } else {
+        groups.sort((a, b) => b.total - a.total);
+      }
+
+      list.innerHTML = groups.map((g) => {
+        const isCol = !!state.collapsedGroups[g.key];
+        const cardsHtml = g.orders.map((o) => renderOrderCard(o, paidMap[o.id] || 0, state.workGroupBy !== "shop", state.workCompact)).join("");
+        return `
+          <div class="work-group ${isCol ? "collapsed" : ""}">
+            <button type="button" class="work-group-head" data-toggle-group="${esc(g.key)}">
+              <span class="work-group-title"><span class="work-group-chev">&#9662;</span> ${esc(g.label)} (${g.orders.length})</span>
+              <span class="work-group-meta">${g.pcs} ${g.pcs === 1 ? "pc" : "pcs"} · ${fmtINR(g.total)}</span>
+            </button>
+            <div class="work-group-body">${cardsHtml}</div>
+          </div>
+        `;
+      }).join("");
       bindOrderCardButtons(list);
     }
 
@@ -2607,7 +3232,7 @@
     });
 
     // --- BACK BUTTON & DOUBLE-PRESS EXIT (NO POPUP) ---
-    const REGULAR_MODALS = ["orderModal", "paymentModal", "deliverModal", "editShopModal"];
+    const REGULAR_MODALS = ["orderModal", "paymentModal", "deliverModal", "editShopModal", "orderDetailModal"];
     let historyInitialized = false;
     let suppressNextPop = false;
     let suppressTimer = null;
@@ -2818,6 +3443,9 @@
     $("segPayBtn").addEventListener("click", () => { state.detailTab = "payments"; renderShopDetailView(); });
 
     function openHeaderSearch() {
+      const isWork = state.currentView === "orders";
+      $("shopSearch").placeholder = isWork ? "Search shop, garment, or note" : "Search shop or location";
+      $("shopSearch").value = isWork ? state.workSearchQuery : state.searchQuery;
       $("topbarMain").classList.add("hidden");
       $("topbarSearch").classList.remove("hidden");
       $("searchClearBtn").classList.toggle("hidden", !$("shopSearch").value);
@@ -2832,12 +3460,17 @@
     }
 
     function closeHeaderSearch(fromPop = false) {
-      state.searchQuery = "";
+      if (state.currentView === "orders") {
+        state.workSearchQuery = "";
+      } else {
+        state.searchQuery = "";
+      }
       $("shopSearch").value = "";
       $("searchClearBtn").classList.add("hidden");
       $("topbarSearch").classList.add("hidden");
       $("topbarMain").classList.remove("hidden");
-      renderShopsView();
+      if (state.currentView === "orders") renderAllOrdersView();
+      else renderShopsView();
       if (!fromPop && history.state?.rb === "search") {
         popHistorySilently(-1);
       }
@@ -2846,17 +3479,25 @@
     $("searchToggleBtn").addEventListener("click", openHeaderSearch);
     $("searchCloseBtn").addEventListener("click", () => closeHeaderSearch(false));
     $("searchClearBtn").addEventListener("click", () => {
-      state.searchQuery = "";
+      if (state.currentView === "orders") state.workSearchQuery = "";
+      else state.searchQuery = "";
       $("shopSearch").value = "";
       $("searchClearBtn").classList.add("hidden");
-      renderShopsView();
+      if (state.currentView === "orders") renderAllOrdersView();
+      else renderShopsView();
       $("shopSearch").focus();
     });
 
     $("shopSearch").addEventListener("input", (e) => {
-      state.searchQuery = e.target.value;
-      $("searchClearBtn").classList.toggle("hidden", !e.target.value);
-      renderShopsView();
+      const val = e.target.value;
+      if (state.currentView === "orders") {
+        state.workSearchQuery = val;
+        renderAllOrdersView();
+      } else {
+        state.searchQuery = val;
+        renderShopsView();
+      }
+      $("searchClearBtn").classList.toggle("hidden", !val);
     });
 
     $("shopSearch").addEventListener("keydown", (e) => {
@@ -2896,67 +3537,110 @@
       if (!isSelectableTarget(e.target)) e.preventDefault();
     });
 
-    // --- SWIPABLE / TAPPABLE CARD DECK (Total Pending <-> Total Earning) ---
-    (function initStatDeck() {
-      const deck = $("statDeck");
-      const cardPending = $("statCardPending");
-      const cardEarning = $("statCardEarning");
-      if (!deck || !cardPending || !cardEarning) return;
+    // --- WORK ORGANIZER TOOLBAR (GROUP BY, SORT, COMPACT) ---
+    document.querySelectorAll("[data-work-group]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.workGroupBy = btn.dataset.workGroup;
+        document.querySelectorAll("[data-work-group]").forEach((x) => x.classList.toggle("active", x === btn));
+        renderAllOrdersView();
+      });
+    });
 
+    const SORT_CYCLE = [
+      { key: "newest", label: "Newest" },
+      { key: "oldest", label: "Oldest" },
+      { key: "amount", label: "Highest ₹" }
+    ];
+    $("workSortBtn").addEventListener("click", () => {
+      const curIdx = SORT_CYCLE.findIndex((s) => s.key === state.workSort);
+      const next = SORT_CYCLE[(curIdx + 1) % SORT_CYCLE.length];
+      state.workSort = next.key;
+      $("workSortBtn").textContent = next.label;
+      renderAllOrdersView();
+    });
+
+    $("workCompactBtn").addEventListener("click", () => {
+      state.workCompact = !state.workCompact;
+      $("workCompactBtn").classList.toggle("active", state.workCompact);
+      renderAllOrdersView();
+    });
+
+    // Quick jump button on In Progress Card 3 -> Work -> In Progress
+    $("jumpWorkQueueBtn").addEventListener("pointerdown", (e) => e.stopPropagation());
+    $("jumpWorkQueueBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      state.orderFilter = "in_progress";
+      document.querySelectorAll("[data-order-filter]").forEach((x) => {
+        x.classList.toggle("active", x.dataset.orderFilter === "in_progress");
+      });
+      switchView("orders");
+    });
+
+    // --- SWIPABLE / TAPPABLE CARD DECKS (Supports 2+ cards cleanly) ---
+    function setupCardDeck(deckId, cardIds, onIndexChange) {
+      const deck = $(deckId);
+      const cards = cardIds.map((id) => $(id)).filter(Boolean);
+      if (!deck || cards.length < 2) return;
+
+      let activeIdx = 0;
       let animating = false;
       let startX = 0;
       let startY = 0;
       let lastDx = 0;
       let pointerActive = false;
       let activePointerId = null;
-      let mode = null; // null | "h" | "v"
+      let mode = null;
 
-      function getFrontBack() {
-        const isPendingFront = state.activeStatCard !== "earning";
-        return isPendingFront
-          ? { front: cardPending, back: cardEarning, nextKey: "earning" }
-          : { front: cardEarning, back: cardPending, nextKey: "pending" };
-      }
-
-      function resetInlineStyles(el) {
-        el.style.transform = "";
-        el.style.opacity = "";
-        el.classList.remove("is-dragging");
+      function applyStaticPositions() {
+        cards.forEach((c, idx) => {
+          c.style.transform = "";
+          c.style.opacity = "";
+          c.classList.remove("is-dragging", "anim-back-right", "anim-back-left", "anim-front");
+          const isFront = idx === activeIdx;
+          c.classList.toggle("is-front", isFront);
+          c.classList.toggle("is-back", !isFront);
+          c.setAttribute("aria-hidden", isFront ? "false" : "true");
+          if (!isFront && cards.length > 2) {
+            const nextIdx = (activeIdx + 1) % cards.length;
+            c.style.opacity = idx === nextIdx ? "" : "0";
+          }
+        });
       }
 
       function flipDeck(direction = "right") {
         if (animating) return;
         animating = true;
-        const { front, back, nextKey } = getFrontBack();
-        state.activeStatCard = nextKey;
+        const prevIdx = activeIdx;
+        const nextIdx = direction === "left"
+          ? (activeIdx - 1 + cards.length) % cards.length
+          : (activeIdx + 1) % cards.length;
+        const front = cards[prevIdx];
+        const back = cards[nextIdx];
 
-        resetInlineStyles(front);
-        resetInlineStyles(back);
-
-        // Clear any previous anim classes
-        front.classList.remove("anim-back-right", "anim-back-left", "anim-front");
-        back.classList.remove("anim-back-right", "anim-back-left", "anim-front");
+        front.style.transform = "";
+        front.style.opacity = "";
+        back.style.transform = "";
+        back.style.opacity = "";
+        front.classList.remove("is-dragging", "anim-back-right", "anim-back-left", "anim-front");
+        back.classList.remove("is-dragging", "anim-back-right", "anim-back-left", "anim-front");
         void front.offsetWidth;
 
         const outAnim = direction === "left" ? "anim-back-left" : "anim-back-right";
         front.classList.add(outAnim);
         back.classList.add("anim-front");
 
+        activeIdx = nextIdx;
+        if (typeof onIndexChange === "function") onIndexChange(activeIdx);
+
         setTimeout(() => {
-          front.classList.remove(outAnim, "is-front");
-          front.classList.add("is-back");
-          front.setAttribute("aria-hidden", "true");
-
-          back.classList.remove("anim-front", "is-back");
-          back.classList.add("is-front");
-          back.setAttribute("aria-hidden", "false");
-
+          applyStaticPositions();
           animating = false;
         }, 390);
       }
 
       deck.addEventListener("pointerdown", (e) => {
         if (animating || (e.button !== undefined && e.button !== 0)) return;
+        if (e.target.closest("button")) return;
         pointerActive = true;
         activePointerId = e.pointerId;
         startX = e.clientX;
@@ -2982,7 +3666,7 @@
         }
         if (mode === "h") {
           lastDx = dx;
-          const { front } = getFrontBack();
+          const front = cards[activeIdx];
           const clamped = Math.max(-32, Math.min(32, dx * 0.55));
           const rot = clamped * 0.08;
           front.classList.add("is-dragging");
@@ -2994,8 +3678,9 @@
         if (!pointerActive || (e && e.pointerId !== activePointerId)) return;
         pointerActive = false;
         if (mode === "h") {
-          const { front } = getFrontBack();
-          resetInlineStyles(front);
+          const front = cards[activeIdx];
+          front.style.transform = "";
+          front.classList.remove("is-dragging");
           if (Math.abs(lastDx) >= 26) {
             flipDeck(lastDx < 0 ? "left" : "right");
           }
@@ -3011,10 +3696,11 @@
       }
 
       deck.addEventListener("pointerup", endDrag);
-      deck.addEventListener("pointercancel", (e) => {
+      deck.addEventListener("pointercancel", () => {
         if (mode === "h") {
-          const { front } = getFrontBack();
-          resetInlineStyles(front);
+          const front = cards[activeIdx];
+          front.style.transform = "";
+          front.classList.remove("is-dragging");
         }
         pointerActive = false;
         mode = null;
@@ -3028,7 +3714,16 @@
           flipDeck("right");
         }
       });
-    })();
+
+      applyStaticPositions();
+    }
+
+    setupCardDeck("statDeck", ["statCardPending", "statCardEarning"], (idx) => {
+      state.activeStatCard = idx === 1 ? "earning" : "pending";
+    });
+    setupCardDeck("progressDeck", ["progCardPcs", "progCardVal", "progCardQueue"], (idx) => {
+      state.activeProgressIdx = idx;
+    });
 
     renderRatesEditor();
 
