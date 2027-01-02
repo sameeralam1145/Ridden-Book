@@ -827,6 +827,7 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 11px 12px;
+      min-width: 0;
     }
     .coll-box-label {
       font-size: 11px;
@@ -838,13 +839,212 @@
     .coll-box-val {
       font-size: 19px;
       font-weight: 800;
-      color: var(--green);
+      color: var(--text);
       margin: 2px 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
+    .coll-box-val.is-green { color: var(--green); }
     .coll-box-sub {
       font-size: 11.5px;
       color: var(--text-muted);
       font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .summary-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .summary-range {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .summary-foot {
+      margin-top: 10px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .summary-foot strong { color: var(--text); }
+
+    /* Multi-Select Batch Mode */
+    .order-card.is-selected {
+      border-color: var(--primary);
+      background: #fafafa;
+      box-shadow: 0 0 0 1.5px var(--primary);
+    }
+    .select-row-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .select-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 2px;
+      transition: background 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+    }
+    .select-circle.checked {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+    @keyframes barSlideUp {
+      from { transform: translate(-50%, 16px); opacity: 0; }
+      to { transform: translate(-50%, 0); opacity: 1; }
+    }
+    .batch-bar {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: calc(84px + var(--safe-bottom));
+      z-index: 35;
+      width: calc(100% - 24px);
+      max-width: 656px;
+      background: #111111;
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 12px 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+      animation: barSlideUp 0.18s ease-out;
+    }
+    .batch-bar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .batch-bar-title {
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .batch-bar-mini-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .batch-ghost-btn {
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .batch-ghost-btn:active { transform: scale(0.96); }
+    .batch-bar-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .batch-act-deliver {
+      background: #ffffff;
+      color: #000000;
+    }
+    .batch-act-trash {
+      background: #dc2626;
+      color: #ffffff;
+    }
+
+    /* Trash Bin Sheet */
+    .trash-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+    .trash-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    .trash-item.is-selected {
+      border-color: var(--primary);
+      background: #fafafa;
+    }
+    .trash-item-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .trash-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+    .trash-item-title {
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .trash-item-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .trash-footer-actions {
+      position: sticky;
+      bottom: -22px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      margin: 12px -18px -22px;
+      padding: 12px 18px calc(16px + var(--safe-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .trash-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .drawer-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 14px 0 6px;
     }
     .stat-bottom-row {
       display: flex;
@@ -1782,18 +1982,42 @@
       <!-- TAB 4: RATES & ACCOUNT -->
       <section id="viewSettings" class="hidden">
         <div class="card">
-          <h3 style="margin:0 0 10px;">Collections (Cash &amp; UPI)</h3>
+          <div class="summary-head-row">
+            <div>
+              <h3 style="margin:0;">Business Summary</h3>
+              <div id="summaryRangeText" class="summary-range">—</div>
+            </div>
+            <div class="group-seg" role="tablist" aria-label="Summary period">
+              <button type="button" class="group-seg-btn" data-sum-period="today">Today</button>
+              <button type="button" class="group-seg-btn active" data-sum-period="week">Week</button>
+              <button type="button" class="group-seg-btn" data-sum-period="month">Month</button>
+            </div>
+          </div>
           <div class="coll-grid">
             <div class="coll-box">
-              <div class="coll-box-label">Today</div>
-              <div id="collTodayTotal" class="coll-box-val">₹0</div>
-              <div id="collTodaySplit" class="coll-box-sub">Cash ₹0 · UPI ₹0</div>
+              <div class="coll-box-label">Billed</div>
+              <div id="sumBilledVal" class="coll-box-val">₹0</div>
+              <div id="sumBilledSub" class="coll-box-sub">0 orders</div>
             </div>
             <div class="coll-box">
-              <div class="coll-box-label">This Month</div>
-              <div id="collMonthTotal" class="coll-box-val">₹0</div>
-              <div id="collMonthSplit" class="coll-box-sub">Cash ₹0 · UPI ₹0</div>
+              <div class="coll-box-label">Collected</div>
+              <div id="sumCollVal" class="coll-box-val is-green">₹0</div>
+              <div id="sumCollSub" class="coll-box-sub">Cash ₹0 · UPI ₹0</div>
             </div>
+            <div class="coll-box">
+              <div class="coll-box-label">Pieces</div>
+              <div id="sumPcsVal" class="coll-box-val">0 pcs</div>
+              <div id="sumPcsSub" class="coll-box-sub">0 delivered</div>
+            </div>
+            <div class="coll-box">
+              <div class="coll-box-label">Top Garment</div>
+              <div id="sumTopGarmentVal" class="coll-box-val">—</div>
+              <div id="sumTopGarmentSub" class="coll-box-sub">No work yet</div>
+            </div>
+          </div>
+          <div id="sumTopShopRow" class="summary-foot hidden">
+            <span>Top Shop</span>
+            <strong id="sumTopShopText">—</strong>
           </div>
         </div>
 
@@ -1814,13 +2038,14 @@
         </div>
 
         <div class="card">
-          <h3 style="margin:0 0 6px;">Backup &amp; Export</h3>
+          <h3 style="margin:0 0 6px;">Trash Bin &amp; Backup</h3>
           <p style="margin:0 0 12px; font-size:13px; color:var(--text-muted);">
-            Download a copy of all your shops, work entries, and payment records anytime.
+            Deleted work, payments, and shops stay in Trash until you restore or permanently delete them.
           </p>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button id="exportCsvBtn" class="btn btn-outline btn-sm">Download CSV (Excel)</button>
-            <button id="exportJsonBtn" class="btn btn-outline btn-sm">Download JSON Backup</button>
+            <button id="openTrashRatesBtn" class="btn btn-soft btn-sm">Trash Bin (<span id="trashRatesCount">0</span>)</button>
+            <button id="exportCsvBtn" class="btn btn-outline btn-sm">CSV (Excel)</button>
+            <button id="exportJsonBtn" class="btn btn-outline btn-sm">JSON Backup</button>
           </div>
         </div>
 
@@ -1832,7 +2057,7 @@
           <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
             <button id="logoutBtn" class="btn btn-red btn-sm">Sign Out</button>
             <div style="display:flex; align-items:center; gap:8px;">
-              <span class="ver-pill">v13</span>
+              <span class="ver-pill">v14</span>
               <div id="syncPill" class="sync-pill">
                 <span class="sync-dot"></span>
                 <span id="syncText">Synced</span>
@@ -1843,6 +2068,21 @@
       </section>
       </div>
     </main>
+
+    <!-- Multi-Select Batch Action Bar (shown only while selecting in Work Queue) -->
+    <div id="batchBar" class="batch-bar hidden" role="region" aria-label="Batch actions">
+      <div class="batch-bar-top">
+        <span id="batchCountText" class="batch-bar-title">0 selected</span>
+        <div class="batch-bar-mini-btns">
+          <button type="button" id="batchSelectAllBtn" class="batch-ghost-btn">Select All</button>
+          <button type="button" id="batchCancelBtn" class="batch-ghost-btn">Done</button>
+        </div>
+      </div>
+      <div class="batch-bar-actions">
+        <button type="button" id="batchDeliverBtn" class="btn btn-sm batch-act-deliver" disabled>Mark Delivered</button>
+        <button type="button" id="batchTrashBtn" class="btn btn-sm batch-act-trash" disabled>Move to Trash</button>
+      </div>
+    </div>
 
     <!-- Floating Curvy Plus Button (above Rates) -->
     <button id="fabNewWork" class="fab-btn" aria-label="New Work" title="New Work">
@@ -2145,6 +2385,41 @@
         <button type="button" class="group-seg-btn" data-work-group="shop">Shop</button>
         <button type="button" class="group-seg-btn" data-work-group="garment">Garment</button>
       </div>
+
+      <div class="drawer-divider"></div>
+      <div class="drawer-sec-label" style="margin-top:6px;">Actions</div>
+      <div class="drawer-filter-list">
+        <button type="button" class="drawer-item" id="drawerBatchBtn">
+          <span>Select Multiple</span>
+          <span class="drawer-count">&#10003;</span>
+        </button>
+        <button type="button" class="drawer-item" id="drawerTrashBtn">
+          <span>Trash Bin</span>
+          <span class="drawer-count" id="trashDrawerCount">0</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: TRASH BIN -->
+  <div id="trashModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="trashModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header" style="margin-bottom:10px;">
+        <h3 id="trashModalTitle">Trash Bin</h3>
+        <button class="icon-btn" data-close="trashModal" aria-label="Close Trash">&times;</button>
+      </div>
+      <div id="trashToolbar" class="trash-toolbar hidden">
+        <span id="trashSelCount" style="font-size:13px; font-weight:700;">0 selected</span>
+        <button type="button" id="trashSelectAllBtn" class="btn btn-soft btn-sm" style="padding:5px 10px;">Select All</button>
+      </div>
+      <div id="trashList"></div>
+      <div id="trashFooter" class="trash-footer-actions hidden">
+        <div class="trash-btn-row">
+          <button type="button" id="trashRestoreSelBtn" class="btn btn-outline btn-sm btn-full" disabled>Restore Selected</button>
+          <button type="button" id="trashDeleteSelBtn" class="btn btn-red btn-sm btn-full" disabled>Delete Selected</button>
+        </div>
+        <button type="button" id="trashDeleteAllBtn" class="btn btn-primary btn-sm btn-full" style="background:var(--red);">Delete All Permanently</button>
+      </div>
     </div>
   </div>
 
@@ -2216,6 +2491,14 @@
       shops: [],
       orders: [],
       payments: [],
+      trashedShops: [],
+      trashedOrders: [],
+      trashedPayments: [],
+      summaryPeriod: "week", // today | week | month
+      batchMode: false,
+      selectedOrderIds: new Set(),
+      lastFilteredOrderIds: [],
+      trashSelectedKeys: new Set(),
       rates: { ...DEFAULT_RATES },
       chakFee: 50,
       lastSlipNo: 100,
@@ -2351,7 +2634,7 @@
 
     function getNextSlipNo() {
       let maxNo = Math.max(100, Number(state.lastSlipNo) || 100);
-      state.orders.forEach((o) => {
+      [...state.orders, ...state.trashedOrders].forEach((o) => {
         const n = Number(o.slipNo) || 0;
         if (n > maxNo) maxNo = n;
       });
@@ -2429,28 +2712,90 @@
       return due.isOverdue || due.isToday || due.isTomorrow || tags.includes("Urgent");
     }
 
-    function computeCollectionTotals() {
+    function dateToLocalISO(d) {
+      return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+    }
+
+    function getSummaryWindow(period) {
       const todayStr = todayISO();
-      const monthPrefix = todayStr.slice(0, 7); // YYYY-MM
-      let todayTotal = 0, todayCash = 0, todayUpi = 0;
-      let monthTotal = 0, monthCash = 0, monthUpi = 0;
-      state.payments.forEach((p) => {
-        const amt = Number(p.amount) || 0;
-        if (amt <= 0) return;
-        const d = p.date || "";
-        const m = getPaymentMethod(p);
-        if (d === todayStr) {
-          todayTotal += amt;
-          if (m === "upi") todayUpi += amt;
-          else todayCash += amt;
+      const [y, m, dayNum] = todayStr.split("-").map((x) => parseInt(x, 10));
+      const now = new Date(y, m - 1, dayNum);
+      const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+      if (period === "today") {
+        return {
+          start: todayStr,
+          end: todayStr,
+          label: fmtDate(todayStr)
+        };
+      }
+      if (period === "month") {
+        const lastDay = new Date(y, m, 0).getDate();
+        return {
+          start: `${y}-${pad2(m)}-01`,
+          end: `${y}-${pad2(m)}-${pad2(lastDay)}`,
+          label: `${monthNames[m - 1]} ${y}`
+        };
+      }
+      // Weekly: Monday to Sunday of current week
+      const dow = now.getDay(); // 0=Sun..6=Sat
+      const diffToMon = dow === 0 ? 6 : dow - 1;
+      const mon = new Date(y, m - 1, dayNum - diffToMon);
+      const sun = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + 6);
+      const start = dateToLocalISO(mon);
+      const end = dateToLocalISO(sun);
+      return {
+        start,
+        end,
+        label: `${fmtShortDate(start)} – ${fmtShortDate(end)}`
+      };
+    }
+
+    function computeBusinessSummary(period) {
+      const win = getSummaryWindow(period);
+      const inWin = (iso) => !!iso && iso >= win.start && iso <= win.end;
+
+      let billed = 0, orderCount = 0, totalPcs = 0, deliveredPcs = 0;
+      let collected = 0, cash = 0, upi = 0;
+      const garmentCounts = {};
+      const shopTotals = {};
+
+      state.orders.forEach((o) => {
+        const pcs = (o.items || []).reduce((s, it) => s + (Number(it.qty) || 0), 0);
+        if (inWin(o.receivedDate)) {
+          billed += Number(o.totalAmount) || 0;
+          orderCount++;
+          totalPcs += pcs;
+          (o.items || []).forEach((it) => {
+            const gName = (it.type || "Item").trim();
+            garmentCounts[gName] = (garmentCounts[gName] || 0) + (Number(it.qty) || 0);
+          });
+          const sName = (o.shopName || "Shop").trim();
+          shopTotals[sName] = (shopTotals[sName] || 0) + (Number(o.totalAmount) || 0);
         }
-        if (d.startsWith(monthPrefix)) {
-          monthTotal += amt;
-          if (m === "upi") monthUpi += amt;
-          else monthCash += amt;
+        if (getOrderStage(o) === "delivered" && inWin(o.deliveredDate || o.receivedDate)) {
+          deliveredPcs += pcs;
         }
       });
-      return { todayTotal, todayCash, todayUpi, monthTotal, monthCash, monthUpi };
+
+      state.payments.forEach((p) => {
+        const amt = Number(p.amount) || 0;
+        if (amt <= 0 || !inWin(p.date)) return;
+        collected += amt;
+        if (getPaymentMethod(p) === "upi") upi += amt;
+        else cash += amt;
+      });
+
+      const topGarmentEntry = Object.entries(garmentCounts).sort((a, b) => b[1] - a[1])[0] || null;
+      const topShopEntry = Object.entries(shopTotals).sort((a, b) => b[1] - a[1])[0] || null;
+
+      return {
+        label: win.label,
+        billed, orderCount, totalPcs, deliveredPcs,
+        collected, cash, upi,
+        topGarment: topGarmentEntry ? { name: topGarmentEntry[0], pcs: topGarmentEntry[1] } : null,
+        topShop: topShopEntry ? { name: topShopEntry[0], total: topShopEntry[1] } : null
+      };
     }
 
     function getOrderTimeline(order) {
@@ -2518,6 +2863,12 @@
         state.shops = [];
         state.orders = [];
         state.payments = [];
+        state.trashedShops = [];
+        state.trashedOrders = [];
+        state.trashedPayments = [];
+        state.batchMode = false;
+        state.selectedOrderIds.clear();
+        state.trashSelectedKeys.clear();
       }
     });
 
@@ -2580,25 +2931,34 @@
       setSyncStatus(navigator.onLine, navigator.onLine ? "Synced" : "Offline");
 
       const u1 = onSnapshot(collection(db, "shops"), (snap) => {
-        state.shops = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        const all = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        state.shops = all.filter((x) => !x.deleted);
+        state.trashedShops = all.filter((x) => !!x.deleted);
         state.shops.sort((a, b) => (a.name || "").localeCompare(b.name || ""));
         $("dbErrorBox").classList.add("hidden");
         render();
       }, handleDbError);
 
       const u2 = onSnapshot(collection(db, "orders"), (snap) => {
-        state.orders = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        const all = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        state.orders = all.filter((x) => !x.deleted);
+        state.trashedOrders = all.filter((x) => !!x.deleted);
         state.orders.sort((a, b) => {
           const da = b.receivedDate || "";
           const db2 = a.receivedDate || "";
           if (da !== db2) return da.localeCompare(db2);
           return (b.createdAtMs || 0) - (a.createdAtMs || 0);
         });
+        // Prune selected IDs that are no longer active
+        const activeIds = new Set(state.orders.map((o) => o.id));
+        state.selectedOrderIds.forEach((id) => { if (!activeIds.has(id)) state.selectedOrderIds.delete(id); });
         render();
       }, handleDbError);
 
       const u3 = onSnapshot(collection(db, "payments"), (snap) => {
-        state.payments = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        const all = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        state.payments = all.filter((x) => !x.deleted);
+        state.trashedPayments = all.filter((x) => !!x.deleted);
         state.payments.sort((a, b) => {
           const da = b.date || "";
           const db2 = a.date || "";
@@ -2694,6 +3054,11 @@
     function switchView(view, shopId = null, opts = {}) {
       const fromBack = !!opts.fromBack;
       const prevView = state.currentView;
+      if (view !== "orders" && state.batchMode) {
+        state.batchMode = false;
+        state.selectedOrderIds.clear();
+        updateBatchBarUI();
+      }
       state.currentView = view;
       if (shopId !== null) state.activeShopId = shopId;
 
@@ -2792,8 +3157,10 @@
       if (!state.user) return;
       renderShopsView();
       renderAllOrdersView();
-      renderCollectionsSummary();
+      renderBusinessSummary();
+      renderTrashBadges();
       if (state.currentView === "detail") renderShopDetailView();
+      if (!$("trashModal").classList.contains("hidden")) renderTrashModal();
       if (state.activeDetailOrderId && !$("orderDetailModal").classList.contains("hidden")) {
         const stillExists = state.orders.some((o) => o.id === state.activeDetailOrderId);
         if (stillExists) openOrderDetailModal(state.activeDetailOrderId, true);
@@ -2801,12 +3168,86 @@
       }
     }
 
-    function renderCollectionsSummary() {
-      const c = computeCollectionTotals();
-      if ($("collTodayTotal")) $("collTodayTotal").textContent = fmtINR(c.todayTotal);
-      if ($("collTodaySplit")) $("collTodaySplit").textContent = `Cash ${fmtINR(c.todayCash)} · UPI ${fmtINR(c.todayUpi)}`;
-      if ($("collMonthTotal")) $("collMonthTotal").textContent = fmtINR(c.monthTotal);
-      if ($("collMonthSplit")) $("collMonthSplit").textContent = `Cash ${fmtINR(c.monthCash)} · UPI ${fmtINR(c.monthUpi)}`;
+    function renderBusinessSummary() {
+      const s = computeBusinessSummary(state.summaryPeriod);
+      if ($("summaryRangeText")) $("summaryRangeText").textContent = s.label;
+      if ($("sumBilledVal")) $("sumBilledVal").textContent = fmtINR(s.billed);
+      if ($("sumBilledSub")) $("sumBilledSub").textContent = `${s.orderCount} ${s.orderCount === 1 ? "order" : "orders"}`;
+      if ($("sumCollVal")) $("sumCollVal").textContent = fmtINR(s.collected);
+      if ($("sumCollSub")) $("sumCollSub").textContent = `Cash ${fmtINR(s.cash)} · UPI ${fmtINR(s.upi)}`;
+      if ($("sumPcsVal")) $("sumPcsVal").textContent = `${s.totalPcs} ${s.totalPcs === 1 ? "pc" : "pcs"}`;
+      if ($("sumPcsSub")) $("sumPcsSub").textContent = `${s.deliveredPcs} delivered`;
+      if ($("sumTopGarmentVal")) $("sumTopGarmentVal").textContent = s.topGarment ? s.topGarment.name : "—";
+      if ($("sumTopGarmentSub")) {
+        $("sumTopGarmentSub").textContent = s.topGarment
+          ? `${s.topGarment.pcs} ${s.topGarment.pcs === 1 ? "pc" : "pcs"}`
+          : "No work in period";
+      }
+      const shopRow = $("sumTopShopRow");
+      if (shopRow) {
+        if (s.topShop) {
+          $("sumTopShopText").textContent = `${s.topShop.name} (${fmtINR(s.topShop.total)})`;
+          shopRow.classList.remove("hidden");
+        } else {
+          shopRow.classList.add("hidden");
+        }
+      }
+    }
+
+    function getAllTrashEntries() {
+      const entries = [];
+      state.trashedOrders.forEach((o) => {
+        const itemsSummary = summarizeOrderItems(o);
+        entries.push({
+          key: `order:${o.id}`,
+          kind: "order",
+          id: o.id,
+          deletedAtMs: Number(o.deletedAtMs) || 0,
+          title: `${o.slipNo ? fmtSlip(o.slipNo) + " · " : ""}${o.shopName || "Work Order"}`,
+          sub: `${itemsSummary} · ${fmtINR(o.totalAmount)}`,
+          badgeLabel: "Work",
+          badgeCls: "badge-amber",
+          raw: o
+        });
+      });
+      state.trashedPayments.forEach((p) => {
+        const sh = state.shops.find((s) => s.id === p.shopId) || state.trashedShops.find((s) => s.id === p.shopId);
+        const pm = getPaymentMethod(p) === "upi" ? "UPI" : "Cash";
+        entries.push({
+          key: `payment:${p.id}`,
+          kind: "payment",
+          id: p.id,
+          deletedAtMs: Number(p.deletedAtMs) || 0,
+          title: `${fmtINR(p.amount)} (${pm}) · ${sh ? sh.name : "Payment"}`,
+          sub: `${fmtDate(p.date)}${p.note ? " · " + p.note : ""}`,
+          badgeLabel: "Payment",
+          badgeCls: "badge-green",
+          raw: p
+        });
+      });
+      state.trashedShops.forEach((s) => {
+        const childOrd = state.trashedOrders.filter((o) => o.deletedWithShop === s.id).length;
+        const childPay = state.trashedPayments.filter((p) => p.deletedWithShop === s.id).length;
+        entries.push({
+          key: `shop:${s.id}`,
+          kind: "shop",
+          id: s.id,
+          deletedAtMs: Number(s.deletedAtMs) || 0,
+          title: `${s.name || "Shop"}${s.location ? ` (${s.location})` : ""}`,
+          sub: `${childOrd} ${childOrd === 1 ? "order" : "orders"} · ${childPay} ${childPay === 1 ? "payment" : "payments"}`,
+          badgeLabel: "Shop",
+          badgeCls: "badge-gray",
+          raw: s
+        });
+      });
+      entries.sort((a, b) => b.deletedAtMs - a.deletedAtMs);
+      return entries;
+    }
+
+    function renderTrashBadges() {
+      const total = state.trashedOrders.length + state.trashedPayments.length + state.trashedShops.length;
+      if ($("trashRatesCount")) $("trashRatesCount").textContent = String(total);
+      if ($("trashDrawerCount")) $("trashDrawerCount").textContent = String(total);
     }
 
     function renderShopsView() {
@@ -3071,8 +3512,9 @@
       }).join("");
     }
 
-    function renderOrderCard(order, paidAmt, showShopName = false) {
+    function renderOrderCard(order, paidAmt, showShopName = false, selectMode = false) {
       const st = getOrderPaymentStatus(order, paidAmt);
+      const isSelected = selectMode && state.selectedOrderIds.has(order.id);
       const stgKey = getOrderStage(order);
       const stgMeta = getStageMeta(stgKey);
       const isDel = stgKey === "delivered";
@@ -3120,39 +3562,48 @@
       const payBtn = st.remaining > 0
         ? `<button class="btn btn-green btn-sm" data-pay-order="${order.id}" data-pay-shop="${order.shopId}" data-pay-rem="${st.remaining}">Receive ${fmtINR(st.remaining)}</button>`
         : "";
-      const hasActions = !!(nextStageBtn || payBtn);
+      const hasActions = !selectMode && !!(nextStageBtn || payBtn);
+      const selAttr = selectMode ? `data-toggle-select="${order.id}"` : `data-open-order="${order.id}"`;
+      const selCircle = selectMode
+        ? `<span class="select-circle ${isSelected ? "checked" : ""}" aria-hidden="true">${isSelected ? "&#10003;" : ""}</span>`
+        : "";
 
       return `
-        <div class="card order-card ${stripCls}" data-open-order="${order.id}">
-          <div class="order-head">
-            <div style="min-width:0;">
-              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:3px;">
-                ${slipHtml}
-                ${showShopName ? `<span style="font-weight:700; font-size:15px;">${esc(order.shopName)}${order.shopLocation ? ` <span style="font-weight:500; color:var(--text-muted);">(${esc(order.shopLocation)})</span>` : ""}</span>` : ""}
+        <div class="card order-card ${stripCls} ${isSelected ? "is-selected" : ""}" ${selAttr}>
+          <div class="${selectMode ? "select-row-wrap" : ""}">
+            ${selCircle}
+            <div style="flex:1; min-width:0;">
+              <div class="order-head">
+                <div style="min-width:0;">
+                  <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:3px;">
+                    ${slipHtml}
+                    ${showShopName ? `<span style="font-weight:700; font-size:15px;">${esc(order.shopName)}${order.shopLocation ? ` <span style="font-weight:500; color:var(--text-muted);">(${esc(order.shopLocation)})</span>` : ""}</span>` : ""}
+                  </div>
+                  <div class="order-dates" style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                    <span class="time-mono">${timeStr}</span>
+                    ${dueInline}
+                  </div>
+                  ${tagsHtml ? `<div style="display:flex; gap:5px; flex-wrap:wrap; margin-top:5px;">${tagsHtml}</div>` : ""}
+                </div>
+                <div style="display:flex; flex-direction:column; align-items:flex-end; gap:4px; flex-shrink:0;">
+                  ${statusBadge}
+                  <span class="badge ${st.cls}">${st.label}</span>
+                </div>
               </div>
-              <div class="order-dates" style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                <span class="time-mono">${timeStr}</span>
-                ${dueInline}
-              </div>
-              ${tagsHtml ? `<div style="display:flex; gap:5px; flex-wrap:wrap; margin-top:5px;">${tagsHtml}</div>` : ""}
-            </div>
-            <div style="display:flex; flex-direction:column; align-items:flex-end; gap:4px; flex-shrink:0;">
-              ${statusBadge}
-              <span class="badge ${st.cls}">${st.label}</span>
+              <div class="item-list" style="${hideRedundantBill && !order.notes && !hasActions ? "border-bottom:none; padding-bottom:2px; margin-bottom:0;" : (hideRedundantBill && !order.notes ? "border-bottom:none; padding-bottom:2px; margin-bottom:2px;" : "")}">${itemsHtml}</div>
+              ${order.notes ? `<div style="font-size:13px; color:var(--text-muted); margin-bottom:6px;">Note: ${esc(order.notes)}</div>` : ""}
+              ${!hideRedundantBill ? `
+              <div class="order-foot">
+                <span style="font-size:13px; color:var(--text-muted);">Order Bill</span>
+                <strong style="font-size:17px;">${fmtINR(order.totalAmount)}</strong>
+              </div>` : ""}
+              ${hasActions ? `
+              <div class="order-actions">
+                ${nextStageBtn}
+                ${payBtn}
+              </div>` : ""}
             </div>
           </div>
-          <div class="item-list" style="${hideRedundantBill && !order.notes && !hasActions ? "border-bottom:none; padding-bottom:2px; margin-bottom:0;" : (hideRedundantBill && !order.notes ? "border-bottom:none; padding-bottom:2px; margin-bottom:2px;" : "")}">${itemsHtml}</div>
-          ${order.notes ? `<div style="font-size:13px; color:var(--text-muted); margin-bottom:6px;">Note: ${esc(order.notes)}</div>` : ""}
-          ${!hideRedundantBill ? `
-          <div class="order-foot">
-            <span style="font-size:13px; color:var(--text-muted);">Order Bill</span>
-            <strong style="font-size:17px;">${fmtINR(order.totalAmount)}</strong>
-          </div>` : ""}
-          ${hasActions ? `
-          <div class="order-actions">
-            ${nextStageBtn}
-            ${payBtn}
-          </div>` : ""}
         </div>
       `;
     }
@@ -3302,6 +3753,9 @@
       container.querySelectorAll("[data-open-order]").forEach((card) => {
         card.addEventListener("click", () => openOrderDetailModal(card.dataset.openOrder));
       });
+      container.querySelectorAll("[data-toggle-select]").forEach((card) => {
+        card.addEventListener("click", () => toggleOrderSelection(card.dataset.toggleSelect));
+      });
       container.querySelectorAll("[data-toggle-group]").forEach((head) => {
         head.addEventListener("click", () => {
           const key = head.dataset.toggleGroup;
@@ -3389,6 +3843,9 @@
         return bms - ams;
       });
 
+      state.lastFilteredOrderIds = filtered.map((o) => o.id);
+      updateBatchBarUI();
+
       const list = $("allOrdersList");
       if (filtered.length === 0) {
         list.innerHTML = `<div class="empty-box"><p style="margin:0;">${wq ? "No matching work entries." : "No work entries here."}</p></div>`;
@@ -3423,8 +3880,14 @@
             else if ((item.customNote || "").trim()) tags.push(item.customNote.trim());
             const tagStr = tags.length ? esc(tags.join(" · ")) : "";
             const timeStr = fmtShortDateTime(order.receivedDate, getOrderIntakeMs(order), true);
+            const isSel = state.batchMode && state.selectedOrderIds.has(order.id);
+            const selAttr = state.batchMode ? `data-toggle-select="${order.id}"` : `data-open-order="${order.id}"`;
+            const selDot = state.batchMode
+              ? `<span class="select-circle ${isSel ? "checked" : ""}" style="margin-top:0;" aria-hidden="true">${isSel ? "&#10003;" : ""}</span>`
+              : "";
             return `
-              <div class="card order-card batch-row ${stripCls}" data-open-order="${order.id}">
+              <div class="card order-card batch-row ${stripCls} ${isSel ? "is-selected" : ""}" ${selAttr}>
+                ${selDot}
                 <div class="order-compact-left">
                   <div class="order-compact-title">${order.slipNo ? fmtSlip(order.slipNo) + " · " : ""}${item.qty} &times; ${esc(order.shopName)}${order.shopLocation ? ` <span style="font-weight:500; color:var(--text-muted);">(${esc(order.shopLocation)})</span>` : ""}</div>
                   ${tagStr ? `<div class="order-compact-sub">${tagStr}</div>` : ""}
@@ -3483,7 +3946,7 @@
 
       list.innerHTML = groups.map((g) => {
         const isCol = !!state.collapsedGroups[g.key];
-        const cardsHtml = g.orders.map((o) => renderOrderCard(o, paidMap[o.id] || 0, state.workGroupBy !== "shop")).join("");
+        const cardsHtml = g.orders.map((o) => renderOrderCard(o, paidMap[o.id] || 0, state.workGroupBy !== "shop", state.batchMode)).join("");
         return `
           <div class="work-group ${isCol ? "collapsed" : ""}">
             <button type="button" class="work-group-head" data-toggle-group="${esc(g.key)}">
@@ -4190,20 +4653,190 @@
     });
 
     async function deleteOrder(orderId) {
-      if (!confirm("Delete this work entry permanently?")) return;
       try {
-        await deleteDoc(doc(db, "orders", orderId));
-        showToast("Work entry deleted");
+        await updateDoc(doc(db, "orders", orderId), {
+          deleted: true,
+          deletedAtMs: Date.now(),
+          deletedWithShop: null
+        });
+        showToast("Moved work to Trash");
       } catch (err) {
         showToast("Error: " + err.message);
       }
     }
 
     async function deletePayment(payId) {
-      if (!confirm("Delete this payment record?")) return;
       try {
-        await deleteDoc(doc(db, "payments", payId));
-        showToast("Payment deleted");
+        await updateDoc(doc(db, "payments", payId), {
+          deleted: true,
+          deletedAtMs: Date.now(),
+          deletedWithShop: null
+        });
+        showToast("Moved payment to Trash");
+      } catch (err) {
+        showToast("Error: " + err.message);
+      }
+    }
+
+    // --- TRASH BIN MANAGER (Restore, Select & Delete, Delete All) ---
+    function openTrashModal() {
+      state.trashSelectedKeys.clear();
+      renderTrashModal();
+      openModal("trashModal");
+    }
+
+    function renderTrashModal() {
+      const entries = getAllTrashEntries();
+      const validKeys = new Set(entries.map((e) => e.key));
+      state.trashSelectedKeys.forEach((k) => { if (!validKeys.has(k)) state.trashSelectedKeys.delete(k); });
+
+      const listEl = $("trashList");
+      const barEl = $("trashToolbar");
+      const footEl = $("trashFooter");
+
+      if (entries.length === 0) {
+        barEl.classList.add("hidden");
+        footEl.classList.add("hidden");
+        listEl.innerHTML = `<div class="empty-box"><h3 style="margin:0 0 4px;">Trash is Empty</h3><p style="margin:0;">Deleted work, payments, and shops will appear here.</p></div>`;
+        return;
+      }
+
+      barEl.classList.remove("hidden");
+      footEl.classList.remove("hidden");
+
+      const selCount = state.trashSelectedKeys.size;
+      const allSel = selCount === entries.length && entries.length > 0;
+      $("trashSelCount").textContent = `${selCount} of ${entries.length} selected`;
+      $("trashSelectAllBtn").textContent = allSel ? "Clear All" : "Select All";
+      $("trashRestoreSelBtn").disabled = selCount === 0;
+      $("trashRestoreSelBtn").textContent = selCount > 0 ? `Restore (${selCount})` : "Restore Selected";
+      $("trashDeleteSelBtn").disabled = selCount === 0;
+      $("trashDeleteSelBtn").textContent = selCount > 0 ? `Delete (${selCount})` : "Delete Selected";
+      $("trashDeleteAllBtn").textContent = `Delete All Permanently (${entries.length})`;
+
+      listEl.innerHTML = entries.map((e) => {
+        const isSel = state.trashSelectedKeys.has(e.key);
+        const delTime = e.deletedAtMs ? fmtDateTime("", e.deletedAtMs, true) : "";
+        return `
+          <div class="trash-item ${isSel ? "is-selected" : ""}" data-trash-toggle="${esc(e.key)}">
+            <span class="select-circle ${isSel ? "checked" : ""}" aria-hidden="true">${isSel ? "&#10003;" : ""}</span>
+            <div class="trash-item-body">
+              <div class="trash-item-head">
+                <div class="trash-item-title">${esc(e.title)}</div>
+                <span class="badge ${e.badgeCls}">${e.badgeLabel}</span>
+              </div>
+              <div class="trash-item-sub">${esc(e.sub)}</div>
+              ${delTime ? `<div class="time-mono" style="font-size:11px; margin-top:3px;">Deleted ${delTime}</div>` : ""}
+              <div style="margin-top:7px;">
+                <button type="button" class="btn btn-outline btn-sm" style="padding:5px 10px; font-size:12px;" data-trash-restore="${esc(e.key)}">Restore</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      listEl.querySelectorAll("[data-trash-toggle]").forEach((row) => {
+        row.addEventListener("click", () => {
+          const k = row.dataset.trashToggle;
+          if (state.trashSelectedKeys.has(k)) state.trashSelectedKeys.delete(k);
+          else state.trashSelectedKeys.add(k);
+          renderTrashModal();
+        });
+      });
+      listEl.querySelectorAll("[data-trash-restore]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          restoreTrashKeys([btn.dataset.trashRestore]);
+        });
+      });
+    }
+
+    async function restoreTrashKeys(keys) {
+      if (!keys.length) return;
+      const ops = [];
+      const seenShops = new Set();
+      const seenOrders = new Set();
+      const seenPays = new Set();
+
+      const addShopRestore = (sid) => {
+        if (!sid || seenShops.has(sid)) return;
+        seenShops.add(sid);
+        ops.push(updateDoc(doc(db, "shops", sid), { deleted: false, deletedAtMs: null }));
+      };
+      const addOrderRestore = (oid) => {
+        if (!oid || seenOrders.has(oid)) return;
+        seenOrders.add(oid);
+        ops.push(updateDoc(doc(db, "orders", oid), { deleted: false, deletedAtMs: null, deletedWithShop: null }));
+      };
+      const addPayRestore = (pid) => {
+        if (!pid || seenPays.has(pid)) return;
+        seenPays.add(pid);
+        ops.push(updateDoc(doc(db, "payments", pid), { deleted: false, deletedAtMs: null, deletedWithShop: null }));
+      };
+
+      keys.forEach((k) => {
+        const [kind, id] = k.split(":");
+        if (kind === "shop") {
+          addShopRestore(id);
+          state.trashedOrders.filter((o) => o.deletedWithShop === id).forEach((o) => addOrderRestore(o.id));
+          state.trashedPayments.filter((p) => p.deletedWithShop === id).forEach((p) => addPayRestore(p.id));
+        } else if (kind === "order") {
+          const ord = state.trashedOrders.find((o) => o.id === id);
+          addOrderRestore(id);
+          if (ord && state.trashedShops.some((s) => s.id === ord.shopId)) addShopRestore(ord.shopId);
+        } else if (kind === "payment") {
+          const pay = state.trashedPayments.find((p) => p.id === id);
+          addPayRestore(id);
+          if (pay && state.trashedShops.some((s) => s.id === pay.shopId)) addShopRestore(pay.shopId);
+        }
+      });
+
+      try {
+        await Promise.all(ops);
+        keys.forEach((k) => state.trashSelectedKeys.delete(k));
+        showToast(keys.length === 1 ? "Restored from Trash" : `Restored ${keys.length} items`);
+      } catch (err) {
+        showToast("Error: " + err.message);
+      }
+    }
+
+    async function permanentlyDeleteTrashKeys(keys) {
+      if (!keys.length) return;
+      const ops = [];
+      const seenOrders = new Set();
+      const seenPays = new Set();
+      const seenShops = new Set();
+
+      keys.forEach((k) => {
+        const [kind, id] = k.split(":");
+        if (kind === "order" && !seenOrders.has(id)) {
+          seenOrders.add(id);
+          ops.push(deleteDoc(doc(db, "orders", id)));
+        } else if (kind === "payment" && !seenPays.has(id)) {
+          seenPays.add(id);
+          ops.push(deleteDoc(doc(db, "payments", id)));
+        } else if (kind === "shop" && !seenShops.has(id)) {
+          seenShops.add(id);
+          ops.push(deleteDoc(doc(db, "shops", id)));
+          state.trashedOrders.filter((o) => o.shopId === id).forEach((o) => {
+            if (!seenOrders.has(o.id)) {
+              seenOrders.add(o.id);
+              ops.push(deleteDoc(doc(db, "orders", o.id)));
+            }
+          });
+          state.trashedPayments.filter((p) => p.shopId === id).forEach((p) => {
+            if (!seenPays.has(p.id)) {
+              seenPays.add(p.id);
+              ops.push(deleteDoc(doc(db, "payments", p.id)));
+            }
+          });
+        }
+      });
+
+      try {
+        await Promise.all(ops);
+        keys.forEach((k) => state.trashSelectedKeys.delete(k));
+        showToast("Deleted permanently");
       } catch (err) {
         showToast("Error: " + err.message);
       }
@@ -4239,14 +4872,15 @@
 
     $("deleteShopBtn").addEventListener("click", async () => {
       const id = $("editShopId").value;
-      if (!confirm("Delete this shop along with ALL its work and payment history?")) return;
+      if (!confirm("Move this shop and its work/payment history to Trash?")) return;
       try {
+        const nowMs = Date.now();
         const relOrders = state.orders.filter((o) => o.shopId === id);
         const relPays = state.payments.filter((p) => p.shopId === id);
         await Promise.all([
-          ...relOrders.map((o) => deleteDoc(doc(db, "orders", o.id))),
-          ...relPays.map((p) => deleteDoc(doc(db, "payments", p.id))),
-          deleteDoc(doc(db, "shops", id))
+          ...relOrders.map((o) => updateDoc(doc(db, "orders", o.id), { deleted: true, deletedAtMs: nowMs, deletedWithShop: id })),
+          ...relPays.map((p) => updateDoc(doc(db, "payments", p.id), { deleted: true, deletedAtMs: nowMs, deletedWithShop: id })),
+          updateDoc(doc(db, "shops", id), { deleted: true, deletedAtMs: nowMs })
         ]);
         $("editShopModal").classList.add("hidden");
         switchView("shops", null, { fromBack: true });
@@ -4255,7 +4889,7 @@
         } else if (history.state?.rb === "sub") {
           popHistorySilently(-1);
         }
-        showToast("Shop deleted");
+        showToast("Shop moved to Trash");
       } catch (err) {
         showToast("Error: " + err.message);
       }
@@ -4461,7 +5095,7 @@
     });
 
     // --- BACK BUTTON & DOUBLE-PRESS EXIT (NO POPUP) ---
-    const REGULAR_MODALS = ["orderModal", "paymentModal", "deliverModal", "editShopModal", "orderDetailModal", "workDrawerModal"];
+    const REGULAR_MODALS = ["orderModal", "paymentModal", "deliverModal", "editShopModal", "orderDetailModal", "workDrawerModal", "trashModal"];
     let historyInitialized = false;
     let suppressNextPop = false;
     let suppressTimer = null;
@@ -4616,6 +5250,15 @@
       }
 
       const hState = e.state || {};
+
+      // 1b. If in Multi-Select batch mode on Work Queue, exit batch mode first
+      if (state.batchMode) {
+        exitBatchMode(true);
+        if (hState.rb === "exit") {
+          try { history.pushState({ rb: "home" }, ""); } catch {}
+        }
+        return;
+      }
 
       // 2. If leaving Shop Detail, go back to Shops (and restore search bar if it was active)
       if (state.currentView === "detail") {
@@ -4793,6 +5436,178 @@
         renderAllOrdersView();
         closeModal("workDrawerModal", false);
       });
+    });
+
+    // --- MULTI-SELECT BATCH MODE (Work Queue) ---
+    function updateBatchBarUI() {
+      const bar = $("batchBar");
+      const fab = $("fabNewWork");
+      if (!state.batchMode || state.currentView !== "orders") {
+        bar.classList.add("hidden");
+        fab.classList.remove("hidden");
+        return;
+      }
+      bar.classList.remove("hidden");
+      fab.classList.add("hidden");
+
+      const visibleIds = state.lastFilteredOrderIds || [];
+      const selCount = state.selectedOrderIds.size;
+      const openSelCount = [...state.selectedOrderIds].filter((id) => {
+        const o = state.orders.find((x) => x.id === id);
+        return o && getOrderStage(o) !== "delivered";
+      }).length;
+
+      $("batchCountText").textContent = `${selCount} selected`;
+      const allVisSel = visibleIds.length > 0 && visibleIds.every((id) => state.selectedOrderIds.has(id));
+      $("batchSelectAllBtn").textContent = allVisSel ? "Clear" : "Select All";
+      $("batchDeliverBtn").disabled = openSelCount === 0;
+      $("batchDeliverBtn").textContent = openSelCount > 0 ? `Deliver (${openSelCount})` : "Mark Delivered";
+      $("batchTrashBtn").disabled = selCount === 0;
+      $("batchTrashBtn").textContent = selCount > 0 ? `Trash (${selCount})` : "Move to Trash";
+    }
+
+    function enterBatchMode() {
+      state.batchMode = true;
+      state.selectedOrderIds.clear();
+      if (state.user) {
+        clearExitArm();
+        ensureHomeGuard();
+        try { history.pushState({ rb: "batch" }, ""); } catch {}
+      }
+      renderAllOrdersView();
+    }
+
+    function exitBatchMode(fromPop = false) {
+      state.batchMode = false;
+      state.selectedOrderIds.clear();
+      updateBatchBarUI();
+      renderAllOrdersView();
+      if (!fromPop && history.state?.rb === "batch") {
+        popHistorySilently(-1);
+      }
+    }
+
+    function toggleOrderSelection(orderId) {
+      if (!orderId) return;
+      if (state.selectedOrderIds.has(orderId)) state.selectedOrderIds.delete(orderId);
+      else state.selectedOrderIds.add(orderId);
+      renderAllOrdersView();
+    }
+
+    $("drawerBatchBtn").addEventListener("click", () => {
+      closeModal("workDrawerModal", false, true);
+      if (history.state?.rb === "modal") {
+        try { history.replaceState({ rb: "batch" }, ""); } catch {}
+      }
+      state.batchMode = true;
+      state.selectedOrderIds.clear();
+      renderAllOrdersView();
+    });
+
+    $("batchSelectAllBtn").addEventListener("click", () => {
+      const visibleIds = state.lastFilteredOrderIds || [];
+      const allVisSel = visibleIds.length > 0 && visibleIds.every((id) => state.selectedOrderIds.has(id));
+      if (allVisSel) state.selectedOrderIds.clear();
+      else visibleIds.forEach((id) => state.selectedOrderIds.add(id));
+      renderAllOrdersView();
+    });
+
+    $("batchCancelBtn").addEventListener("click", () => exitBatchMode(false));
+
+    $("batchDeliverBtn").addEventListener("click", async () => {
+      const targets = [...state.selectedOrderIds]
+        .map((id) => state.orders.find((o) => o.id === id))
+        .filter((o) => o && getOrderStage(o) !== "delivered");
+      if (!targets.length) return;
+      const nowMs = Date.now();
+      const delDate = todayISO();
+      const btn = $("batchDeliverBtn");
+      btn.disabled = true;
+      try {
+        await Promise.all(targets.map((o) => {
+          const timeline = [...getOrderTimeline(o), { type: "delivered", stage: "delivered", label: "Delivered", atMs: nowMs }];
+          return updateDoc(doc(db, "orders", o.id), {
+            status: "delivered",
+            stage: "delivered",
+            deliveredDate: delDate,
+            deliveredAtMs: nowMs,
+            stageUpdatedAtMs: nowMs,
+            timeline
+          });
+        }));
+        exitBatchMode(false);
+        showToast(`Delivered ${targets.length} ${targets.length === 1 ? "order" : "orders"}`);
+      } catch (err) {
+        showToast("Error: " + err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    $("batchTrashBtn").addEventListener("click", async () => {
+      const ids = [...state.selectedOrderIds];
+      if (!ids.length) return;
+      const nowMs = Date.now();
+      const btn = $("batchTrashBtn");
+      btn.disabled = true;
+      try {
+        await Promise.all(ids.map((id) => updateDoc(doc(db, "orders", id), {
+          deleted: true,
+          deletedAtMs: nowMs,
+          deletedWithShop: null
+        })));
+        exitBatchMode(false);
+        showToast(`Moved ${ids.length} ${ids.length === 1 ? "order" : "orders"} to Trash`);
+      } catch (err) {
+        showToast("Error: " + err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // --- BUSINESS SUMMARY PERIOD SWITCH (Today | Week | Month) ---
+    document.querySelectorAll("[data-sum-period]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.summaryPeriod = btn.dataset.sumPeriod;
+        document.querySelectorAll("[data-sum-period]").forEach((x) => x.classList.toggle("active", x === btn));
+        renderBusinessSummary();
+      });
+    });
+
+    // --- TRASH BIN BUTTON BINDINGS ---
+    $("openTrashRatesBtn").addEventListener("click", openTrashModal);
+    $("drawerTrashBtn").addEventListener("click", () => {
+      closeModal("workDrawerModal", false, true);
+      state.trashSelectedKeys.clear();
+      renderTrashModal();
+      openModal("trashModal", true);
+    });
+
+    $("trashSelectAllBtn").addEventListener("click", () => {
+      const entries = getAllTrashEntries();
+      const allSel = entries.length > 0 && state.trashSelectedKeys.size === entries.length;
+      if (allSel) state.trashSelectedKeys.clear();
+      else entries.forEach((e) => state.trashSelectedKeys.add(e.key));
+      renderTrashModal();
+    });
+
+    $("trashRestoreSelBtn").addEventListener("click", () => {
+      const keys = [...state.trashSelectedKeys];
+      if (keys.length) restoreTrashKeys(keys);
+    });
+
+    $("trashDeleteSelBtn").addEventListener("click", () => {
+      const keys = [...state.trashSelectedKeys];
+      if (!keys.length) return;
+      if (!confirm(`Permanently delete ${keys.length} selected ${keys.length === 1 ? "item" : "items"}? This cannot be undone.`)) return;
+      permanentlyDeleteTrashKeys(keys);
+    });
+
+    $("trashDeleteAllBtn").addEventListener("click", () => {
+      const entries = getAllTrashEntries();
+      if (!entries.length) return;
+      if (!confirm(`Permanently delete ALL ${entries.length} ${entries.length === 1 ? "item" : "items"} in Trash? This cannot be undone.`)) return;
+      permanentlyDeleteTrashKeys(entries.map((e) => e.key));
     });
 
     // --- SWIPABLE / TAPPABLE CARD DECKS (Supports 2+ cards cleanly) ---
