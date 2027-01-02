@@ -1581,56 +1581,181 @@
       border-top: 1px solid var(--border);
     }
 
-    /* Shop Detail Banner */
-    .detail-banner {
-      background: var(--primary);
-      color: #fff;
-      border-radius: 16px;
-      padding: 18px;
-      margin-bottom: 14px;
-    }
-    .detail-banner h2 { margin: 0 0 2px; font-size: 20px; }
-    .detail-loc { font-size: 13px; opacity: 0.78; margin-bottom: 14px; }
-    .detail-nums {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 12px;
-      padding: 12px;
-    }
-    .detail-nums span { display: block; font-size: 11px; opacity: 0.72; }
-    .detail-nums strong { font-size: 16px; }
-    .action-bar {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .seg-tabs {
+    /* Work Tab Mode Switcher (Orders | Shops) — Sleek Sliding Pill */
+    .work-mode-tabs {
+      position: relative;
       display: grid;
       grid-template-columns: 1fr 1fr;
       background: var(--surface-2);
       padding: 4px;
-      border-radius: 10px;
+      border-radius: 14px;
       margin-bottom: 14px;
     }
-    .seg-btn {
+    .work-mode-indicator {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      width: calc(50% - 4px);
+      background: var(--surface);
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      transform: translate3d(0%, 0, 0);
+      transition: transform 0.30s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+      z-index: 0;
+      will-change: transform;
+    }
+    .work-mode-btn {
+      position: relative;
+      z-index: 1;
       border: none;
       background: transparent;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 700;
-      padding: 9px;
+      padding: 9px 8px;
+      border-radius: 10px;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: color 0.22s ease;
+    }
+    .work-mode-btn.active {
+      color: var(--text);
+    }
+    .work-mode-count {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.06);
+      color: var(--text-muted);
+    }
+    .work-mode-btn.active .work-mode-count {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Shop Detail Banner — Clean Hero with Compact Top-Right Utility Pills */
+    .detail-banner {
+      background: #111111;
+      color: #fff;
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    }
+    .detail-banner h2 { margin: 0 0 2px; font-size: 19px; letter-spacing: -0.01em; }
+    .detail-loc { font-size: 12.5px; opacity: 0.74; margin-bottom: 14px; }
+    .detail-hero-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .hero-icon-btn {
+      height: 32px;
+      min-width: 32px;
+      padding: 0 9px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.10);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+    .hero-icon-btn:active { transform: scale(0.94); }
+    .hero-icon-btn.is-icon-only { padding: 0; width: 32px; }
+    .hero-icon-btn.is-wa {
+      background: rgba(22, 163, 74, 0.24);
+      border-color: rgba(52, 211, 153, 0.35);
+      color: #6ee7b7;
+    }
+    .hero-icon-btn svg { width: 15px; height: 15px; pointer-events: none; }
+    .detail-nums {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 12px;
+      padding: 11px 12px;
+    }
+    .detail-nums span { display: block; font-size: 11px; opacity: 0.70; }
+    .detail-nums strong { font-size: 16px; font-variant-numeric: tabular-nums; }
+
+    /* Single Slim Toolbar in Shop Detail (Work | Payments + Compact + Pay) */
+    .detail-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .seg-tabs {
+      position: relative;
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface-2);
+      padding: 3px;
+      border-radius: 11px;
+      height: 38px;
+      min-width: 0;
+    }
+    .seg-indicator {
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      left: 3px;
+      width: calc(50% - 3px);
+      background: var(--surface);
+      border-radius: 8px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.09);
+      transform: translate3d(0%, 0, 0);
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+      z-index: 0;
+      will-change: transform;
+    }
+    .seg-btn {
+      position: relative;
+      z-index: 1;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 0 8px;
       border-radius: 8px;
       color: var(--text-muted);
       cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: color 0.20s ease;
     }
     .seg-btn.active {
-      background: var(--surface);
       color: var(--text);
-      box-shadow: var(--shadow);
+    }
+    .detail-pay-pill {
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+      white-space: nowrap;
     }
 
     /* True Overlapping Cross-Fade View Stage (Zero Blank Flash, Zero Popping) */
@@ -2651,7 +2776,7 @@
               <path d="M8.5 12.2l2.4 2.4 4.8-5.1" />
             </svg>
           </button>
-          <button id="searchToggleBtn" class="search-icon-btn" aria-label="Search" title="Search">
+          <button id="searchToggleBtn" class="search-icon-btn hidden" aria-label="Search" title="Search">
             <svg fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="11" cy="11" r="7" />
               <path d="M20 20l-3.5-3.5" />
@@ -2681,7 +2806,7 @@
       <div id="dbErrorBox" class="error-box hidden"></div>
 
       <div id="viewStage" class="view-stage">
-      <!-- TAB 1: SHOPS -->
+      <!-- TAB 1: HOME (Complete Business Dashboard) -->
       <section id="viewShops" class="view-pane">
         <div class="home-stage">
         <div id="homeSkeleton" class="skel-wrap hidden" aria-hidden="true">
@@ -2697,22 +2822,18 @@
               <div class="skel-bone" style="width:72%; height:11px;"></div>
             </div>
           </div>
-          <div style="display:flex; gap:8px; margin-bottom:14px;">
-            <div class="skel-bone" style="width:82px; height:32px; border-radius:999px;"></div>
-            <div class="skel-bone" style="width:128px; height:32px; border-radius:999px;"></div>
-            <div class="skel-bone" style="width:112px; height:32px; border-radius:999px;"></div>
-          </div>
-          <div class="skel-card" style="display:flex; justify-content:space-between; align-items:center;">
-            <div style="width:56%;"><div class="skel-bone" style="width:72%; height:15px; margin-bottom:8px;"></div><div class="skel-bone" style="width:50%; height:12px;"></div></div>
-            <div style="width:24%;"><div class="skel-bone" style="width:100%; height:16px; margin-bottom:6px;"></div><div class="skel-bone" style="width:65%; height:10px; margin-left:auto;"></div></div>
-          </div>
-          <div class="skel-card" style="display:flex; justify-content:space-between; align-items:center;">
-            <div style="width:56%;"><div class="skel-bone" style="width:62%; height:15px; margin-bottom:8px;"></div><div class="skel-bone" style="width:42%; height:12px;"></div></div>
-            <div style="width:24%;"><div class="skel-bone" style="width:100%; height:16px; margin-bottom:6px;"></div><div class="skel-bone" style="width:65%; height:10px; margin-left:auto;"></div></div>
-          </div>
-          <div class="skel-card" style="display:flex; justify-content:space-between; align-items:center;">
-            <div style="width:56%;"><div class="skel-bone" style="width:68%; height:15px; margin-bottom:8px;"></div><div class="skel-bone" style="width:46%; height:12px;"></div></div>
-            <div style="width:24%;"><div class="skel-bone" style="width:100%; height:16px; margin-bottom:6px;"></div><div class="skel-bone" style="width:65%; height:10px; margin-left:auto;"></div></div>
+          <div class="skel-card" style="background:#171717; border-color:#262626; min-height:240px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:16px;">
+              <div class="skel-bone" style="width:42%; height:16px; opacity:0.2;"></div>
+              <div class="skel-bone" style="width:120px; height:28px; border-radius:999px; opacity:0.2;"></div>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px;">
+              <div class="skel-bone" style="height:68px; border-radius:12px; opacity:0.16;"></div>
+              <div class="skel-bone" style="height:68px; border-radius:12px; opacity:0.16;"></div>
+              <div class="skel-bone" style="height:68px; border-radius:12px; opacity:0.16;"></div>
+              <div class="skel-bone" style="height:68px; border-radius:12px; opacity:0.16;"></div>
+            </div>
+            <div class="skel-bone" style="height:6px; border-radius:999px; opacity:0.18;"></div>
           </div>
         </div>
 
@@ -2771,40 +2892,6 @@
           <span class="home-banner-go" aria-hidden="true">&rarr;</span>
         </div>
 
-        <div class="filter-row">
-          <button class="chip active" data-shop-filter="all">All Shops</button>
-          <button class="chip" data-shop-filter="dues">Has Pending Dues</button>
-          <button class="chip" data-shop-filter="working">Work In Progress</button>
-        </div>
-
-        <div id="shopsList"></div>
-        </div>
-        </div>
-      </section>
-
-      <!-- TAB 2: WORK QUEUE (ORDERS) — Clean canvas; all filters live in top ☰ menu -->
-      <section id="viewOrders" class="view-pane hidden">
-        <div id="allOrdersList"></div>
-      </section>
-
-      <!-- TAB 3: SHOP DETAIL -->
-      <section id="viewShopDetail" class="view-pane hidden">
-        <div id="shopDetailHeader"></div>
-        <div class="action-bar">
-          <button id="detailNewWorkBtn" class="btn btn-primary btn-sm">+ Work</button>
-          <button id="detailPayBtn" class="btn btn-green btn-sm">+ Payment</button>
-          <button id="detailWaBtn" class="btn btn-outline btn-sm">WhatsApp</button>
-        </div>
-        <div class="seg-tabs">
-          <button class="seg-btn active" id="segWorkBtn">Work History</button>
-          <button class="seg-btn" id="segPayBtn">Payments</button>
-        </div>
-        <div id="shopWorkList"></div>
-        <div id="shopPayList" class="hidden"></div>
-      </section>
-
-      <!-- TAB 4: RATES & ACCOUNT (Ather-Style Dark Summary + Grouped Chevron Rows) -->
-      <section id="viewSettings" class="view-pane hidden">
         <div class="dark-summary-card">
           <div class="summary-head-row">
             <div>
@@ -2859,7 +2946,57 @@
           </div>
         </div>
 
-        <div class="settings-group-label">Workshop &amp; Data</div>
+        <div id="homeEmptyWelcome" class="hidden"></div>
+        </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: WORK (Orders Queue + Dealer Shops) -->
+      <section id="viewOrders" class="view-pane hidden">
+        <div class="work-mode-tabs" role="tablist" aria-label="Work sections">
+          <div id="workModeIndicator" class="work-mode-indicator" aria-hidden="true"></div>
+          <button type="button" id="workTabOrdersBtn" class="work-mode-btn active" data-work-tab="orders" role="tab" aria-selected="true">
+            <span>Orders</span>
+            <span id="workTabOrdersCnt" class="work-mode-count">0</span>
+          </button>
+          <button type="button" id="workTabShopsBtn" class="work-mode-btn" data-work-tab="shops" role="tab" aria-selected="false">
+            <span>Shops</span>
+            <span id="workTabShopsCnt" class="work-mode-count">0</span>
+          </button>
+        </div>
+
+        <div id="workOrdersPane">
+          <div id="allOrdersList"></div>
+        </div>
+
+        <div id="workShopsPane" class="hidden">
+          <div class="filter-row">
+            <button class="chip active" data-shop-filter="all">All Shops</button>
+            <button class="chip" data-shop-filter="dues">Has Pending Dues</button>
+            <button class="chip" data-shop-filter="working">Work In Progress</button>
+          </div>
+          <div id="shopsList"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: SHOP DETAIL (Clean Hero + Single Slim Toolbar) -->
+      <section id="viewShopDetail" class="view-pane hidden">
+        <div id="shopDetailHeader"></div>
+        <div class="detail-toolbar">
+          <div class="seg-tabs" role="tablist" aria-label="Shop history tabs">
+            <div id="detailSegIndicator" class="seg-indicator" aria-hidden="true"></div>
+            <button type="button" class="seg-btn active" id="segWorkBtn" role="tab">Work</button>
+            <button type="button" class="seg-btn" id="segPayBtn" role="tab">Payments</button>
+          </div>
+          <button type="button" id="detailPayBtn" class="btn btn-green detail-pay-pill">+ Pay</button>
+        </div>
+        <div id="shopWorkList"></div>
+        <div id="shopPayList" class="hidden"></div>
+      </section>
+
+      <!-- TAB 4: RATES & ACCOUNT (Ather-Style Dark Summary + Grouped Chevron Rows) -->
+      <section id="viewSettings" class="view-pane hidden">
+        <div class="settings-group-label" style="margin-top:2px;">Workshop &amp; Data</div>
         <div class="settings-group">
           <button type="button" id="openRateCardBtn" class="settings-row">
             <div class="settings-row-left">
@@ -2981,7 +3118,7 @@
             </svg>
             <span>Ridden Book</span>
           </div>
-          <span class="ver-pill">v20</span>
+          <span class="ver-pill">v21</span>
         </div>
       </section>
       </div>
@@ -3017,7 +3154,7 @@
         <div id="navIndicator" class="nav-indicator" aria-hidden="true"></div>
         <button class="nav-btn active" data-nav="shops" data-nav-index="0">
           <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/></svg>
-          <span>Shops</span>
+          <span>Home</span>
         </button>
         <button class="nav-btn" data-nav="orders" data-nav-index="1">
           <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
@@ -3466,7 +3603,8 @@
       chakFee: 50,
       lastSlipNo: 100,
       showSeconds: safeStorageGet("rb_show_seconds", "1") !== "0",
-      currentView: "shops", // shops | orders | detail | settings
+      currentView: "shops", // shops (Home) | orders (Work) | detail (Shop Detail) | settings (Rates)
+      workSubTab: "orders", // orders | shops
       activeShopId: null,
       activeDetailOrderId: null,
       detailTab: "work", // work | payments
@@ -4022,6 +4160,7 @@
         skelHideTimer = setTimeout(() => {
           skel.classList.add("is-faded");
           live.classList.remove("is-loading");
+          requestAnimationFrame(() => positionSumPillIndicator(false));
           skelHideTimer = setTimeout(() => {
             skel.classList.add("hidden");
           }, 400);
@@ -4193,6 +4332,58 @@
       el.classList.add("title-fade");
     }
 
+    function syncWorkHeaderAndPanes(animateSwap = false) {
+      const isOrdersSub = state.workSubTab !== "shops";
+      const ind = $("workModeIndicator");
+      if (ind) ind.style.transform = `translate3d(${isOrdersSub ? 0 : 100}%, 0, 0)`;
+
+      $("workTabOrdersBtn").classList.toggle("active", isOrdersSub);
+      $("workTabOrdersBtn").setAttribute("aria-selected", isOrdersSub ? "true" : "false");
+      $("workTabShopsBtn").classList.toggle("active", !isOrdersSub);
+      $("workTabShopsBtn").setAttribute("aria-selected", !isOrdersSub ? "true" : "false");
+
+      $("workOrdersPane").classList.toggle("hidden", !isOrdersSub);
+      $("workShopsPane").classList.toggle("hidden", isOrdersSub);
+
+      if (animateSwap) {
+        animateListFade(isOrdersSub ? "workOrdersPane" : "workShopsPane");
+      }
+
+      if (state.currentView === "orders") {
+        $("workMenuBtn").classList.toggle("hidden", !isOrdersSub);
+        $("workSelectBtn").classList.toggle("hidden", !isOrdersSub);
+        $("topbarSub").classList.remove("hidden");
+        if (!isOrdersSub) {
+          $("topbarSub").textContent = `${state.shops.length} dealer ${state.shops.length === 1 ? "shop" : "shops"}`;
+        }
+        // Sync active search box to active sub-tab
+        $("shopSearch").placeholder = isOrdersSub ? "Search shop, garment, or note" : "Search shop or location";
+        const activeQ = isOrdersSub ? state.workSearchQuery : state.searchQuery;
+        $("shopSearch").value = activeQ;
+        if (activeQ) {
+          $("topbarMain").classList.add("hidden");
+          $("topbarSearch").classList.remove("hidden");
+          $("searchClearBtn").classList.remove("hidden");
+        } else {
+          $("topbarSearch").classList.add("hidden");
+          $("topbarMain").classList.remove("hidden");
+          $("searchClearBtn").classList.add("hidden");
+        }
+      }
+    }
+
+    function setWorkSubTab(sub, animateSwap = true) {
+      const next = sub === "shops" ? "shops" : "orders";
+      if (next === "shops" && state.batchMode) {
+        exitBatchMode(false);
+      }
+      const changed = state.workSubTab !== next;
+      state.workSubTab = next;
+      syncWorkHeaderAndPanes(animateSwap && changed);
+      if (next === "orders") renderAllOrdersView();
+      else renderShopsView();
+    }
+
     function switchView(view, shopId = null, opts = {}) {
       const fromBack = !!opts.fromBack;
       const prevView = state.currentView;
@@ -4210,17 +4401,17 @@
       const ms = $("mainScroll");
       const prevScrollTop = ms ? ms.scrollTop : 0;
 
-      const navMap = { shops: 0, detail: 0, orders: 1, settings: 2 };
+      // Shop Detail now belongs under Work (index 1)!
+      const navMap = { shops: 0, orders: 1, detail: 1, settings: 2 };
       const activeIdx = navMap[view] ?? 0;
       const prevIdx = navMap[prevView] ?? 0;
 
-      // Decide directional glide: left-to-right or right-to-left
       let enterCls = "view-enter-fade";
       let exitCls = "view-exit-fade";
       if (view === "detail" && prevView !== "detail") {
         enterCls = "view-enter-right";
         exitCls = "view-exit-left";
-      } else if (prevView === "detail" && view === "shops") {
+      } else if (prevView === "detail" && view === "orders") {
         enterCls = "view-enter-left";
         exitCls = "view-exit-right";
       } else if (activeIdx > prevIdx) {
@@ -4234,13 +4425,11 @@
       const nextId = VIEW_ID_MAP[view];
       const prevId = VIEW_ID_MAP[prevView];
 
-      // Cancel any pending exit timer for the incoming view so rapid taps never hide it!
       if (viewExitTimers[nextId]) {
         clearTimeout(viewExitTimers[nextId]);
         viewExitTimers[nextId] = null;
       }
 
-      // Cleanly hide all views except active (and keep prevId alive briefly as overlapping ghost!)
       Object.values(VIEW_ID_MAP).forEach((secId) => {
         const el = $(secId);
         if (!el) return;
@@ -4264,7 +4453,7 @@
             el.classList.remove("view-exiting", "view-exit-left", "view-exit-right", "view-exit-fade");
             el.style.top = "";
             viewExitTimers[prevId] = null;
-          }, 310);
+          }, 235);
         } else {
           if (viewExitTimers[secId]) {
             clearTimeout(viewExitTimers[secId]);
@@ -4277,59 +4466,32 @@
       });
 
       $("backBtn").classList.toggle("hidden", view !== "detail");
-      $("workMenuBtn").classList.toggle("hidden", view !== "orders");
-      $("workSelectBtn").classList.toggle("hidden", view !== "orders");
-      $("topbarSub").classList.toggle("hidden", view !== "orders");
       $("headerLogo").classList.toggle("hidden", view !== "shops");
-      const canSearch = (view === "shops" || view === "orders");
-      $("searchToggleBtn").classList.toggle("hidden", !canSearch);
-
-      if (view === "shops") {
-        $("shopSearch").placeholder = "Search shop or location";
-        $("shopSearch").value = state.searchQuery;
-        if (state.searchQuery) {
-          $("topbarMain").classList.add("hidden");
-          $("topbarSearch").classList.remove("hidden");
-          $("searchClearBtn").classList.remove("hidden");
-        } else {
-          $("topbarSearch").classList.add("hidden");
-          $("topbarMain").classList.remove("hidden");
-          $("searchClearBtn").classList.add("hidden");
-        }
-      } else if (view === "orders") {
-        $("shopSearch").placeholder = "Search shop, garment, or note";
-        $("shopSearch").value = state.workSearchQuery;
-        if (state.workSearchQuery) {
-          $("topbarMain").classList.add("hidden");
-          $("topbarSearch").classList.remove("hidden");
-          $("searchClearBtn").classList.remove("hidden");
-        } else {
-          $("topbarSearch").classList.add("hidden");
-          $("topbarMain").classList.remove("hidden");
-          $("searchClearBtn").classList.add("hidden");
-        }
-      } else {
-        if (view !== "detail" && state.searchQuery) {
-          state.searchQuery = "";
-        }
+      const isWork = view === "orders";
+      $("searchToggleBtn").classList.toggle("hidden", !isWork);
+      if (!isWork) {
+        $("workMenuBtn").classList.add("hidden");
+        $("workSelectBtn").classList.add("hidden");
+        $("topbarSub").classList.add("hidden");
         $("topbarSearch").classList.add("hidden");
         $("topbarMain").classList.remove("hidden");
+      } else {
+        syncWorkHeaderAndPanes(false);
       }
 
-      // Silky bottom nav capsule slide (no harsh pop!)
       const indicator = $("navIndicator");
       if (indicator) {
         indicator.style.transform = `translate3d(${activeIdx * 100}%, 0, 0)`;
       }
       document.querySelectorAll(".nav-btn").forEach((b) => {
         const nav = b.dataset.nav;
-        const active = (view === nav) || (view === "detail" && nav === "shops");
+        const active = (view === nav) || (view === "detail" && nav === "orders");
         b.classList.toggle("active", active);
         b.setAttribute("aria-current", active ? "page" : "false");
       });
 
       if (view === "shops") setHeaderTitleSmooth("Ridden Book");
-      else if (view === "orders") setHeaderTitleSmooth("Work Queue");
+      else if (view === "orders") setHeaderTitleSmooth("Work");
       else if (view === "settings") setHeaderTitleSmooth("Rates & Account");
       else if (view === "detail") {
         const sh = state.shops.find((s) => s.id === state.activeShopId);
@@ -4344,7 +4506,6 @@
 
       if (ms) ms.scrollTop = 0;
 
-      // Trigger smooth incoming cross-fade glide AFTER content renders (zero double-pop!)
       const nextEl = $(nextId);
       if (nextEl && isChangingView) {
         nextEl.classList.remove("view-enter-fade", "view-enter-right", "view-enter-left");
@@ -4352,8 +4513,8 @@
         nextEl.classList.add(enterCls);
       }
 
-      // Reposition sliding capsule in Rates Business Summary once visible
-      if (view === "settings") {
+      // Position sliding white pill in Business Summary on Home
+      if (view === "shops") {
         requestAnimationFrame(() => positionSumPillIndicator(false));
       }
 
@@ -4602,15 +4763,42 @@
         return (a.shop.name || "").localeCompare(b.shop.name || "");
       });
 
+      if ($("workTabShopsCnt")) $("workTabShopsCnt").textContent = String(state.shops.length);
+      if (state.currentView === "orders" && state.workSubTab === "shops") {
+        $("topbarSub").textContent = `${state.shops.length} dealer ${state.shops.length === 1 ? "shop" : "shops"}`;
+      }
+
+      const homeWelcome = $("homeEmptyWelcome");
+      if (homeWelcome) {
+        if (state.shops.length === 0) {
+          homeWelcome.classList.remove("hidden");
+          homeWelcome.innerHTML = `
+            <div class="empty-box">
+              <h3>Welcome to Ridden Book</h3>
+              <p>Add your first dealer work entry, or load a sample entry for Beauty Tailor (Nagra) to test how everything works.</p>
+              <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+                <button class="btn btn-primary btn-sm" id="homeEmptyAddBtn">+ Add First Work</button>
+                <button class="btn btn-outline btn-sm" id="homeLoadSampleBtn">Load Sample</button>
+              </div>
+            </div>
+          `;
+          $("homeEmptyAddBtn").addEventListener("click", () => openOrderModal());
+          $("homeLoadSampleBtn").addEventListener("click", loadSampleData);
+        } else {
+          homeWelcome.classList.add("hidden");
+          homeWelcome.innerHTML = "";
+        }
+      }
+
       const list = $("shopsList");
       if (state.shops.length === 0) {
         list.innerHTML = `
           <div class="empty-box">
-            <h3>Welcome to Ridden Book</h3>
-            <p>Add your first dealer work entry, or load a sample entry for Beauty Tailor (Nagra) to test how everything works.</p>
+            <h3>No Dealer Shops Yet</h3>
+            <p>Tap + New Work to add your first dealer shop and work entry.</p>
             <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
               <button class="btn btn-primary btn-sm" id="emptyAddBtn">+ Add First Work</button>
-              <button class="btn btn-outline btn-sm" id="loadSampleBtn">Load Sample (Beauty Tailor)</button>
+              <button class="btn btn-outline btn-sm" id="loadSampleBtn">Load Sample</button>
             </div>
           </div>
         `;
@@ -4676,8 +4864,7 @@
     function isSimpleSingleItem(order) {
       const items = order.items || [];
       if (items.length !== 1) return false;
-      const it = items[0];
-      return !it.chak && !(Number(it.customFee) > 0) && !(it.customNote || "").trim() && Number(it.lineTotal) === Number(order.totalAmount);
+      return Number(items[0].lineTotal) === Number(order.totalAmount);
     }
 
     function shareOrderWhatsApp(orderId) {
@@ -5190,6 +5377,7 @@
       $("cntOrdReady").classList.toggle("has-ready", cReady > 0);
       $("cntOrdDel").textContent = String(cDel);
       $("cntOrdAll").textContent = String(state.orders.length);
+      if ($("workTabOrdersCnt")) $("workTabOrdersCnt").textContent = String(cInProg);
 
       const filterLabels = {
         in_progress: "In Progress",
@@ -5198,7 +5386,9 @@
         all: "All Work"
       };
       const groupSuffix = state.workGroupBy === "shop" ? " · By Shop" : (state.workGroupBy === "garment" ? " · By Garment" : "");
-      $("topbarSub").textContent = `${filterLabels[state.orderFilter] || "In Progress"}${groupSuffix}`;
+      if (state.workSubTab !== "shops") {
+        $("topbarSub").textContent = `${filterLabels[state.orderFilter] || "In Progress"}${groupSuffix}`;
+      }
 
       const wq = state.workSearchQuery.trim().toLowerCase();
       const filtered = state.orders.filter((o) => {
@@ -5356,7 +5546,8 @@
     function renderShopDetailView() {
       const shop = state.shops.find((s) => s.id === state.activeShopId);
       if (!shop) {
-        switchView("shops");
+        state.workSubTab = "shops";
+        switchView("orders");
         return;
       }
       $("topbarTitle").textContent = shop.name;
@@ -5364,15 +5555,32 @@
 
       const balColor = m.balance > 0 ? "#fca5a5" : (m.balance < 0 ? "#93c5fd" : "#6ee7b7");
       const balLabel = m.balance > 0 ? "Pending Due" : (m.balance < 0 ? "Advance Credit" : "Settled");
+      const cleanPhone = (shop.phone || "").replace(/[^\d+]/g, "");
+
+      const callBtnHtml = cleanPhone.length >= 10
+        ? `<a href="tel:${esc(cleanPhone)}" class="hero-icon-btn is-icon-only" title="Call ${esc(shop.name)}" aria-label="Call shop">
+            <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+          </a>`
+        : "";
 
       $("shopDetailHeader").innerHTML = `
         <div class="detail-banner">
           <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
-            <div>
+            <div style="min-width:0;">
               <h2>${esc(shop.name)}</h2>
               <div class="detail-loc">${esc(shop.location || "No location set")}${shop.phone ? ` &bull; ${esc(shop.phone)}` : ""}</div>
             </div>
-            <button id="openEditShopBtn" class="btn btn-sm" style="background:rgba(255,255,255,0.14); color:#fff;">Edit</button>
+            <div class="detail-hero-actions">
+              ${callBtnHtml}
+              <button type="button" id="detailWaBtn" class="hero-icon-btn is-icon-only is-wa" title="Share WhatsApp Statement" aria-label="WhatsApp Statement">
+                <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                </svg>
+              </button>
+              <button type="button" id="openEditShopBtn" class="hero-icon-btn">Edit</button>
+            </div>
           </div>
           <div class="detail-nums">
             <div><span>Total Billed</span><strong>${fmtINR(m.totalBilled)}</strong></div>
@@ -5381,11 +5589,17 @@
           </div>
         </div>
       `;
+      $("detailWaBtn").addEventListener("click", shareWhatsAppStatement);
       $("openEditShopBtn").addEventListener("click", () => openEditShopModal(shop));
 
       const isWork = state.detailTab === "work";
+      $("segWorkBtn").textContent = `Work (${m.orders.length})`;
+      $("segPayBtn").textContent = `Payments (${m.payments.length})`;
       $("segWorkBtn").classList.toggle("active", isWork);
       $("segPayBtn").classList.toggle("active", !isWork);
+      const segInd = $("detailSegIndicator");
+      if (segInd) segInd.style.transform = `translate3d(${isWork ? 0 : 100}%, 0, 0)`;
+
       $("shopWorkList").classList.toggle("hidden", !isWork);
       $("shopPayList").classList.toggle("hidden", isWork);
 
@@ -6304,7 +6518,8 @@
           updateDoc(doc(db, "shops", id), { deleted: true, deletedAtMs: nowMs })
         ]);
         $("editShopModal").classList.add("hidden");
-        switchView("shops", null, { fromBack: true });
+        state.workSubTab = "shops";
+        switchView("orders", null, { fromBack: true });
         if (history.state?.rb === "modal") {
           popHistorySilently(-2);
         } else if (history.state?.rb === "sub") {
@@ -6711,10 +6926,11 @@
         return;
       }
 
-      // 2. If leaving Shop Detail, go back to Shops (and restore search bar if it was active)
+      // 2. If leaving Shop Detail, go back to Work -> Shops cleanly
       if (state.currentView === "detail") {
         clearExitArm();
-        switchView("shops", null, { fromBack: true });
+        state.workSubTab = "shops";
+        switchView("orders", null, { fromBack: true });
         if (hState.rb === "exit") {
           try { history.pushState({ rb: "home" }, ""); } catch {}
         }
@@ -6766,14 +6982,16 @@
       if (history.state?.rb === "sub" && history.state?.view === "detail") {
         history.back();
       } else {
-        switchView("shops", null, { fromBack: true });
+        state.workSubTab = "shops";
+        switchView("orders", null, { fromBack: true });
       }
     });
     $("fabNewWork").addEventListener("click", () => openOrderModal(state.currentView === "detail" ? state.activeShopId : null));
-
-    $("detailNewWorkBtn").addEventListener("click", () => openOrderModal(state.activeShopId));
     $("detailPayBtn").addEventListener("click", () => openPaymentModal(state.activeShopId));
-    $("detailWaBtn").addEventListener("click", shareWhatsAppStatement);
+
+    document.querySelectorAll("[data-work-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => setWorkSubTab(btn.dataset.workTab, true));
+    });
 
     $("segWorkBtn").addEventListener("click", () => {
       if (state.detailTab === "work") return;
@@ -6788,10 +7006,14 @@
       animateListFade("shopPayList");
     });
 
+    function isSearchingOrders() {
+      return state.currentView === "orders" && state.workSubTab !== "shops";
+    }
+
     function openHeaderSearch() {
-      const isWork = state.currentView === "orders";
-      $("shopSearch").placeholder = isWork ? "Search shop, garment, or note" : "Search shop or location";
-      $("shopSearch").value = isWork ? state.workSearchQuery : state.searchQuery;
+      const ordersMode = isSearchingOrders();
+      $("shopSearch").placeholder = ordersMode ? "Search shop, garment, or note" : "Search shop or location";
+      $("shopSearch").value = ordersMode ? state.workSearchQuery : state.searchQuery;
       $("topbarMain").classList.add("hidden");
       $("topbarSearch").classList.remove("hidden");
       $("searchClearBtn").classList.toggle("hidden", !$("shopSearch").value);
@@ -6806,7 +7028,7 @@
     }
 
     function closeHeaderSearch(fromPop = false) {
-      if (state.currentView === "orders") {
+      if (isSearchingOrders()) {
         state.workSearchQuery = "";
       } else {
         state.searchQuery = "";
@@ -6815,7 +7037,7 @@
       $("searchClearBtn").classList.add("hidden");
       $("topbarSearch").classList.add("hidden");
       $("topbarMain").classList.remove("hidden");
-      if (state.currentView === "orders") renderAllOrdersView();
+      if (isSearchingOrders()) renderAllOrdersView();
       else renderShopsView();
       if (!fromPop && history.state?.rb === "search") {
         popHistorySilently(-1);
@@ -6825,18 +7047,18 @@
     $("searchToggleBtn").addEventListener("click", openHeaderSearch);
     $("searchCloseBtn").addEventListener("click", () => closeHeaderSearch(false));
     $("searchClearBtn").addEventListener("click", () => {
-      if (state.currentView === "orders") state.workSearchQuery = "";
+      if (isSearchingOrders()) state.workSearchQuery = "";
       else state.searchQuery = "";
       $("shopSearch").value = "";
       $("searchClearBtn").classList.add("hidden");
-      if (state.currentView === "orders") renderAllOrdersView();
+      if (isSearchingOrders()) renderAllOrdersView();
       else renderShopsView();
       $("shopSearch").focus();
     });
 
     $("shopSearch").addEventListener("input", (e) => {
       const val = e.target.value;
-      if (state.currentView === "orders") {
+      if (isSearchingOrders()) {
         state.workSearchQuery = val;
         renderAllOrdersView();
       } else {
@@ -6917,7 +7139,7 @@
             }
           }, 220);
         }
-        fab.classList.remove("is-hidden-scale");
+        if (state.currentView !== "settings") fab.classList.remove("is-hidden-scale");
         return;
       }
       bar.classList.remove("is-closing", "hidden");
@@ -7074,7 +7296,7 @@
         void range.offsetWidth;
         range.classList.add("val-swap");
       }
-      const vals = document.querySelectorAll("#viewSettings .coll-box-val, #viewSettings .coll-box-sub, #sumTopShopText");
+      const vals = document.querySelectorAll(".dark-summary-card .coll-box-val, .dark-summary-card .coll-box-sub, #sumTopShopText");
       vals.forEach((el) => {
         el.classList.remove("val-swap");
         void el.offsetWidth;
@@ -7105,6 +7327,7 @@
     // Smart 1-Line Home Action Banner -> jump directly to Ready or In Progress in Work tab
     $("homeActionBanner").addEventListener("click", () => {
       const target = $("homeActionBanner").dataset.targetFilter || "in_progress";
+      state.workSubTab = "orders";
       state.orderFilter = target;
       document.querySelectorAll("[data-order-filter]").forEach((x) => {
         x.classList.toggle("active", x.dataset.orderFilter === target);
@@ -7391,8 +7614,9 @@
       const fab = $("fabNewWork");
       const scroller = $("mainScroll");
       if (!fab || !scroller) return;
-      // Show compact + on Rates tab or whenever scrolled past 28px; expanded pill at top of Shops/Work/Detail
-      const shouldCompact = state.currentView === "settings" || scroller.scrollTop > 28;
+      const shouldHide = state.currentView === "settings" || (state.batchMode && state.currentView === "orders");
+      fab.classList.toggle("is-hidden-scale", shouldHide);
+      const shouldCompact = scroller.scrollTop > 28;
       fab.classList.toggle("is-compact", shouldCompact);
     }
     $("mainScroll").addEventListener("scroll", () => {
