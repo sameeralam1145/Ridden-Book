@@ -136,7 +136,7 @@
       letter-spacing: 0.03em;
     }
     input[type="text"], input[type="email"], input[type="password"],
-    input[type="number"], input[type="date"], input[type="tel"],
+    input[type="number"], input[type="date"], input[type="time"], input[type="tel"],
     select, textarea {
       width: 100%;
       font-size: 16px;
@@ -365,7 +365,9 @@
       position: relative;
       display: flex;
       flex-direction: column;
-      justify-content: flex-start;
+      justify-content: space-between;
+      min-height: 112px;
+      overflow: hidden;
       will-change: transform, opacity;
       transform-origin: center center;
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
@@ -675,9 +677,315 @@
       background: #fafafa;
       transform: scale(0.992);
     }
+    .order-card.strip-slate { border-left-color: #94a3b8; }
+    .order-card.strip-blue { border-left-color: var(--accent); }
     .order-card.strip-amber { border-left-color: var(--amber); }
+    .order-card.strip-teal { border-left-color: #0d9488; }
     .order-card.strip-green { border-left-color: var(--green); }
     .order-card.strip-red { border-left-color: var(--red); }
+
+    .badge-teal { background: #f0fdfa; color: #0f766e; }
+    .badge-dark { background: #171717; color: #ffffff; }
+    .slip-tag {
+      display: inline-flex;
+      align-items: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      color: var(--text);
+      letter-spacing: 0.01em;
+      flex-shrink: 0;
+    }
+    .time-mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+    }
+    .time-picker-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      gap: 6px;
+    }
+    .time-picker-grid label {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 3px;
+      letter-spacing: 0.03em;
+    }
+    .time-picker-grid select {
+      font-size: 15px;
+      padding: 9px 6px;
+      text-align: center;
+    }
+    .tag-chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .tag-chip {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.14s, color 0.14s, border-color 0.14s, transform 0.08s;
+    }
+    .tag-chip:active { transform: scale(0.95); }
+    .tag-chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .tag-chip.active[data-tag="Urgent"] {
+      background: var(--red);
+      border-color: var(--red);
+    }
+    .method-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .method-btn {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.14s, color 0.14s, border-color 0.14s;
+    }
+    .method-btn:active { transform: scale(0.97); }
+    .method-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .coll-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .coll-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+    }
+    .coll-box-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .coll-box-val {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--green);
+      margin: 2px 0;
+    }
+    .coll-box-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .stat-bottom-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .stat-bottom-row .stat-jump-link { margin-top: 0; }
+    .order-compact-time {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 3px;
+    }
+    .btn-wa {
+      background: #16a34a;
+      color: #ffffff;
+    }
+    .ver-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text-muted);
+    }
+    .age-pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text-muted);
+    }
+    .live-clock-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 11px;
+      margin-bottom: 12px;
+    }
+    .live-clock-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      flex-shrink: 0;
+      animation: pulseDot 1.6s ease-in-out infinite;
+    }
+    .live-dot.paused {
+      background: var(--text-muted);
+      animation: none;
+    }
+    .live-clock-text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .stage-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      margin-bottom: 10px;
+    }
+    .stage-pill {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.14s, color 0.14s, border-color 0.14s;
+    }
+    .stage-pill:active { transform: scale(0.95); }
+    .stage-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .stage-pill.done {
+      border-color: #a7f3d0;
+      background: var(--green-bg);
+      color: var(--green);
+    }
+    .timeline-box {
+      border-left: 2px solid var(--border);
+      margin: 6px 0 12px 6px;
+      padding-left: 12px;
+    }
+    .timeline-item {
+      position: relative;
+      padding: 4px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -17px;
+      top: 10px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 2px solid var(--surface);
+    }
+    .pref-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 0;
+    }
+    .toggle-switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .toggle-slider {
+      position: absolute;
+      inset: 0;
+      cursor: pointer;
+      background: #d4d4d4;
+      border-radius: 999px;
+      transition: background 0.18s ease;
+    }
+    .toggle-slider::before {
+      content: "";
+      position: absolute;
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      top: 3px;
+      background: #ffffff;
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+      transition: transform 0.18s ease;
+    }
+    .toggle-switch input:checked + .toggle-slider {
+      background: var(--primary);
+    }
+    .toggle-switch input:checked + .toggle-slider::before {
+      transform: translateX(20px);
+    }
 
     /* Compact 1-Row Order Card */
     .order-compact {
@@ -1257,12 +1565,13 @@
       <!-- TAB 1: SHOPS -->
       <section id="viewShops">
         <div class="summary-grid">
-          <div id="statDeck" class="stat-stack" role="button" tabindex="0" aria-label="Switch between Total Pending and Total Earning">
+          <div id="statDeck" class="stat-stack" role="button" tabindex="0" aria-label="Switch between Total Pending, Total Earning, and Today Collection">
             <div id="statCardPending" class="stat-card stack-card is-front">
               <div class="stat-card-top">
                 <div class="stat-label">Total Pending</div>
                 <div class="stat-dots" aria-hidden="true">
                   <span class="stat-dot active"></span>
+                  <span class="stat-dot"></span>
                   <span class="stat-dot"></span>
                 </div>
               </div>
@@ -1275,12 +1584,26 @@
                 <div class="stat-dots" aria-hidden="true">
                   <span class="stat-dot"></span>
                   <span class="stat-dot active"></span>
+                  <span class="stat-dot"></span>
                 </div>
               </div>
               <div id="statEarned" class="stat-val text-green">₹0</div>
               <div id="statBilledSub" class="stat-sub">₹0 billed</div>
             </div>
+            <div id="statCardToday" class="stat-card stack-card is-back" aria-hidden="true">
+              <div class="stat-card-top">
+                <div class="stat-label">Today's Cash/UPI</div>
+                <div class="stat-dots" aria-hidden="true">
+                  <span class="stat-dot"></span>
+                  <span class="stat-dot"></span>
+                  <span class="stat-dot active"></span>
+                </div>
+              </div>
+              <div id="statTodayColl" class="stat-val text-green">₹0</div>
+              <div id="statTodaySplit" class="stat-sub">Cash ₹0 · UPI ₹0</div>
+            </div>
           </div>
+
           <div id="progressDeck" class="stat-stack" role="button" tabindex="0" aria-label="Switch In Progress views">
             <div id="progCardPcs" class="stat-card stack-card is-front">
               <div class="stat-card-top">
@@ -1292,8 +1615,10 @@
                 </div>
               </div>
               <div id="statInProgress" class="stat-val text-amber">0 pcs</div>
-              <div id="statGarmentMix" class="stat-sub">0 open orders</div>
-              <div id="statProgBar" class="mini-bar" aria-hidden="true"></div>
+              <div>
+                <div id="statGarmentMix" class="stat-sub">All clear</div>
+                <div id="statProgBar" class="mini-bar" aria-hidden="true"></div>
+              </div>
             </div>
             <div id="progCardVal" class="stat-card stack-card is-back" aria-hidden="true">
               <div class="stat-card-top">
@@ -1309,15 +1634,18 @@
             </div>
             <div id="progCardQueue" class="stat-card stack-card is-back" aria-hidden="true">
               <div class="stat-card-top">
-                <div class="stat-label">Open Queue</div>
+                <div class="stat-label">Ready &amp; Due</div>
                 <div class="stat-dots" aria-hidden="true">
                   <span class="stat-dot"></span>
                   <span class="stat-dot"></span>
                   <span class="stat-dot active"></span>
                 </div>
               </div>
-              <div id="statOpenUnpaid" class="stat-val">0 unpaid</div>
-              <button type="button" id="jumpWorkQueueBtn" class="stat-jump-link">Open Work &rarr;</button>
+              <div id="statOpenUnpaid" class="stat-val">0 ready</div>
+              <div class="stat-bottom-row">
+                <div id="statStageSummary" class="stat-sub" style="margin-top:0;">0 working</div>
+                <button type="button" id="jumpWorkQueueBtn" class="stat-jump-link">Work &rarr;</button>
+              </div>
             </div>
           </div>
         </div>
@@ -1335,9 +1663,11 @@
       <section id="viewOrders" class="hidden">
         <div class="filter-row" style="margin-bottom:10px;">
           <button class="chip active" data-order-filter="in_progress" id="chipOrdInProg">In Progress</button>
+          <button class="chip" data-order-filter="due" id="chipOrdDue">Due / Late</button>
+          <button class="chip" data-order-filter="ready" id="chipOrdReady">Ready</button>
           <button class="chip" data-order-filter="delivered" id="chipOrdDel">Delivered</button>
-          <button class="chip" data-order-filter="unpaid" id="chipOrdUnpaid">Unpaid / Partial</button>
-          <button class="chip" data-order-filter="all" id="chipOrdAll">All Work</button>
+          <button class="chip" data-order-filter="unpaid" id="chipOrdUnpaid">Unpaid</button>
+          <button class="chip" data-order-filter="all" id="chipOrdAll">All</button>
         </div>
         <div class="work-toolbar">
           <div class="group-seg" role="tablist" aria-label="Group work by">
@@ -1376,6 +1706,22 @@
       <!-- TAB 4: RATES & ACCOUNT -->
       <section id="viewSettings" class="hidden">
         <div class="card">
+          <h3 style="margin:0 0 10px;">Collections (Cash &amp; UPI)</h3>
+          <div class="coll-grid">
+            <div class="coll-box">
+              <div class="coll-box-label">Today</div>
+              <div id="collTodayTotal" class="coll-box-val">₹0</div>
+              <div id="collTodaySplit" class="coll-box-sub">Cash ₹0 · UPI ₹0</div>
+            </div>
+            <div class="coll-box">
+              <div class="coll-box-label">This Month</div>
+              <div id="collMonthTotal" class="coll-box-val">₹0</div>
+              <div id="collMonthSplit" class="coll-box-sub">Cash ₹0 · UPI ₹0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
           <h3 style="margin:0 0 4px;">Default Rate Card</h3>
           <p style="margin:0 0 14px; font-size:13px; color:var(--text-muted);">
             Auto-fills when creating work. You can always adjust rates on any individual order for market changes.
@@ -1388,6 +1734,27 @@
           <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
             <button id="addRateRowBtn" class="btn btn-soft btn-sm">+ Add Garment</button>
             <button id="saveRatesBtn" class="btn btn-primary btn-sm">Save Rate Card</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 6px;">Display &amp; Slips</h3>
+          <div class="pref-row">
+            <div>
+              <div style="font-size:14px; font-weight:600;">Show Seconds on Cards</div>
+              <div style="font-size:12px; color:var(--text-muted);">Display exact HH:MM:SS on order cards</div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="showSecondsToggle" checked />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="pref-row" style="border-top:1px solid var(--border); margin-top:6px; padding-top:10px;">
+            <div>
+              <div style="font-size:14px; font-weight:600;">Next Auto Slip Number</div>
+              <div style="font-size:12px; color:var(--text-muted);">Assigned automatically to new work</div>
+            </div>
+            <span id="nextSlipPreview" class="slip-tag" style="font-size:13px; padding:4px 9px;">#101</span>
           </div>
         </div>
 
@@ -1409,9 +1776,12 @@
           </div>
           <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
             <button id="logoutBtn" class="btn btn-red btn-sm">Sign Out</button>
-            <div id="syncPill" class="sync-pill">
-              <span class="sync-dot"></span>
-              <span id="syncText">Synced</span>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="ver-pill">v11</span>
+              <div id="syncPill" class="sync-pill">
+                <span class="sync-dot"></span>
+                <span id="syncText">Synced</span>
+              </div>
             </div>
           </div>
         </div>
@@ -1450,7 +1820,10 @@
   <div id="orderModal" class="modal-backdrop hidden">
     <div class="modal-sheet">
       <div class="modal-header">
-        <h3 id="orderModalTitle">New Work Entry</h3>
+        <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+          <h3 id="orderModalTitle">New Work Entry</h3>
+          <span id="orderSlipBadge" class="slip-tag">#101</span>
+        </div>
         <button class="icon-btn" data-close="orderModal">&times;</button>
       </div>
       <form id="orderForm">
@@ -1479,13 +1852,74 @@
         </div>
 
         <div class="line-grid">
-          <div class="field">
+          <div class="field" style="margin-bottom:8px;">
             <label for="orderRecDate">Received Date</label>
             <input type="date" id="orderRecDate" required />
           </div>
-          <div class="field">
-            <label for="orderDelDate">Delivery Date (Optional)</label>
+          <div class="field" style="margin-bottom:8px;">
+            <label for="orderDueDate">Promised Due Date</label>
+            <input type="date" id="orderDueDate" />
+          </div>
+        </div>
+
+        <div class="live-clock-bar">
+          <div class="live-clock-left">
+            <span id="liveClockDot" class="live-dot"></span>
+            <span id="liveClockDisplay" class="live-clock-text">—</span>
+          </div>
+          <button type="button" id="toggleCustomTimeBtn" class="btn btn-soft btn-sm" style="padding:5px 9px; font-size:11.5px;">Edit Time</button>
+        </div>
+
+        <div id="customTimeWrap" class="field hidden">
+          <label>Exact Intake Time (Hour : Min : Sec)</label>
+          <div class="time-picker-grid">
+            <div>
+              <label for="recHour">Hour</label>
+              <select id="recHour"></select>
+            </div>
+            <div>
+              <label for="recMin">Min</label>
+              <select id="recMin"></select>
+            </div>
+            <div>
+              <label for="recSec">Sec</label>
+              <select id="recSec"></select>
+            </div>
+            <div>
+              <label for="recAmPm">AM/PM</label>
+              <select id="recAmPm">
+                <option value="AM">AM</option>
+                <option value="PM">PM</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="line-grid" style="margin-bottom:12px;">
+          <div class="field" style="margin-bottom:0;">
+            <label for="orderStageSelect">Work Stage</label>
+            <select id="orderStageSelect">
+              <option value="received">Received</option>
+              <option value="cutting">Cutting</option>
+              <option value="stitching">Stitching</option>
+              <option value="ready">Ready</option>
+              <option value="delivered">Delivered</option>
+            </select>
+          </div>
+          <div id="orderDelDateWrap" class="field hidden" style="margin-bottom:0;">
+            <label for="orderDelDate">Delivered Date</label>
             <input type="date" id="orderDelDate" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Quick Tags</label>
+          <div class="tag-chips-row" id="orderTagChips">
+            <button type="button" class="tag-chip" data-tag="Urgent">Urgent</button>
+            <button type="button" class="tag-chip" data-tag="Fitting">Fitting</button>
+            <button type="button" class="tag-chip" data-tag="Trial">Trial</button>
+            <button type="button" class="tag-chip" data-tag="Side Chak">Side Chak</button>
+            <button type="button" class="tag-chip" data-tag="Pasting">Pasting</button>
           </div>
         </div>
 
@@ -1510,8 +1944,14 @@
             <button type="button" class="chip" data-paymode="partial">Partial / Adv</button>
             <button type="button" class="chip" data-paymode="full">Full Paid</button>
           </div>
-          <div id="advanceAmountWrap" class="hidden">
+          <div id="advanceAmountWrap" class="hidden" style="margin-bottom:8px;">
             <input type="number" id="advanceAmountInput" min="0" step="1" placeholder="Enter ₹ received today" />
+          </div>
+          <div id="advanceMethodWrap" class="hidden">
+            <div class="method-row">
+              <button type="button" class="method-btn active" data-adv-method="cash">Cash</button>
+              <button type="button" class="method-btn" data-adv-method="upi">UPI</button>
+            </div>
           </div>
         </div>
 
@@ -1541,12 +1981,19 @@
           <input type="number" id="payAmount" min="1" step="1" required placeholder="Enter amount" />
         </div>
         <div class="field">
+          <label>Payment Method</label>
+          <div class="method-row">
+            <button type="button" class="method-btn active" data-pay-method="cash">Cash</button>
+            <button type="button" class="method-btn" data-pay-method="upi">UPI</button>
+          </div>
+        </div>
+        <div class="field">
           <label for="payDate">Payment Date</label>
           <input type="date" id="payDate" required />
         </div>
         <div class="field">
           <label for="payNote">Note (Optional)</label>
-          <input type="text" id="payNote" placeholder="Cash / UPI / Part payment..." />
+          <input type="text" id="payNote" placeholder="Part payment, slip #, etc." />
         </div>
         <button type="submit" id="savePaymentBtn" class="btn btn-green btn-full">Save Payment</button>
       </form>
@@ -1569,6 +2016,13 @@
         <div class="field">
           <label for="deliverPayNow">Payment Received on Delivery (₹, optional)</label>
           <input type="number" id="deliverPayNow" min="0" step="1" placeholder="Leave blank if unpaid" />
+        </div>
+        <div id="deliverMethodWrap" class="field hidden">
+          <label>Payment Method</label>
+          <div class="method-row">
+            <button type="button" class="method-btn active" data-del-method="cash">Cash</button>
+            <button type="button" class="method-btn" data-del-method="upi">UPI</button>
+          </div>
         </div>
         <button type="submit" class="btn btn-primary btn-full">Confirm Delivery</button>
       </form>
@@ -1660,6 +2114,13 @@
       "Shirt": 350
     };
 
+    function safeStorageGet(key, fallback = null) {
+      try { const v = localStorage.getItem(key); return v === null ? fallback : v; } catch { return fallback; }
+    }
+    function safeStorageSet(key, val) {
+      try { localStorage.setItem(key, val); } catch {}
+    }
+
     const state = {
       user: null,
       shops: [],
@@ -1667,19 +2128,25 @@
       payments: [],
       rates: { ...DEFAULT_RATES },
       chakFee: 50,
+      lastSlipNo: 100,
+      showSeconds: safeStorageGet("rb_show_seconds", "1") !== "0",
       currentView: "shops", // shops | orders | detail | settings
       activeShopId: null,
+      activeDetailOrderId: null,
       detailTab: "work", // work | payments
       shopFilter: "all",
       orderFilter: "in_progress",
       workGroupBy: "date", // date | shop | garment
-      workSort: "newest",  // newest | oldest | amount
+      workSort: "due",     // due | newest | oldest | amount
       workCompact: false,
       collapsedGroups: {},
       searchQuery: "",
       workSearchQuery: "",
       payMode: "unpaid",
-      activeStatCard: "pending", // pending | earning
+      advPayMethod: "cash",
+      payMethod: "cash",
+      delPayMethod: "cash",
+      activeStatCard: "pending", // pending | earning | today
       activeProgressIdx: 0,      // 0 | 1 | 2
       unsubs: []
     };
@@ -1705,6 +2172,212 @@
       const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
       const m = months[parseInt(parts[1], 10) - 1] || parts[1];
       return `${parseInt(parts[2], 10)} ${m} ${parts[0]}`;
+    }
+
+    function fmtShortDate(iso) {
+      if (!iso) return "—";
+      const parts = iso.split("-");
+      if (parts.length !== 3) return iso;
+      const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+      const m = months[parseInt(parts[1], 10) - 1] || parts[1];
+      return `${parseInt(parts[2], 10)} ${m}`;
+    }
+
+    function pad2(n) { return String(n).padStart(2, "0"); }
+
+    function fmtTime(ms, withSeconds = true) {
+      if (!ms || isNaN(ms)) return "";
+      const d = new Date(Number(ms));
+      let h = d.getHours();
+      const ampm = h >= 12 ? "PM" : "AM";
+      h = h % 12;
+      if (h === 0) h = 12;
+      const m = pad2(d.getMinutes());
+      const s = pad2(d.getSeconds());
+      return withSeconds ? `${h}:${m}:${s} ${ampm}` : `${h}:${m} ${ampm}`;
+    }
+
+    function fmtDateTime(isoDate, ms, withSeconds = true) {
+      const dateStr = isoDate ? fmtDate(isoDate) : (ms ? fmtDate(new Date(ms - new Date(ms).getTimezoneOffset() * 60000).toISOString().slice(0, 10)) : "—");
+      const tStr = ms ? fmtTime(ms, withSeconds) : "";
+      return tStr ? `${dateStr} · ${tStr}` : dateStr;
+    }
+
+    function fmtShortDateTime(isoDate, ms, withSeconds = state.showSeconds) {
+      const dStr = fmtShortDate(isoDate);
+      const tStr = ms ? fmtTime(ms, withSeconds) : "";
+      return tStr ? `${dStr} · ${tStr}` : dStr;
+    }
+
+    function fmtElapsed(ms) {
+      if (!ms || isNaN(ms)) return "";
+      const diffSec = Math.max(0, Math.floor((Date.now() - Number(ms)) / 1000));
+      if (diffSec < 60) return "Just now";
+      const diffMin = Math.floor(diffSec / 60);
+      if (diffMin < 60) return `${diffMin}m ago`;
+      const diffHr = Math.floor(diffMin / 60);
+      if (diffHr < 24) return `${diffHr}h ago`;
+      const diffDay = Math.floor(diffHr / 24);
+      return `${diffDay}d ago`;
+    }
+
+    function msToTimeInput(ms) {
+      const d = new Date(ms || Date.now());
+      return `${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())}`;
+    }
+
+    function dateAndTimeToMs(isoDate, timeStr) {
+      const parts = (isoDate || todayISO()).split("-").map((x) => parseInt(x, 10));
+      const tParts = (timeStr || msToTimeInput(Date.now())).split(":").map((x) => parseInt(x, 10) || 0);
+      const dt = new Date(parts[0], (parts[1] || 1) - 1, parts[2] || 1, tParts[0] || 0, tParts[1] || 0, tParts[2] || 0, 0);
+      return dt.getTime();
+    }
+
+    // --- WORK STAGES & SLIP NUMBER HELPERS ---
+    const WORK_STAGES = [
+      { key: "received",  label: "Received",  badgeCls: "badge-gray",  stripCls: "strip-slate", color: "#94a3b8", nextAction: "Start Cutting" },
+      { key: "cutting",   label: "Cutting",   badgeCls: "badge-blue",  stripCls: "strip-blue",  color: "#2563eb", nextAction: "Start Stitching" },
+      { key: "stitching", label: "Stitching", badgeCls: "badge-amber", stripCls: "strip-amber", color: "#d97706", nextAction: "Mark Ready" },
+      { key: "ready",     label: "Ready",     badgeCls: "badge-teal",  stripCls: "strip-teal",  color: "#0d9488", nextAction: "Mark Delivered" },
+      { key: "delivered", label: "Delivered", badgeCls: "badge-green", stripCls: "strip-green", color: "#059669", nextAction: "" }
+    ];
+
+    function getOrderStage(order) {
+      if (!order) return "received";
+      if (order.status === "delivered" || order.stage === "delivered") return "delivered";
+      if (["received", "cutting", "stitching", "ready"].includes(order.stage)) return order.stage;
+      return "received";
+    }
+
+    function getStageMeta(stageKey) {
+      return WORK_STAGES.find((s) => s.key === stageKey) || WORK_STAGES[0];
+    }
+
+    function getNextStageKey(stageKey) {
+      const idx = WORK_STAGES.findIndex((s) => s.key === stageKey);
+      if (idx < 0 || idx >= WORK_STAGES.length - 1) return null;
+      return WORK_STAGES[idx + 1].key;
+    }
+
+    function getNextSlipNo() {
+      let maxNo = Math.max(100, Number(state.lastSlipNo) || 100);
+      state.orders.forEach((o) => {
+        const n = Number(o.slipNo) || 0;
+        if (n > maxNo) maxNo = n;
+      });
+      return maxNo + 1;
+    }
+
+    function fmtSlip(slipNo) {
+      return slipNo ? `#${slipNo}` : "";
+    }
+
+    function getOrderIntakeMs(order) {
+      if (!order) return 0;
+      const a = Number(order.receivedAtMs);
+      if (a > 0) return a;
+      const b = Number(order.createdAtMs);
+      if (b > 0) return b;
+      if (order.createdAt && typeof order.createdAt.toMillis === "function") {
+        try { return order.createdAt.toMillis(); } catch {}
+      }
+      return 0;
+    }
+
+    function getPaymentMs(p) {
+      if (!p) return 0;
+      const a = Number(p.paidAtMs);
+      if (a > 0) return a;
+      const b = Number(p.createdAtMs);
+      if (b > 0) return b;
+      if (p.createdAt && typeof p.createdAt.toMillis === "function") {
+        try { return p.createdAt.toMillis(); } catch {}
+      }
+      return 0;
+    }
+
+    function getOrderTags(order) {
+      const list = Array.isArray(order?.tags) ? [...order.tags] : [];
+      if (order?.pasting && !list.includes("Pasting")) list.push("Pasting");
+      return list;
+    }
+
+    function getPaymentMethod(p) {
+      const m = String(p?.method || "").toLowerCase();
+      if (m === "upi") return "upi";
+      if (m === "cash") return "cash";
+      if (/\bupi\b|gpay|phonepe|paytm/i.test(String(p?.note || ""))) return "upi";
+      return "cash";
+    }
+
+    function getDueInfo(order) {
+      const due = order?.dueDate || "";
+      if (!due || getOrderStage(order) === "delivered") {
+        return { hasDue: false, isOverdue: false, isToday: false, isTomorrow: false, diffDays: 9999, label: "", cls: "" };
+      }
+      const todayStr = todayISO();
+      const now = new Date(todayStr + "T00:00:00");
+      const dt = new Date(due + "T00:00:00");
+      const diffDays = Math.round((dt - now) / 86400000);
+      if (diffDays < 0) {
+        const late = Math.abs(diffDays);
+        return { hasDue: true, isOverdue: true, isToday: false, isTomorrow: false, diffDays, label: `${late}d Late`, cls: "badge-red" };
+      }
+      if (diffDays === 0) {
+        return { hasDue: true, isOverdue: false, isToday: true, isTomorrow: false, diffDays: 0, label: "Due Today", cls: "badge-red" };
+      }
+      if (diffDays === 1) {
+        return { hasDue: true, isOverdue: false, isToday: false, isTomorrow: true, diffDays: 1, label: "Due Tomorrow", cls: "badge-amber" };
+      }
+      return { hasDue: true, isOverdue: false, isToday: false, isTomorrow: false, diffDays, label: `Due ${fmtShortDate(due)}`, cls: "badge-gray" };
+    }
+
+    function isOrderUrgentOrDue(order) {
+      if (getOrderStage(order) === "delivered") return false;
+      const due = getDueInfo(order);
+      const tags = getOrderTags(order);
+      return due.isOverdue || due.isToday || due.isTomorrow || tags.includes("Urgent");
+    }
+
+    function computeCollectionTotals() {
+      const todayStr = todayISO();
+      const monthPrefix = todayStr.slice(0, 7); // YYYY-MM
+      let todayTotal = 0, todayCash = 0, todayUpi = 0;
+      let monthTotal = 0, monthCash = 0, monthUpi = 0;
+      state.payments.forEach((p) => {
+        const amt = Number(p.amount) || 0;
+        if (amt <= 0) return;
+        const d = p.date || "";
+        const m = getPaymentMethod(p);
+        if (d === todayStr) {
+          todayTotal += amt;
+          if (m === "upi") todayUpi += amt;
+          else todayCash += amt;
+        }
+        if (d.startsWith(monthPrefix)) {
+          monthTotal += amt;
+          if (m === "upi") monthUpi += amt;
+          else monthCash += amt;
+        }
+      });
+      return { todayTotal, todayCash, todayUpi, monthTotal, monthCash, monthUpi };
+    }
+
+    function getOrderTimeline(order) {
+      if (Array.isArray(order.timeline) && order.timeline.length > 0) {
+        return order.timeline;
+      }
+      const list = [];
+      const recMs = getOrderIntakeMs(order);
+      list.push({ type: "received", label: "Received", atMs: recMs, dateOnly: !recMs ? order.receivedDate : "" });
+      const stg = getOrderStage(order);
+      if (stg !== "received" && stg !== "delivered") {
+        list.push({ type: "stage", label: getStageMeta(stg).label, atMs: Number(order.stageUpdatedAtMs) || 0 });
+      }
+      if (stg === "delivered") {
+        list.push({ type: "delivered", label: "Delivered", atMs: Number(order.deliveredAtMs) || 0, dateOnly: !order.deliveredAtMs ? order.deliveredDate : "" });
+      }
+      return list;
     }
 
     function esc(str) {
@@ -1853,6 +2526,9 @@
           }
           if (typeof data.chakFee === "number") {
             state.chakFee = data.chakFee;
+          }
+          if (typeof data.lastSlipNo === "number") {
+            state.lastSlipNo = data.lastSlipNo;
           }
         }
         renderRatesEditor();
@@ -2024,7 +2700,29 @@
       if (!state.user) return;
       renderShopsView();
       renderAllOrdersView();
+      renderCollectionsSummary();
       if (state.currentView === "detail") renderShopDetailView();
+      if (state.activeDetailOrderId && !$("orderDetailModal").classList.contains("hidden")) {
+        const stillExists = state.orders.some((o) => o.id === state.activeDetailOrderId);
+        if (stillExists) openOrderDetailModal(state.activeDetailOrderId, true);
+        else closeModal("orderDetailModal", false);
+      }
+    }
+
+    function renderCollectionsSummary() {
+      const c = computeCollectionTotals();
+      const tEl = $("statTodayColl");
+      if (tEl) tEl.textContent = fmtINR(c.todayTotal);
+      const sEl = $("statTodaySplit");
+      if (sEl) {
+        sEl.textContent = c.todayTotal > 0
+          ? `Cash ${fmtINR(c.todayCash)} · UPI ${fmtINR(c.todayUpi)}`
+          : `Month ${fmtINR(c.monthTotal)}`;
+      }
+      if ($("collTodayTotal")) $("collTodayTotal").textContent = fmtINR(c.todayTotal);
+      if ($("collTodaySplit")) $("collTodaySplit").textContent = `Cash ${fmtINR(c.todayCash)} · UPI ${fmtINR(c.todayUpi)}`;
+      if ($("collMonthTotal")) $("collMonthTotal").textContent = fmtINR(c.monthTotal);
+      if ($("collMonthSplit")) $("collMonthSplit").textContent = `Cash ${fmtINR(c.monthCash)} · UPI ${fmtINR(c.monthUpi)}`;
     }
 
     function renderShopsView() {
@@ -2035,9 +2733,7 @@
       let grandOpenOrders = 0;
       let grandOpenShops = 0;
       let grandActiveVal = 0;
-      let openPaidCount = 0;
-      let openPartialCount = 0;
-      let openUnpaidCount = 0;
+      const stageCounts = { received: 0, cutting: 0, stitching: 0, ready: 0 };
       const openGarments = {};
 
       const enriched = state.shops.map((sh) => {
@@ -2049,12 +2745,10 @@
         grandOpenOrders += m.openOrders;
         if (m.openOrders > 0) grandOpenShops++;
         m.orders.forEach((o) => {
-          if (o.status !== "delivered") {
+          const stg = getOrderStage(o);
+          if (stg !== "delivered") {
             grandActiveVal += Number(o.totalAmount) || 0;
-            const st = getOrderPaymentStatus(o, m.orderPaidMap[o.id] || 0);
-            if (st.key === "paid") openPaidCount++;
-            else if (st.key === "partial") openPartialCount++;
-            else openUnpaidCount++;
+            if (stageCounts[stg] !== undefined) stageCounts[stg]++;
             (o.items || []).forEach((it) => {
               const gName = (it.type || "Item").trim();
               openGarments[gName] = (openGarments[gName] || 0) + (Number(it.qty) || 0);
@@ -2081,23 +2775,49 @@
       }
       $("statGarmentMix").textContent = mixText;
 
+      // Stage-colored mini bar (slate=Received, blue=Cutting, amber=Stitching, teal=Ready)
       const barEl = $("statProgBar");
       if (barEl) {
         if (grandOpenOrders === 0) {
           barEl.innerHTML = `<div class="mini-bar-seg" style="width:100%; background:#e5e5e5;"></div>`;
         } else {
           const segs = [];
-          if (openPaidCount > 0) segs.push(`<div class="mini-bar-seg" style="width:${(openPaidCount / grandOpenOrders) * 100}%; background:var(--green);"></div>`);
-          if (openPartialCount > 0) segs.push(`<div class="mini-bar-seg" style="width:${(openPartialCount / grandOpenOrders) * 100}%; background:var(--amber);"></div>`);
-          if (openUnpaidCount > 0) segs.push(`<div class="mini-bar-seg" style="width:${(openUnpaidCount / grandOpenOrders) * 100}%; background:#f59e0b; opacity:0.55;"></div>`);
+          ["ready", "stitching", "cutting", "received"].forEach((k) => {
+            if (stageCounts[k] > 0) {
+              const col = getStageMeta(k).color;
+              segs.push(`<div class="mini-bar-seg" style="width:${(stageCounts[k] / grandOpenOrders) * 100}%; background:${col};"></div>`);
+            }
+          });
           barEl.innerHTML = segs.join("");
         }
       }
 
       $("statActiveValue").textContent = fmtINR(grandActiveVal);
       $("statOrdersCount").textContent = `${grandOpenOrders} ${grandOpenOrders === 1 ? "order" : "orders"} · ${grandOpenShops} ${grandOpenShops === 1 ? "shop" : "shops"}`;
-      const unpaidTotal = openUnpaidCount + openPartialCount;
-      $("statOpenUnpaid").textContent = grandOpenOrders === 0 ? "0 open" : (unpaidTotal > 0 ? `${unpaidTotal} unpaid` : `${grandOpenOrders} paid`);
+      let overdueOrToday = 0;
+      state.orders.forEach((o) => {
+        if (getOrderStage(o) !== "delivered") {
+          const d = getDueInfo(o);
+          if (d.isOverdue || d.isToday) overdueOrToday++;
+        }
+      });
+      const workingCount = stageCounts.received + stageCounts.cutting + stageCounts.stitching;
+      if (overdueOrToday > 0) {
+        $("statOpenUnpaid").textContent = `${overdueOrToday} due`;
+        $("statOpenUnpaid").className = "stat-val text-red";
+        $("statStageSummary").textContent = `${stageCounts.ready} ready`;
+        $("jumpWorkQueueBtn").innerHTML = "Due &rarr;";
+        $("jumpWorkQueueBtn").dataset.jumpFilter = "due";
+      } else {
+        $("statOpenUnpaid").textContent = `${stageCounts.ready} ready`;
+        $("statOpenUnpaid").className = `stat-val ${stageCounts.ready > 0 ? "text-green" : ""}`;
+        $("statStageSummary").textContent = workingCount > 0 ? `${workingCount} working` : (grandOpenOrders === 0 ? "All clear" : "For pickup");
+        $("jumpWorkQueueBtn").innerHTML = stageCounts.ready > 0 ? "Ready &rarr;" : "Work &rarr;";
+        $("jumpWorkQueueBtn").dataset.jumpFilter = stageCounts.ready > 0 ? "ready" : "in_progress";
+      }
+
+      const slipPrev = $("nextSlipPreview");
+      if (slipPrev) slipPrev.textContent = fmtSlip(getNextSlipNo());
 
       const q = state.searchQuery.trim().toLowerCase();
       const filtered = enriched.filter(({ shop, m }) => {
@@ -2172,7 +2892,12 @@
     }
 
     function getOrderStripClass(order, st) {
-      if (order.status !== "delivered") return "strip-amber";
+      const stg = getOrderStage(order);
+      if (stg !== "delivered") {
+        const due = getDueInfo(order);
+        if (due.isOverdue || due.isToday || getOrderTags(order).includes("Urgent")) return "strip-red";
+        return getStageMeta(stg).stripCls;
+      }
       return st.key === "paid" ? "strip-green" : "strip-red";
     }
 
@@ -2189,35 +2914,144 @@
       return !it.chak && !(Number(it.customFee) > 0) && !(it.customNote || "").trim() && Number(it.lineTotal) === Number(order.totalAmount);
     }
 
+    function shareOrderWhatsApp(orderId) {
+      const order = state.orders.find((o) => o.id === orderId);
+      if (!order) return;
+      const shop = state.shops.find((s) => s.id === order.shopId);
+      const m = computeShopMetrics(order.shopId);
+      const paidAmt = m.orderPaidMap[order.id] || 0;
+      const st = getOrderPaymentStatus(order, paidAmt);
+      const stgKey = getOrderStage(order);
+      const stgMeta = getStageMeta(stgKey);
+      const tags = getOrderTags(order);
+      const intakeMs = getOrderIntakeMs(order);
+
+      const headerTitle = stgKey === "ready"
+        ? `*Order Ready for Pickup${order.slipNo ? ` — ${fmtSlip(order.slipNo)}` : ""}*`
+        : `*Work Slip${order.slipNo ? ` ${fmtSlip(order.slipNo)}` : ""}*`;
+
+      const lines = [
+        headerTitle,
+        `Shop: *${order.shopName || shop?.name || ""}*${order.shopLocation ? ` (${order.shopLocation})` : ""}`,
+        `Received: ${fmtDateTime(order.receivedDate, intakeMs, true)}`,
+        `Status: *${stgKey === "ready" ? "Ready for Pickup" : stgMeta.label}*`
+      ];
+      if (order.dueDate && stgKey !== "delivered") {
+        lines.push(`Due Date: ${fmtDate(order.dueDate)}`);
+      }
+      if (stgKey === "delivered" && order.deliveredDate) {
+        lines.push(`Delivered: ${fmtDateTime(order.deliveredDate, order.deliveredAtMs, true)}`);
+      }
+      if (tags.length) {
+        lines.push(`Tags: ${tags.join(", ")}`);
+      }
+
+      lines.push("", "*Items:*");
+      (order.items || []).forEach((it) => {
+        const extras = [];
+        if (it.chak) extras.push(`Chak +${fmtINR(it.chakFee || state.chakFee)}/pc`);
+        const cf = Number(it.customFee) || 0;
+        const cn = (it.customNote || "").trim();
+        if (cf > 0) extras.push(`Custom +${fmtINR(cf)}/pc${cn ? " (" + cn + ")" : ""}`);
+        else if (cn) extras.push(`Custom: ${cn}`);
+        lines.push(`• ${it.qty} × ${it.type} @ ${fmtINR(it.rate)}${extras.length ? " [" + extras.join(", ") + "]" : ""} = ${fmtINR(it.lineTotal)}`);
+      });
+
+      if (order.notes) lines.push("", `Note: ${order.notes}`);
+      lines.push(
+        "",
+        `Order Bill: *${fmtINR(order.totalAmount)}*`,
+        `Paid: ${fmtINR(paidAmt)}`,
+        st.remaining > 0 ? `*Balance Due: ${fmtINR(st.remaining)}*` : `*Payment: Settled*`
+      );
+
+      const text = lines.join("\n");
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+      const phone = (shop?.phone || "").replace(/\D/g, "");
+      const waUrl = phone.length >= 10
+        ? `https://wa.me/${phone.length === 10 ? "91" + phone : phone}?text=${encodeURIComponent(text)}`
+        : `https://wa.me/?text=${encodeURIComponent(text)}`;
+      showToast("Slip copied — opening WhatsApp...");
+      window.open(waUrl, "_blank");
+    }
+
+    async function setOrderStage(orderId, newStage, fromDetail = false) {
+      const order = state.orders.find((o) => o.id === orderId);
+      if (!order) return;
+      if (newStage === "delivered") {
+        if (fromDetail) swapFromDetailModal(() => openDeliverModal(orderId, true));
+        else openDeliverModal(orderId, false);
+        return;
+      }
+      const meta = getStageMeta(newStage);
+      const nowMs = Date.now();
+      const timeline = [...getOrderTimeline(order), { type: "stage", stage: newStage, label: meta.label, atMs: nowMs }];
+      try {
+        await updateDoc(doc(db, "orders", orderId), {
+          stage: newStage,
+          status: "in_progress",
+          deliveredDate: "",
+          deliveredAtMs: null,
+          stageUpdatedAtMs: nowMs,
+          timeline
+        });
+        showToast(`${order.slipNo ? fmtSlip(order.slipNo) + " → " : ""}${meta.label}`);
+      } catch (err) {
+        showToast("Error: " + err.message);
+      }
+    }
+
+    function renderTagBadges(order) {
+      return getOrderTags(order).map((t) => {
+        if (t === "Urgent") return `<span class="badge badge-red">Urgent</span>`;
+        if (t === "Pasting") return `<span class="badge badge-dark">Pasting</span>`;
+        return `<span class="badge badge-gray">${esc(t)}</span>`;
+      }).join("");
+    }
+
     function renderOrderCard(order, paidAmt, showShopName = false, compact = false) {
       const st = getOrderPaymentStatus(order, paidAmt);
-      const isDel = order.status === "delivered";
+      const stgKey = getOrderStage(order);
+      const stgMeta = getStageMeta(stgKey);
+      const isDel = stgKey === "delivered";
+      const due = getDueInfo(order);
       const stripCls = getOrderStripClass(order, st);
+      const intakeMs = getOrderIntakeMs(order);
+      const slipHtml = order.slipNo ? `<span class="slip-tag">${fmtSlip(order.slipNo)}</span>` : "";
+      const timeStr = fmtShortDateTime(order.receivedDate, intakeMs, state.showSeconds);
 
       if (compact) {
         const title = showShopName
-          ? `${esc(order.shopName)}${order.shopLocation ? ` · ${esc(order.shopLocation)}` : ""}`
-          : esc(summarizeOrderItems(order));
-        const sub = showShopName
-          ? `${esc(summarizeOrderItems(order))} · ${fmtDate(order.receivedDate)}`
-          : `Rec ${fmtDate(order.receivedDate)}${isDel ? ` · Del ${fmtDate(order.deliveredDate)}` : ""}`;
+          ? `${order.slipNo ? fmtSlip(order.slipNo) + " · " : ""}${esc(order.shopName)}${order.shopLocation ? ` (${esc(order.shopLocation)})` : ""}`
+          : `${order.slipNo ? fmtSlip(order.slipNo) + " · " : ""}${esc(summarizeOrderItems(order))}`;
+        const itemsLine = showShopName ? esc(summarizeOrderItems(order)) : (isDel ? `Delivered ${fmtShortDate(order.deliveredDate)}` : stgMeta.label);
+        const duePill = due.hasDue ? `<span class="badge ${due.cls}" style="padding:1px 6px; font-size:10px;">${due.label}</span>` : "";
         return `
           <div class="card order-card order-compact ${stripCls}" data-open-order="${order.id}">
             <div class="order-compact-left">
               <div class="order-compact-title">${title}</div>
-              <div class="order-compact-sub">${sub}</div>
+              <div class="order-compact-sub">${itemsLine}</div>
+              <div class="order-compact-time">
+                <span class="time-mono" style="font-size:11.5px;">${timeStr}</span>
+                ${duePill}
+              </div>
             </div>
             <div class="order-compact-right">
               <strong style="font-size:15px;">${fmtINR(order.totalAmount)}</strong>
-              <span class="badge ${st.cls}">${st.key === "partial" ? "Partial" : st.label}</span>
+              <span class="badge ${isDel ? st.cls : stgMeta.badgeCls}">${isDel ? (st.key === "partial" ? "Partial" : st.label) : stgMeta.label}</span>
             </div>
           </div>
         `;
       }
 
       const statusBadge = isDel
-        ? `<span class="badge badge-green">Delivered ${fmtDate(order.deliveredDate)}</span>`
-        : `<span class="badge badge-amber">In Progress</span>`;
+        ? `<span class="badge badge-green">Delivered ${fmtShortDate(order.deliveredDate)}</span>`
+        : `<span class="badge ${stgMeta.badgeCls}">${stgMeta.label}</span>`;
+      const dueBadge = due.hasDue ? `<span class="badge ${due.cls}">${due.label}</span>` : "";
+      const tagsHtml = renderTagBadges(order);
+      const ageHtml = (!isDel && intakeMs) ? `<span class="age-pill">${fmtElapsed(intakeMs)}</span>` : "";
 
       const itemsHtml = (order.items || []).map((it) => {
         const extras = [];
@@ -2242,17 +3076,34 @@
       }).join("");
 
       const hideRedundantBill = isSimpleSingleItem(order);
-      const hasPrimaryActions = !isDel || st.remaining > 0;
+      const nextStageKey = getNextStageKey(stgKey);
+      const nextStageBtn = !isDel && nextStageKey
+        ? (nextStageKey === "delivered"
+            ? `<button class="btn btn-primary btn-sm" data-deliver-order="${order.id}">Mark Delivered</button>`
+            : `<button class="btn btn-primary btn-sm" data-next-stage="${nextStageKey}" data-stage-order="${order.id}">${stgMeta.nextAction} &rarr;</button>`)
+        : "";
+      const waReadyBtn = stgKey === "ready"
+        ? `<button class="btn btn-wa btn-sm" data-wa-order="${order.id}">WhatsApp Ready</button>`
+        : "";
+      const hasPrimaryActions = !!nextStageBtn || !!waReadyBtn || st.remaining > 0;
 
       return `
         <div class="card order-card ${stripCls}" data-open-order="${order.id}">
           <div class="order-head">
             <div style="min-width:0;">
-              ${showShopName ? `<div style="font-weight:700; font-size:15px;">${esc(order.shopName)}${order.shopLocation ? ` <span style="font-weight:500; color:var(--text-muted);">(${esc(order.shopLocation)})</span>` : ""}</div>` : ""}
-              <div class="order-dates">Received: <strong>${fmtDate(order.receivedDate)}</strong></div>
+              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:3px;">
+                ${slipHtml}
+                ${showShopName ? `<span style="font-weight:700; font-size:15px;">${esc(order.shopName)}${order.shopLocation ? ` <span style="font-weight:500; color:var(--text-muted);">(${esc(order.shopLocation)})</span>` : ""}</span>` : ""}
+              </div>
+              <div class="order-dates" style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                <span class="time-mono">${timeStr}</span>
+                ${ageHtml}
+              </div>
+              ${tagsHtml ? `<div style="display:flex; gap:5px; flex-wrap:wrap; margin-top:5px;">${tagsHtml}</div>` : ""}
             </div>
             <div style="display:flex; flex-direction:column; align-items:flex-end; gap:4px; flex-shrink:0;">
               ${statusBadge}
+              ${dueBadge}
               <span class="badge ${st.cls}">${st.label}</span>
             </div>
           </div>
@@ -2264,7 +3115,8 @@
             <strong style="font-size:17px;">${fmtINR(order.totalAmount)}</strong>
           </div>` : ""}
           <div class="order-actions">
-            ${!isDel ? `<button class="btn btn-primary btn-sm" data-deliver-order="${order.id}">Mark Delivered</button>` : ""}
+            ${nextStageBtn}
+            ${waReadyBtn}
             ${st.remaining > 0 ? `<button class="btn btn-green btn-sm" data-pay-order="${order.id}" data-pay-shop="${order.shopId}" data-pay-rem="${st.remaining}">Receive ${fmtINR(st.remaining)}</button>` : ""}
             <button class="btn btn-soft btn-sm" data-open-order-btn="${order.id}" style="${hasPrimaryActions ? "margin-left:auto;" : ""}">Details</button>
           </div>
@@ -2272,15 +3124,27 @@
       `;
     }
 
-    function openOrderDetailModal(orderId) {
+    function openOrderDetailModal(orderId, refreshOnly = false) {
       const order = state.orders.find((o) => o.id === orderId);
       if (!order) return;
+      state.activeDetailOrderId = orderId;
       const m = computeShopMetrics(order.shopId);
       const paidAmt = m.orderPaidMap[order.id] || 0;
       const st = getOrderPaymentStatus(order, paidAmt);
-      const isDel = order.status === "delivered";
+      const stgKey = getOrderStage(order);
+      const stgMeta = getStageMeta(stgKey);
+      const stgIdx = WORK_STAGES.findIndex((s) => s.key === stgKey);
+      const isDel = stgKey === "delivered";
+      const due = getDueInfo(order);
+      const intakeMs = getOrderIntakeMs(order);
+      const tagsHtml = renderTagBadges(order);
 
-      $("odTitle").textContent = order.shopName || "Work Details";
+      $("odTitle").textContent = `${order.slipNo ? fmtSlip(order.slipNo) + " · " : ""}${order.shopName || "Work Details"}`;
+
+      const stageButtonsHtml = WORK_STAGES.map((s, idx) => {
+        const cls = idx === stgIdx ? "active" : (idx < stgIdx ? "done" : "");
+        return `<button type="button" class="stage-pill ${cls}" data-od-stage="${s.key}">${s.label}</button>`;
+      }).join("");
 
       const itemsHtml = (order.items || []).map((it) => {
         const extras = [];
@@ -2300,57 +3164,112 @@
         `;
       }).join("");
 
+      const timelineHtml = getOrderTimeline(order).map((ev) => {
+        const tsText = ev.atMs
+          ? fmtDateTime("", ev.atMs, true)
+          : (ev.dateOnly ? fmtDate(ev.dateOnly) : "—");
+        return `
+          <div class="timeline-item">
+            <strong>${esc(ev.label)}</strong>
+            <span class="time-mono">${tsText}</span>
+          </div>
+        `;
+      }).join("");
+
       $("orderDetailBody").innerHTML = `
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
           <div style="font-size:13px; color:var(--text-muted);">${esc(order.shopLocation || "Dealer shop")}</div>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <span class="badge ${isDel ? "badge-green" : "badge-amber"}">${isDel ? "Delivered" : "In Progress"}</span>
+            <span class="badge ${stgMeta.badgeCls}">${stgMeta.label}</span>
+            ${due.hasDue ? `<span class="badge ${due.cls}">${due.label}</span>` : ""}
             <span class="badge ${st.cls}">${st.label}</span>
           </div>
         </div>
+        ${tagsHtml ? `<div style="display:flex; gap:5px; flex-wrap:wrap; margin-bottom:10px;">${tagsHtml}</div>` : ""}
+
+        <div style="font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.03em; margin-bottom:6px;">Tap to Change Stage</div>
+        <div class="stage-pills">${stageButtonsHtml}</div>
+
         <div class="line-box" style="margin-bottom:12px;">
-          <div class="detail-kv"><span>Received Date</span><strong>${fmtDate(order.receivedDate)}</strong></div>
-          ${isDel ? `<div class="detail-kv"><span>Delivered Date</span><strong>${fmtDate(order.deliveredDate)}</strong></div>` : ""}
+          <div class="detail-kv"><span>Received</span><strong class="time-mono" style="color:var(--text);">${fmtDateTime(order.receivedDate, intakeMs, true)}</strong></div>
+          ${order.dueDate ? `<div class="detail-kv"><span>Promised Due</span><strong class="${due.isOverdue || due.isToday ? "text-red" : ""}">${fmtDate(order.dueDate)}${due.hasDue ? ` (${due.label})` : ""}</strong></div>` : ""}
+          ${isDel ? `<div class="detail-kv"><span>Delivered</span><strong class="time-mono" style="color:var(--text);">${fmtDateTime(order.deliveredDate, order.deliveredAtMs, true)}</strong></div>` : ""}
           <div class="detail-kv"><span>Order Bill</span><strong>${fmtINR(order.totalAmount)}</strong></div>
           <div class="detail-kv"><span>Allocated Paid</span><strong class="text-green">${fmtINR(paidAmt)}</strong></div>
           ${st.remaining > 0 ? `<div class="detail-kv"><span>Remaining</span><strong class="text-red">${fmtINR(st.remaining)}</strong></div>` : ""}
         </div>
+
         <div class="item-list" style="margin-bottom:12px;">${itemsHtml}</div>
         ${order.notes ? `<div class="line-box" style="font-size:13px; margin-bottom:12px;"><strong>Note:</strong> ${esc(order.notes)}</div>` : ""}
+
+        <div style="font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.03em; margin-bottom:4px;">Timeline (Exact Seconds)</div>
+        <div class="timeline-box">${timelineHtml}</div>
+
         <div class="detail-actions-grid">
           ${!isDel ? `<button type="button" class="btn btn-primary btn-sm btn-full" id="odDeliverBtn">Mark Delivered</button>` : ""}
           ${st.remaining > 0 ? `<button type="button" class="btn btn-green btn-sm btn-full" id="odPayBtn">Receive ${fmtINR(st.remaining)}</button>` : ""}
+          <button type="button" class="btn btn-wa btn-sm btn-full" id="odWaSlipBtn">${stgKey === "ready" ? "WhatsApp Ready" : "WhatsApp Slip"}</button>
           <button type="button" class="btn btn-outline btn-sm btn-full" id="odEditBtn">Edit Entry</button>
           <button type="button" class="btn btn-soft btn-sm btn-full" id="odOpenShopBtn">Open Shop</button>
-          <button type="button" class="btn btn-red btn-sm btn-full" id="odDeleteBtn" style="grid-column:1 / -1;">Delete Work Entry</button>
+          <button type="button" class="btn btn-red btn-sm btn-full" id="odDeleteBtn">Delete Entry</button>
         </div>
       `;
 
+      $("orderDetailBody").querySelectorAll("[data-od-stage]").forEach((b) => {
+        b.addEventListener("click", () => {
+          const targetStage = b.dataset.odStage;
+          if (targetStage === stgKey) return;
+          setOrderStage(order.id, targetStage, true);
+        });
+      });
+
       const delBtn = $("odDeliverBtn");
-      if (delBtn) delBtn.addEventListener("click", () => { closeModal("orderDetailModal", false); openDeliverModal(order.id); });
+      if (delBtn) delBtn.addEventListener("click", () => swapFromDetailModal(() => openDeliverModal(order.id, true)));
       const payBtn = $("odPayBtn");
-      if (payBtn) payBtn.addEventListener("click", () => { closeModal("orderDetailModal", false); openPaymentModal(order.shopId, order.id, st.remaining); });
-      $("odEditBtn").addEventListener("click", () => { closeModal("orderDetailModal", false); openOrderModal(null, order.id); });
-      $("odOpenShopBtn").addEventListener("click", () => { closeModal("orderDetailModal", false); switchView("detail", order.shopId); });
+      if (payBtn) payBtn.addEventListener("click", () => swapFromDetailModal(() => openPaymentModal(order.shopId, order.id, st.remaining, true)));
+      $("odWaSlipBtn").addEventListener("click", () => shareOrderWhatsApp(order.id));
+      $("odEditBtn").addEventListener("click", () => swapFromDetailModal(() => openOrderModal(null, order.id, true)));
+      $("odOpenShopBtn").addEventListener("click", () => {
+        if (state.currentView === "detail" && state.activeShopId === order.shopId) {
+          closeModal("orderDetailModal", false);
+        } else {
+          closeModal("orderDetailModal", false, true);
+          switchView("detail", order.shopId);
+        }
+      });
       $("odDeleteBtn").addEventListener("click", async () => {
         closeModal("orderDetailModal", false);
         await deleteOrder(order.id);
       });
 
-      openModal("orderDetailModal");
+      if (!refreshOnly) {
+        openModal("orderDetailModal");
+      }
     }
 
     function bindOrderCardButtons(container) {
+      container.querySelectorAll("[data-next-stage]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          setOrderStage(btn.dataset.stageOrder, btn.dataset.nextStage, false);
+        });
+      });
+      container.querySelectorAll("[data-wa-order]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          shareOrderWhatsApp(btn.dataset.waOrder);
+        });
+      });
       container.querySelectorAll("[data-deliver-order]").forEach((btn) => {
         btn.addEventListener("click", (e) => {
           e.stopPropagation();
-          openDeliverModal(btn.dataset.deliverOrder);
+          openDeliverModal(btn.dataset.deliverOrder, false);
         });
       });
       container.querySelectorAll("[data-pay-order]").forEach((btn) => {
         btn.addEventListener("click", (e) => {
           e.stopPropagation();
-          openPaymentModal(btn.dataset.payShop, btn.dataset.payOrder, Number(btn.dataset.payRem));
+          openPaymentModal(btn.dataset.payShop, btn.dataset.payOrder, Number(btn.dataset.payRem), false);
         });
       });
       container.querySelectorAll("[data-open-order-btn]").forEach((btn) => {
@@ -2391,40 +3310,64 @@
         Object.assign(paidMap, m.orderPaidMap);
       });
 
-      let cInProg = 0, cDel = 0, cUnpaid = 0;
+      let cInProg = 0, cDue = 0, cReady = 0, cDel = 0, cUnpaid = 0;
       state.orders.forEach((o) => {
-        if (o.status !== "delivered") cInProg++;
+        const stg = getOrderStage(o);
+        if (stg !== "delivered") cInProg++;
         else cDel++;
+        if (stg === "ready") cReady++;
+        if (isOrderUrgentOrDue(o)) cDue++;
         const st = getOrderPaymentStatus(o, paidMap[o.id] || 0);
         if (st.key !== "paid") cUnpaid++;
       });
       $("chipOrdInProg").textContent = `In Progress (${cInProg})`;
+      $("chipOrdDue").textContent = `Due / Late (${cDue})`;
+      $("chipOrdReady").textContent = `Ready (${cReady})`;
       $("chipOrdDel").textContent = `Delivered (${cDel})`;
       $("chipOrdUnpaid").textContent = `Unpaid (${cUnpaid})`;
       $("chipOrdAll").textContent = `All (${state.orders.length})`;
 
       const wq = state.workSearchQuery.trim().toLowerCase();
       const filtered = state.orders.filter((o) => {
-        if (state.orderFilter === "in_progress" && o.status === "delivered") return false;
-        if (state.orderFilter === "delivered" && o.status !== "delivered") return false;
+        const stg = getOrderStage(o);
+        if (state.orderFilter === "in_progress" && stg === "delivered") return false;
+        if (state.orderFilter === "due" && !isOrderUrgentOrDue(o)) return false;
+        if (state.orderFilter === "ready" && stg !== "ready") return false;
+        if (state.orderFilter === "delivered" && stg !== "delivered") return false;
         if (state.orderFilter === "unpaid") {
           const st = getOrderPaymentStatus(o, paidMap[o.id] || 0);
           if (st.key === "paid") return false;
         }
         if (wq) {
           const itemsHay = (o.items || []).map((it) => `${it.type || ""} ${it.customNote || ""}`).join(" ");
-          const hay = `${o.shopName || ""} ${o.shopLocation || ""} ${o.notes || ""} ${itemsHay}`.toLowerCase();
+          const slipHay = o.slipNo ? `#${o.slipNo} ${o.slipNo}` : "";
+          const tagsHay = getOrderTags(o).join(" ");
+          const hay = `${slipHay} ${o.shopName || ""} ${o.shopLocation || ""} ${stg} ${tagsHay} ${o.dueDate || ""} ${o.notes || ""} ${itemsHay}`.toLowerCase();
           if (!hay.includes(wq)) return false;
         }
         return true;
       });
 
       filtered.sort((a, b) => {
+        const ams = getOrderIntakeMs(a);
+        const bms = getOrderIntakeMs(b);
+        if (state.workSort === "due") {
+          const aUrg = getOrderTags(a).includes("Urgent") ? 0 : 1;
+          const bUrg = getOrderTags(b).includes("Urgent") ? 0 : 1;
+          const da = getDueInfo(a);
+          const db2 = getDueInfo(b);
+          // Overdue & Due Today first, then Urgent, then upcoming due date, then newest
+          const aScore = da.hasDue ? da.diffDays : (aUrg === 0 ? 0.5 : 9999);
+          const bScore = db2.hasDue ? db2.diffDays : (bUrg === 0 ? 0.5 : 9999);
+          if (aScore !== bScore) return aScore - bScore;
+          if (aUrg !== bUrg) return aUrg - bUrg;
+          return bms - ams;
+        }
         if (state.workSort === "oldest") {
           const da = a.receivedDate || "";
           const db2 = b.receivedDate || "";
           if (da !== db2) return da.localeCompare(db2);
-          return (a.createdAtMs || 0) - (b.createdAtMs || 0);
+          return ams - bms;
         }
         if (state.workSort === "amount") {
           return (Number(b.totalAmount) || 0) - (Number(a.totalAmount) || 0);
@@ -2432,7 +3375,7 @@
         const da = b.receivedDate || "";
         const db2 = a.receivedDate || "";
         if (da !== db2) return da.localeCompare(db2);
-        return (b.createdAtMs || 0) - (a.createdAtMs || 0);
+        return bms - ams;
       });
 
       const list = $("allOrdersList");
@@ -2459,21 +3402,29 @@
           const isCol = !!state.collapsedGroups[gKey];
           const rowsHtml = g.entries.map(({ order, item }) => {
             const st = getOrderPaymentStatus(order, paidMap[order.id] || 0);
+            const stgKey = getOrderStage(order);
+            const stgMeta = getStageMeta(stgKey);
+            const due = getDueInfo(order);
             const stripCls = getOrderStripClass(order, st);
-            const tags = [];
+            const tags = [...getOrderTags(order)];
             if (item.chak) tags.push("Chak");
             if (Number(item.customFee) > 0) tags.push(`Custom +${fmtINR(item.customFee)}`);
             else if ((item.customNote || "").trim()) tags.push(item.customNote.trim());
-            const tagStr = tags.length ? ` · ${esc(tags.join(", "))}` : "";
+            const tagStr = tags.length ? esc(tags.join(" · ")) : "";
+            const timeStr = fmtShortDateTime(order.receivedDate, getOrderIntakeMs(order), state.showSeconds);
             return `
               <div class="card order-card batch-row ${stripCls}" data-open-order="${order.id}">
                 <div class="order-compact-left">
-                  <div class="order-compact-title">${item.qty} &times; ${esc(order.shopName)}${order.shopLocation ? ` <span style="font-weight:500; color:var(--text-muted);">(${esc(order.shopLocation)})</span>` : ""}</div>
-                  <div class="order-compact-sub">${fmtDate(order.receivedDate)}${tagStr}</div>
+                  <div class="order-compact-title">${order.slipNo ? fmtSlip(order.slipNo) + " · " : ""}${item.qty} &times; ${esc(order.shopName)}${order.shopLocation ? ` <span style="font-weight:500; color:var(--text-muted);">(${esc(order.shopLocation)})</span>` : ""}</div>
+                  ${tagStr ? `<div class="order-compact-sub">${tagStr}</div>` : ""}
+                  <div class="order-compact-time">
+                    <span class="time-mono" style="font-size:11.5px;">${timeStr}</span>
+                    ${due.hasDue ? `<span class="badge ${due.cls}" style="padding:1px 6px; font-size:10px;">${due.label}</span>` : ""}
+                  </div>
                 </div>
                 <div class="order-compact-right">
                   <strong style="font-size:14px;">${fmtINR(item.lineTotal)}</strong>
-                  <span class="badge ${order.status === "delivered" ? "badge-green" : "badge-amber"}">${order.status === "delivered" ? "Delivered" : "Working"}</span>
+                  <span class="badge ${stgMeta.badgeCls}">${stgMeta.label}</span>
                 </div>
               </div>
             `;
@@ -2581,15 +3532,26 @@
       if (m.payments.length === 0) {
         $("shopPayList").innerHTML = `<div class="empty-box"><p style="margin:0;">No payments recorded yet.</p></div>`;
       } else {
-        $("shopPayList").innerHTML = m.payments.map((p) => `
+        $("shopPayList").innerHTML = m.payments.map((p) => {
+          const pm = getPaymentMethod(p);
+          const pmBadge = pm === "upi"
+            ? `<span class="badge badge-blue">UPI</span>`
+            : `<span class="badge badge-green">Cash</span>`;
+          return `
           <div class="card" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
-            <div>
-              <div style="font-size:17px; font-weight:800; color:var(--green);">+ ${fmtINR(p.amount)}</div>
-              <div style="font-size:13px; color:var(--text-muted);">${fmtDate(p.date)}${p.note ? ` &bull; ${esc(p.note)}` : ""}</div>
+            <div style="min-width:0;">
+              <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+                <span style="font-size:17px; font-weight:800; color:var(--green);">+ ${fmtINR(p.amount)}</span>
+                ${pmBadge}
+              </div>
+              <div style="font-size:13px; color:var(--text-muted); margin-top:2px;">
+                <span class="time-mono" style="font-size:12px;">${fmtDateTime(p.date, getPaymentMs(p), true)}</span>${p.note ? ` &bull; ${esc(p.note)}` : ""}
+              </div>
             </div>
             <button class="btn btn-red btn-sm" data-del-pay="${p.id}">Delete</button>
           </div>
-        `).join("");
+        `;
+        }).join("");
         $("shopPayList").querySelectorAll("[data-del-pay]").forEach((btn) => {
           btn.addEventListener("click", () => deletePayment(btn.dataset.delPay));
         });
@@ -2597,12 +3559,132 @@
     }
 
     // --- ORDER MODAL & ITEM LINES ---
-    function openOrderModal(preselectShopId = null, editOrderId = null) {
+    // Populate reliable cross-platform Hour / Min / Sec dropdowns (works on Android & iOS!)
+    (function populateTimeSelects() {
+      const hSel = $("recHour"), mSel = $("recMin"), sSel = $("recSec");
+      if (!hSel || !mSel || !sSel) return;
+      hSel.innerHTML = Array.from({ length: 12 }, (_, i) => {
+        const v = i + 1;
+        return `<option value="${v}">${pad2(v)}</option>`;
+      }).join("");
+      const sixty = Array.from({ length: 60 }, (_, i) => `<option value="${i}">${pad2(i)}</option>`).join("");
+      mSel.innerHTML = sixty;
+      sSel.innerHTML = sixty;
+    })();
+
+    function setTimePickersFromMs(ms) {
+      const d = new Date(ms || Date.now());
+      let h = d.getHours();
+      const ampm = h >= 12 ? "PM" : "AM";
+      h = h % 12;
+      if (h === 0) h = 12;
+      $("recHour").value = String(h);
+      $("recMin").value = String(d.getMinutes());
+      $("recSec").value = String(d.getSeconds());
+      $("recAmPm").value = ampm;
+    }
+
+    function readTimePickersMs(isoDate) {
+      const parts = (isoDate || todayISO()).split("-").map((x) => parseInt(x, 10));
+      let h = parseInt($("recHour").value, 10) || 12;
+      const m = parseInt($("recMin").value, 10) || 0;
+      const s = parseInt($("recSec").value, 10) || 0;
+      const ampm = $("recAmPm").value || "AM";
+      if (ampm === "PM" && h !== 12) h += 12;
+      if (ampm === "AM" && h === 12) h = 0;
+      return new Date(parts[0], (parts[1] || 1) - 1, parts[2] || 1, h, m, s, 0).getTime();
+    }
+
+    let liveClockTimer = null;
+    let useLiveClock = true;
+
+    function stopLiveClock() {
+      if (liveClockTimer) {
+        clearInterval(liveClockTimer);
+        liveClockTimer = null;
+      }
+    }
+
+    function updateLiveClockUI() {
+      const disp = $("liveClockDisplay");
+      const dot = $("liveClockDot");
+      const btn = $("toggleCustomTimeBtn");
+      if (!disp) return;
+      const recDate = $("orderRecDate").value || todayISO();
+      if (useLiveClock) {
+        const now = Date.now();
+        disp.textContent = `${fmtDate(recDate)} · ${fmtTime(now, true)}`;
+        dot.classList.remove("paused");
+        btn.textContent = "Edit Time";
+      } else {
+        const ms = readTimePickersMs(recDate);
+        disp.textContent = `${fmtDate(recDate)} · ${fmtTime(ms, true)}`;
+        dot.classList.add("paused");
+        btn.textContent = "Use Live";
+      }
+    }
+
+    function startLiveClock() {
+      stopLiveClock();
+      updateLiveClockUI();
+      if (useLiveClock) {
+        liveClockTimer = setInterval(updateLiveClockUI, 1000);
+      }
+    }
+
+    $("toggleCustomTimeBtn").addEventListener("click", () => {
+      useLiveClock = !useLiveClock;
+      $("customTimeWrap").classList.toggle("hidden", useLiveClock);
+      if (!useLiveClock) {
+        setTimePickersFromMs(Date.now());
+        stopLiveClock();
+        updateLiveClockUI();
+      } else {
+        startLiveClock();
+      }
+    });
+    ["orderRecDate", "recHour", "recMin", "recSec", "recAmPm"].forEach((id) => {
+      $(id).addEventListener("change", updateLiveClockUI);
+    });
+
+    function syncDeliveredDateVisibility() {
+      const isDel = $("orderStageSelect").value === "delivered";
+      $("orderDelDateWrap").classList.toggle("hidden", !isDel);
+      if (isDel && !$("orderDelDate").value) {
+        $("orderDelDate").value = todayISO();
+      }
+    }
+    $("orderStageSelect").addEventListener("change", syncDeliveredDateVisibility);
+
+    // Quick Tag Chip toggles
+    document.querySelectorAll("#orderTagChips .tag-chip").forEach((chip) => {
+      chip.addEventListener("click", () => chip.classList.toggle("active"));
+    });
+    function setSelectedOrderTags(tagsList = []) {
+      const set = new Set(tagsList);
+      document.querySelectorAll("#orderTagChips .tag-chip").forEach((chip) => {
+        chip.classList.toggle("active", set.has(chip.dataset.tag));
+      });
+    }
+    function readSelectedOrderTags() {
+      return [...document.querySelectorAll("#orderTagChips .tag-chip.active")].map((c) => c.dataset.tag);
+    }
+
+    function openOrderModal(preselectShopId = null, editOrderId = null, replaceHistory = false) {
       const sel = $("orderShopSelect");
       const editOrder = editOrderId ? state.orders.find((o) => o.id === editOrderId) : null;
 
       $("orderModalTitle").textContent = editOrder ? "Edit Work Entry" : "New Work Entry";
       $("editOrderId").value = editOrder ? editOrder.id : "";
+
+      const slipBadge = $("orderSlipBadge");
+      if (editOrder) {
+        slipBadge.textContent = editOrder.slipNo ? fmtSlip(editOrder.slipNo) : "";
+        slipBadge.classList.toggle("hidden", !editOrder.slipNo);
+      } else {
+        slipBadge.textContent = fmtSlip(getNextSlipNo());
+        slipBadge.classList.remove("hidden");
+      }
 
       let opts = `<option value="__new__">+ Add New Dealer Shop</option>`;
       state.shops.forEach((s) => {
@@ -2620,12 +3702,30 @@
       $("newShopPhone").value = "";
 
       $("orderRecDate").value = editOrder ? (editOrder.receivedDate || todayISO()) : todayISO();
+      $("orderDueDate").value = editOrder ? (editOrder.dueDate || "") : "";
       $("orderDelDate").value = editOrder ? (editOrder.deliveredDate || "") : "";
       $("orderNote").value = editOrder ? (editOrder.notes || "") : "";
+      $("orderStageSelect").value = editOrder ? getOrderStage(editOrder) : "received";
+      syncDeliveredDateVisibility();
+      setSelectedOrderTags(editOrder ? getOrderTags(editOrder) : []);
 
-      // Advance payment section only for new orders
+      if (editOrder) {
+        useLiveClock = false;
+        const origMs = getOrderIntakeMs(editOrder) || Date.now();
+        setTimePickersFromMs(origMs);
+        $("customTimeWrap").classList.add("hidden");
+        stopLiveClock();
+        updateLiveClockUI();
+      } else {
+        useLiveClock = true;
+        setTimePickersFromMs(Date.now());
+        $("customTimeWrap").classList.add("hidden");
+        startLiveClock();
+      }
+
       $("advanceSection").classList.toggle("hidden", !!editOrder);
       setPayMode("unpaid");
+      setAdvPayMethod("cash");
       $("advanceAmountInput").value = "";
 
       const container = $("orderItemsContainer");
@@ -2636,7 +3736,7 @@
         addItemLine({ type: "Coat", qty: 1, rate: state.rates["Coat"] ?? 1300, chak: false });
       }
       recalcOrderTotal();
-      openModal("orderModal");
+      openModal("orderModal", replaceHistory);
     }
 
     function toggleNewShopFields() {
@@ -2809,8 +3909,43 @@
         b.classList.toggle("active", b.dataset.paymode === mode);
       });
       $("advanceAmountWrap").classList.toggle("hidden", mode !== "partial");
+      $("advanceMethodWrap").classList.toggle("hidden", mode === "unpaid");
       if (mode === "partial") $("advanceAmountInput").focus();
     }
+
+    function setAdvPayMethod(m) {
+      state.advPayMethod = m === "upi" ? "upi" : "cash";
+      document.querySelectorAll("[data-adv-method]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.advMethod === state.advPayMethod);
+      });
+    }
+    document.querySelectorAll("[data-adv-method]").forEach((b) => {
+      b.addEventListener("click", () => setAdvPayMethod(b.dataset.advMethod));
+    });
+
+    function setPayMethod(m) {
+      state.payMethod = m === "upi" ? "upi" : "cash";
+      document.querySelectorAll("[data-pay-method]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.payMethod === state.payMethod);
+      });
+    }
+    document.querySelectorAll("[data-pay-method]").forEach((b) => {
+      b.addEventListener("click", () => setPayMethod(b.dataset.payMethod));
+    });
+
+    function setDelPayMethod(m) {
+      state.delPayMethod = m === "upi" ? "upi" : "cash";
+      document.querySelectorAll("[data-del-method]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.delMethod === state.delPayMethod);
+      });
+    }
+    document.querySelectorAll("[data-del-method]").forEach((b) => {
+      b.addEventListener("click", () => setDelPayMethod(b.dataset.delMethod));
+    });
+    $("deliverPayNow").addEventListener("input", () => {
+      const hasAmt = Number($("deliverPayNow").value) > 0;
+      $("deliverMethodWrap").classList.toggle("hidden", !hasAmt);
+    });
 
     document.querySelectorAll("[data-paymode]").forEach((b) => {
       b.addEventListener("click", () => setPayMode(b.dataset.paymode));
@@ -2852,26 +3987,72 @@
         const items = readOrderItems();
         const totalAmount = items.reduce((s, it) => s + it.lineTotal, 0);
         const receivedDate = $("orderRecDate").value || todayISO();
-        const deliveredDate = $("orderDelDate").value || "";
-        const status = deliveredDate ? "delivered" : "in_progress";
+        const dueDate = $("orderDueDate").value || "";
+        const stage = $("orderStageSelect").value || "received";
+        const deliveredDate = stage === "delivered" ? ($("orderDelDate").value || todayISO()) : "";
+        const status = stage === "delivered" ? "delivered" : "in_progress";
+        const tags = readSelectedOrderTags();
+        const pasting = tags.includes("Pasting");
         const notes = $("orderNote").value.trim();
+        const nowMs = Date.now();
+        const receivedAtMs = useLiveClock
+          ? (receivedDate === todayISO() ? nowMs : dateAndTimeToMs(receivedDate, msToTimeInput(nowMs)))
+          : readTimePickersMs(receivedDate);
 
         const editId = $("editOrderId").value;
         if (editId) {
-          await updateDoc(doc(db, "orders", editId), {
+          const prev = state.orders.find((o) => o.id === editId);
+          const prevStage = getOrderStage(prev);
+          const timeline = [...getOrderTimeline(prev)];
+          if (timeline.length && timeline[0].type === "received") {
+            timeline[0] = { ...timeline[0], atMs: receivedAtMs, dateOnly: "" };
+          }
+          if (stage !== prevStage) {
+            timeline.push({
+              type: stage === "delivered" ? "delivered" : "stage",
+              stage,
+              label: getStageMeta(stage).label,
+              atMs: nowMs
+            });
+          }
+          const patch = {
             shopId, shopName, shopLocation,
-            receivedDate, deliveredDate, status,
-            items, totalAmount, notes
-          });
+            receivedDate, receivedAtMs, dueDate, deliveredDate, status, stage, tags, pasting,
+            items, totalAmount, notes, timeline
+          };
+          if (stage !== prevStage) patch.stageUpdatedAtMs = nowMs;
+          if (stage === "delivered" && prevStage !== "delivered") patch.deliveredAtMs = nowMs;
+          else if (stage !== "delivered") patch.deliveredAtMs = null;
+
+          await updateDoc(doc(db, "orders", editId), patch);
           showToast("Work entry updated");
         } else {
+          const slipNo = getNextSlipNo();
+          const timeline = [{ type: "received", stage: "received", label: "Received", atMs: receivedAtMs }];
+          if (stage !== "received") {
+            timeline.push({
+              type: stage === "delivered" ? "delivered" : "stage",
+              stage,
+              label: getStageMeta(stage).label,
+              atMs: nowMs
+            });
+          }
           const orderRef = await addDoc(collection(db, "orders"), {
+            slipNo,
             shopId, shopName, shopLocation,
-            receivedDate, deliveredDate, status,
+            receivedDate, receivedAtMs, dueDate,
+            deliveredDate,
+            deliveredAtMs: stage === "delivered" ? nowMs : null,
+            status, stage, tags, pasting,
+            stageUpdatedAtMs: nowMs,
+            timeline,
             items, totalAmount, notes,
             createdAt: serverTimestamp(),
-            createdAtMs: Date.now()
+            createdAtMs: nowMs
           });
+
+          state.lastSlipNo = slipNo;
+          setDoc(doc(db, "settings", "rateCard"), { lastSlipNo: slipNo }, { merge: true }).catch(() => {});
 
           let paidNow = 0;
           if (state.payMode === "full") paidNow = totalAmount;
@@ -2882,13 +4063,15 @@
               shopId,
               orderId: orderRef.id,
               amount: paidNow,
+              method: state.advPayMethod,
               date: receivedDate,
+              paidAtMs: nowMs,
               note: state.payMode === "full" ? "Paid in full with order" : "Advance with order",
               createdAt: serverTimestamp(),
-              createdAtMs: Date.now()
+              createdAtMs: nowMs
             });
           }
-          showToast("Work entry saved");
+          showToast(`Saved ${fmtSlip(slipNo)}`);
         }
 
         closeModal("orderModal");
@@ -2902,11 +4085,13 @@
     });
 
     // --- DELIVER MODAL ---
-    function openDeliverModal(orderId) {
+    function openDeliverModal(orderId, replaceHistory = false) {
       $("deliverOrderId").value = orderId;
       $("deliverDateInput").value = todayISO();
       $("deliverPayNow").value = "";
-      openModal("deliverModal");
+      $("deliverMethodWrap").classList.add("hidden");
+      setDelPayMethod("cash");
+      openModal("deliverModal", replaceHistory);
     }
 
     $("deliverForm").addEventListener("submit", async (e) => {
@@ -2918,30 +4103,39 @@
       if (!order) return;
 
       try {
+        const nowMs = Date.now();
+        const deliveredAtMs = delDate === todayISO() ? nowMs : dateAndTimeToMs(delDate, msToTimeInput(nowMs));
+        const timeline = [...getOrderTimeline(order), { type: "delivered", stage: "delivered", label: "Delivered", atMs: deliveredAtMs }];
         await updateDoc(doc(db, "orders", orderId), {
           status: "delivered",
-          deliveredDate: delDate
+          stage: "delivered",
+          deliveredDate: delDate,
+          deliveredAtMs,
+          stageUpdatedAtMs: deliveredAtMs,
+          timeline
         });
         if (payNow > 0) {
           await addDoc(collection(db, "payments"), {
             shopId: order.shopId,
             orderId: order.id,
             amount: payNow,
+            method: state.delPayMethod,
             date: delDate,
+            paidAtMs: deliveredAtMs,
             note: "Paid on delivery",
             createdAt: serverTimestamp(),
-            createdAtMs: Date.now()
+            createdAtMs: nowMs
           });
         }
         closeModal("deliverModal");
-        showToast("Marked as delivered");
+        showToast(`${order.slipNo ? fmtSlip(order.slipNo) + " " : ""}Marked delivered`);
       } catch (err) {
         showToast("Error: " + err.message);
       }
     });
 
     // --- PAYMENT MODAL ---
-    function openPaymentModal(shopId, orderId = "", suggestedAmt = 0) {
+    function openPaymentModal(shopId, orderId = "", suggestedAmt = 0, replaceHistory = false) {
       const shop = state.shops.find((s) => s.id === shopId);
       if (!shop) return;
       const m = computeShopMetrics(shopId);
@@ -2951,7 +4145,8 @@
       $("payAmount").value = suggestedAmt > 0 ? suggestedAmt : (m.balance > 0 ? m.balance : "");
       $("payDate").value = todayISO();
       $("payNote").value = "";
-      openModal("paymentModal");
+      setPayMethod("cash");
+      openModal("paymentModal", replaceHistory);
     }
 
     $("paymentForm").addEventListener("submit", async (e) => {
@@ -2966,13 +4161,15 @@
       const btn = $("savePaymentBtn");
       btn.disabled = true;
       try {
+        const nowMs = Date.now();
+        const paidAtMs = date === todayISO() ? nowMs : dateAndTimeToMs(date, msToTimeInput(nowMs));
         await addDoc(collection(db, "payments"), {
-          shopId, orderId, amount, date, note,
+          shopId, orderId, amount, method: state.payMethod, date, paidAtMs, note,
           createdAt: serverTimestamp(),
-          createdAtMs: Date.now()
+          createdAtMs: nowMs
         });
         closeModal("paymentModal");
-        showToast(`Payment of ${fmtINR(amount)} saved`);
+        showToast(`${state.payMethod === "upi" ? "UPI" : "Cash"} ${fmtINR(amount)} saved`);
       } catch (err) {
         showToast("Error: " + err.message);
       } finally {
@@ -3079,8 +4276,10 @@
             else if (cn) tags.push(`Custom: ${cn}`);
             return `${i.qty} ${i.type}${tags.length ? " (" + tags.join(", ") + ")" : ""}`;
           }).join(", ");
-          const del = o.status === "delivered" ? `Del: ${fmtDate(o.deliveredDate)}` : "In Progress";
-          lines.push(`• ${fmtDate(o.receivedDate)}: ${desc} — ${fmtINR(o.totalAmount)} [${del}]`);
+          const stg = getOrderStage(o);
+          const del = stg === "delivered" ? `Del: ${fmtDate(o.deliveredDate)}` : getStageMeta(stg).label;
+          const slipPrefix = o.slipNo ? `${fmtSlip(o.slipNo)} · ` : "";
+          lines.push(`• ${slipPrefix}${fmtDate(o.receivedDate)}: ${desc} — ${fmtINR(o.totalAmount)} [${del}]`);
         });
       }
 
@@ -3111,24 +4310,39 @@
           { type: "Kurta", qty: 2, rate: 400, chak: false, chakFee: 0, customFee: 0, customNote: "", lineTotal: 800 },
           { type: "Waistcoat", qty: 1, rate: 510, chak: false, chakFee: 0, customFee: 0, customNote: "", lineTotal: 510 }
         ];
+        const sNow = Date.now();
+        const sSlip = getNextSlipNo();
         const ordRef = await addDoc(collection(db, "orders"), {
+          slipNo: sSlip,
           shopId: shopRef.id,
           shopName: "Beauty Tailor",
           shopLocation: "Nagra",
           receivedDate: todayISO(),
+          receivedAtMs: sNow,
           deliveredDate: "",
+          deliveredAtMs: null,
           status: "in_progress",
+          dueDate: todayISO(),
+          stage: "stitching",
+          tags: ["Side Chak"],
+          pasting: false,
+          stageUpdatedAtMs: sNow,
+          timeline: [{ type: "received", stage: "received", label: "Received", atMs: sNow }],
           items,
           totalAmount: 4010,
           notes: "2 coats with side chak",
           createdAt: serverTimestamp(),
-          createdAtMs: Date.now()
+          createdAtMs: sNow
         });
+        state.lastSlipNo = sSlip;
+        setDoc(doc(db, "settings", "rateCard"), { lastSlipNo: sSlip }, { merge: true }).catch(() => {});
         await addDoc(collection(db, "payments"), {
           shopId: shopRef.id,
           orderId: ordRef.id,
           amount: 1500,
+          method: "cash",
           date: todayISO(),
+          paidAtMs: sNow,
           note: "Same-day advance",
           createdAt: serverTimestamp(),
           createdAtMs: Date.now()
@@ -3172,7 +4386,7 @@
       });
       const chakFee = Math.max(0, Number($("chakFeeInput").value) || 0);
       try {
-        await setDoc(doc(db, "settings", "rateCard"), { rates: newRates, chakFee, updatedAt: serverTimestamp() });
+        await setDoc(doc(db, "settings", "rateCard"), { rates: newRates, chakFee, updatedAt: serverTimestamp() }, { merge: true });
         state.rates = newRates;
         state.chakFee = chakFee;
         showToast("Rate card saved across all devices");
@@ -3194,7 +4408,7 @@
     }
 
     $("exportCsvBtn").addEventListener("click", () => {
-      const rows = [["Shop Name","Location","Received Date","Delivered Date","Status","Items","Order Total (INR)","Notes"]];
+      const rows = [["Slip #","Shop Name","Location","Received Date & Time","Promised Due","Delivered Date & Time","Stage","Tags","Items","Order Total (INR)","Notes"]];
       state.orders.forEach((o) => {
         const itemsStr = (o.items || []).map((i) => {
           const cf = Number(i.customFee) || 0;
@@ -3203,11 +4417,14 @@
           return `${i.qty}x ${i.type}${i.chak ? " (Chak)" : ""} @${i.rate}${cText}`;
         }).join("; ");
         rows.push([
+          o.slipNo ? fmtSlip(o.slipNo) : "",
           o.shopName || "",
           o.shopLocation || "",
-          o.receivedDate || "",
-          o.deliveredDate || "",
-          o.status || "",
+          fmtDateTime(o.receivedDate, getOrderIntakeMs(o), true),
+          o.dueDate || "",
+          o.deliveredDate ? fmtDateTime(o.deliveredDate, o.deliveredAtMs, true) : "",
+          getStageMeta(getOrderStage(o)).label,
+          getOrderTags(o).join(", "),
           itemsStr,
           o.totalAmount || 0,
           o.notes || ""
@@ -3330,7 +4547,7 @@
       return null;
     }
 
-    function openModal(id) {
+    function openModal(id, replaceHistory = false) {
       const el = $(id);
       if (!el) return;
       const wasHidden = el.classList.contains("hidden");
@@ -3338,17 +4555,30 @@
       if (wasHidden && state.user) {
         clearExitArm();
         ensureHomeGuard();
-        try { history.pushState({ rb: "modal", id }, ""); } catch {}
+        try {
+          if (replaceHistory && history.state?.rb === "modal") {
+            history.replaceState({ rb: "modal", id }, "");
+          } else {
+            history.pushState({ rb: "modal", id }, "");
+          }
+        } catch {}
       }
     }
 
-    function closeModal(id, fromPop = false) {
+    function closeModal(id, fromPop = false, skipHistory = false) {
       const el = $(id);
       if (!el || el.classList.contains("hidden")) return;
+      if (id === "orderModal") stopLiveClock();
+      if (id === "orderDetailModal") state.activeDetailOrderId = null;
       el.classList.add("hidden");
-      if (!fromPop && history.state?.rb === "modal" && history.state?.id === id) {
+      if (!fromPop && !skipHistory && history.state?.rb === "modal" && history.state?.id === id) {
         popHistorySilently(-1);
       }
+    }
+
+    function swapFromDetailModal(openNextFn) {
+      closeModal("orderDetailModal", false, true);
+      openNextFn();
     }
 
     // Re-arm home guard on first genuine user tap if browser skipped non-gesture pushState
@@ -3547,10 +4777,12 @@
     });
 
     const SORT_CYCLE = [
+      { key: "due", label: "Due Soon" },
       { key: "newest", label: "Newest" },
       { key: "oldest", label: "Oldest" },
       { key: "amount", label: "Highest ₹" }
     ];
+    $("workSortBtn").textContent = "Due Soon";
     $("workSortBtn").addEventListener("click", () => {
       const curIdx = SORT_CYCLE.findIndex((s) => s.key === state.workSort);
       const next = SORT_CYCLE[(curIdx + 1) % SORT_CYCLE.length];
@@ -3569,11 +4801,21 @@
     $("jumpWorkQueueBtn").addEventListener("pointerdown", (e) => e.stopPropagation());
     $("jumpWorkQueueBtn").addEventListener("click", (e) => {
       e.stopPropagation();
-      state.orderFilter = "in_progress";
+      const targetFilter = $("jumpWorkQueueBtn").dataset.jumpFilter || "in_progress";
+      state.orderFilter = targetFilter;
       document.querySelectorAll("[data-order-filter]").forEach((x) => {
-        x.classList.toggle("active", x.dataset.orderFilter === "in_progress");
+        x.classList.toggle("active", x.dataset.orderFilter === targetFilter);
       });
       switchView("orders");
+    });
+
+    // Show Seconds preference toggle
+    $("showSecondsToggle").checked = state.showSeconds;
+    $("showSecondsToggle").addEventListener("change", (e) => {
+      state.showSeconds = !!e.target.checked;
+      safeStorageSet("rb_show_seconds", state.showSeconds ? "1" : "0");
+      render();
+      showToast(state.showSeconds ? "Showing exact seconds on cards" : "Showing HH:MM on cards");
     });
 
     // --- SWIPABLE / TAPPABLE CARD DECKS (Supports 2+ cards cleanly) ---
@@ -3718,9 +4960,17 @@
       applyStaticPositions();
     }
 
-    setupCardDeck("statDeck", ["statCardPending", "statCardEarning"], (idx) => {
-      state.activeStatCard = idx === 1 ? "earning" : "pending";
+    setupCardDeck("statDeck", ["statCardPending", "statCardEarning", "statCardToday"], (idx) => {
+      state.activeStatCard = idx === 2 ? "today" : (idx === 1 ? "earning" : "pending");
     });
+
+    // Keep elapsed age pills ("Just now", "5m ago") fresh every 30s while app is open
+    setInterval(() => {
+      if (state.user && !document.hidden && (state.currentView === "orders" || state.currentView === "detail")) {
+        if (state.currentView === "orders") renderAllOrdersView();
+        else renderShopDetailView();
+      }
+    }, 30000);
     setupCardDeck("progressDeck", ["progCardPcs", "progCardVal", "progCardQueue"], (idx) => {
       state.activeProgressIdx = idx;
     });

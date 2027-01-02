@@ -1,4 +1,4 @@
-const CACHE_NAME = "ridden-book-v9";
+const CACHE_NAME = "ridden-book-v11";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -32,7 +32,7 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
 
   event.respondWith(
-    fetch(req)
+    fetch(new Request(req, { cache: "no-cache" }))
       .then((res) => {
         if (res && res.status === 200) {
           const copy = res.clone();
