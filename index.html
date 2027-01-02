@@ -276,6 +276,13 @@
       text-overflow: ellipsis;
       cursor: pointer;
     }
+    @keyframes titleGlideIn {
+      from { opacity: 0; transform: translate3d(0, 4px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    .title-fade {
+      animation: titleGlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
     .menu-lines-btn {
       width: 36px;
       height: 36px;
@@ -434,7 +441,7 @@
       height: 100%;
       will-change: transform;
       transform: translate3d(0%, 0, 0);
-      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .stat-track.is-dragging {
       transition: none;
@@ -447,7 +454,7 @@
       flex-direction: column;
       justify-content: space-between;
       min-width: 0;
-      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
+      transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.36s ease;
     }
     .stat-slide.is-inactive {
       transform: scale(0.95);
@@ -731,16 +738,43 @@
       display: none;
     }
 
-    /* Ather-Style Skeleton Shimmer Loading */
+    /* Seamless Skeleton-to-Live Dissolve Stage (Zero Blank Gap) */
+    .home-stage {
+      position: relative;
+      min-height: 360px;
+    }
     @keyframes skelShimmer {
       0% { background-position: 200% 0; }
       100% { background-position: -200% 0; }
     }
     .skel-wrap {
-      animation: appFadeIn 0.18s ease-out;
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 4;
+      background: var(--bg);
+      opacity: 1;
+      transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .skel-wrap.is-faded {
+      opacity: 0;
+    }
+    .home-live {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      transition: opacity 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+    .home-live.is-loading {
+      opacity: 0;
+      transform: translate3d(0, 10px, 0);
+      pointer-events: none;
     }
     .skel-bone {
-      background: linear-gradient(90deg, #ececec 25%, #f7f7f7 50%, #ececec 75%);
+      background: linear-gradient(90deg, #eaeaea 25%, #f6f6f6 50%, #eaeaea 75%);
       background-size: 200% 100%;
       animation: skelShimmer 1.35s ease-in-out infinite;
       border-radius: 8px;
@@ -753,8 +787,9 @@
       margin-bottom: 10px;
     }
 
-    /* Ather-Style Expanding Pill Switcher (Today | W | M) */
+    /* Ather-Style Expanding Pill Switcher with Real Sliding Black Capsule */
     .exp-pill-group {
+      position: relative;
       display: inline-flex;
       align-items: center;
       background: var(--surface-2);
@@ -762,7 +797,25 @@
       border-radius: 999px;
       gap: 2px;
     }
+    .exp-pill-indicator {
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      left: 0;
+      width: 56px;
+      background: var(--primary);
+      border-radius: 999px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
+      transform: translate3d(3px, 0, 0);
+      transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1),
+                  width 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+      z-index: 0;
+      will-change: transform, width;
+    }
     .exp-pill-btn {
+      position: relative;
+      z-index: 1;
       border: none;
       background: transparent;
       color: var(--text-muted);
@@ -778,26 +831,42 @@
       align-items: center;
       justify-content: center;
       white-space: nowrap;
-      transition: background-color 0.24s ease, color 0.22s ease, padding 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.12s ease;
+      transition: color 0.26s ease, padding 0.34s cubic-bezier(0.16, 1, 0.3, 1), transform 0.12s ease;
     }
-    .exp-pill-btn:active { transform: scale(0.93); }
+    .exp-pill-btn:active { transform: scale(0.94); }
     .exp-pill-btn .pill-rest {
       display: inline-block;
       max-width: 0;
       opacity: 0;
       overflow: hidden;
       vertical-align: bottom;
-      transition: max-width 0.30s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.20s ease;
+      transition: max-width 0.34s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.24s ease;
     }
     .exp-pill-btn.active {
-      background: var(--primary);
       color: #ffffff;
       padding: 0 13px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
     }
     .exp-pill-btn.active .pill-rest {
-      max-width: 52px;
+      max-width: 54px;
       opacity: 1;
+    }
+
+    /* Data Switch Fade-Roll & List Cross-Fade Animations */
+    @keyframes metricRollIn {
+      0% { opacity: 0; transform: translate3d(0, 9px, 0) scale(0.985); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    .metric-roll {
+      animation: metricRollIn 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
+      will-change: transform, opacity;
+    }
+    @keyframes listFadeSwap {
+      0% { opacity: 0; transform: translate3d(0, 10px, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    .list-fade {
+      animation: listFadeSwap 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+      will-change: transform, opacity;
     }
     .work-group-meta {
       font-size: 12px;
@@ -1021,8 +1090,16 @@
       border-color: var(--primary);
     }
     @keyframes barSlideUp {
-      from { transform: translate(-50%, 16px); opacity: 0; }
-      to { transform: translate(-50%, 0); opacity: 1; }
+      from { transform: translate3d(-50%, 24px, 0) scale(0.97); opacity: 0; }
+      to { transform: translate3d(-50%, 0, 0) scale(1); opacity: 1; }
+    }
+    @keyframes barSlideDown {
+      from { transform: translate3d(-50%, 0, 0) scale(1); opacity: 1; }
+      to { transform: translate3d(-50%, 24px, 0) scale(0.97); opacity: 0; }
+    }
+    .batch-bar.is-closing {
+      pointer-events: none;
+      animation: barSlideDown 0.22s ease-in forwards;
     }
     .batch-bar {
       position: fixed;
@@ -1532,37 +1609,56 @@
       box-shadow: var(--shadow);
     }
 
-    /* Bottom Navigation — 3 equal tabs with sliding black pill + pop animation */
-    @keyframes navIconPop {
-      0% { transform: scale(0.82) translateY(1px); }
-      55% { transform: scale(1.18) translateY(-1px); }
-      100% { transform: scale(1) translateY(0); }
+    /* True Overlapping Cross-Fade View Stage (Zero Blank Flash, Zero Popping) */
+    .view-stage {
+      position: relative;
+      min-height: calc(100dvh - 180px);
     }
-    @keyframes viewFadeIn {
-      from { opacity: 0; transform: translate3d(0, 7px, 0); }
-      to { opacity: 1; transform: translate3d(0, 0, 0); }
-    }
-    @keyframes viewSlideFromRight {
-      from { opacity: 0; transform: translate3d(18px, 0, 0); }
-      to { opacity: 1; transform: translate3d(0, 0, 0); }
-    }
-    @keyframes viewSlideFromLeft {
-      from { opacity: 0; transform: translate3d(-18px, 0, 0); }
-      to { opacity: 1; transform: translate3d(0, 0, 0); }
-    }
-    .view-animate {
-      animation: viewFadeIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+    .view-pane {
+      position: relative;
+      z-index: 2;
       will-change: transform, opacity;
     }
-    .view-animate-right {
-      animation: viewSlideFromRight 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
-      will-change: transform, opacity;
+    .view-pane.view-exiting {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1;
+      pointer-events: none;
     }
-    .view-animate-left {
-      animation: viewSlideFromLeft 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
-      will-change: transform, opacity;
+    @keyframes viewEnterFade {
+      from { opacity: 0; transform: translate3d(0, 8px, 0) scale(0.992); }
+      to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
+    @keyframes viewEnterFromRight {
+      from { opacity: 0; transform: translate3d(26px, 0, 0) scale(0.992); }
+      to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes viewEnterFromLeft {
+      from { opacity: 0; transform: translate3d(-26px, 0, 0) scale(0.992); }
+      to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes viewExitToLeft {
+      from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+      to   { opacity: 0; transform: translate3d(-22px, 0, 0) scale(0.985); }
+    }
+    @keyframes viewExitToRight {
+      from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+      to   { opacity: 0; transform: translate3d(22px, 0, 0) scale(0.985); }
+    }
+    @keyframes viewExitFade {
+      from { opacity: 1; transform: scale(1); }
+      to   { opacity: 0; transform: scale(0.988); }
+    }
+    .view-enter-fade  { animation: viewEnterFade 0.34s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .view-enter-right { animation: viewEnterFromRight 0.38s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .view-enter-left  { animation: viewEnterFromLeft 0.38s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .view-exit-left   { animation: viewExitToLeft 0.30s cubic-bezier(0.4, 0, 0.2, 1) both; }
+    .view-exit-right  { animation: viewExitToRight 0.30s cubic-bezier(0.4, 0, 0.2, 1) both; }
+    .view-exit-fade   { animation: viewExitFade 0.28s ease-out both; }
 
+    /* Bottom Navigation — Silky Critically-Damped Glide (No Jerk/Overshoot Pop) */
     .bottom-nav {
       flex-shrink: 0;
       z-index: 30;
@@ -1589,9 +1685,9 @@
       width: calc((100% - 8px) / 3);
       background: #000000;
       border-radius: 16px;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
-      transform: translateX(0%);
-      transition: transform 0.30s cubic-bezier(0.32, 1.28, 0.5, 1);
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.16);
+      transform: translate3d(0%, 0, 0);
+      transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1);
       pointer-events: none;
       z-index: 0;
       will-change: transform;
@@ -1613,18 +1709,18 @@
       padding: 8px 4px;
       cursor: pointer;
       border-radius: 16px;
-      transition: color 0.22s ease, transform 0.12s ease;
+      transition: color 0.28s ease, transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .nav-btn:active { transform: scale(0.93); }
+    .nav-btn:active { transform: scale(0.95); }
     .nav-btn.active { color: #ffffff; font-weight: 700; }
     .nav-btn svg {
       width: 22px;
       height: 22px;
-      transition: transform 0.2s ease, stroke-width 0.2s ease;
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), stroke-width 0.24s ease;
     }
-    .nav-btn.active svg { stroke-width: 2.3; }
-    .nav-btn.active.pop svg {
-      animation: navIconPop 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+    .nav-btn.active svg {
+      stroke-width: 2.25;
+      transform: translate3d(0, -1px, 0) scale(1.04);
     }
 
     /* Floating Morphing Pill / Curvy Square (+) Button — Ather scroll-morph style */
@@ -1688,7 +1784,7 @@
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.20);
     }
 
-    /* Modals & Drawers — Smooth Open + Smooth Close Animations */
+    /* Modals & Drawers — Lush Native Deceleration Curves + Soft Glass Backdrop */
     @keyframes backdropFadeIn {
       from { opacity: 0; }
       to { opacity: 1; }
@@ -1698,35 +1794,37 @@
       to { opacity: 0; }
     }
     @keyframes sheetIn {
-      from { transform: translate3d(0, 34px, 0) scale(0.985); opacity: 0; }
-      to { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+      from { transform: translate3d(0, 48px, 0) scale(0.985); opacity: 0; }
+      to   { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
     }
     @keyframes sheetOut {
       from { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
-      to { transform: translate3d(0, 32px, 0) scale(0.98); opacity: 0; }
+      to   { transform: translate3d(0, 42px, 0) scale(0.98); opacity: 0; }
     }
     @keyframes drawerInLeft {
       from { transform: translate3d(-100%, 0, 0); }
-      to { transform: translate3d(0, 0, 0); }
+      to   { transform: translate3d(0, 0, 0); }
     }
     @keyframes drawerOutLeft {
       from { transform: translate3d(0, 0, 0); }
-      to { transform: translate3d(-100%, 0, 0); }
+      to   { transform: translate3d(-100%, 0, 0); }
     }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 50;
-      background: rgba(15, 23, 42, 0.48);
+      background: rgba(15, 23, 42, 0.44);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      animation: backdropFadeIn 0.22s ease-out forwards;
+      animation: backdropFadeIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     .modal-backdrop.is-closing {
       pointer-events: none;
-      animation: backdropFadeOut 0.20s ease-in forwards;
+      animation: backdropFadeOut 0.26s ease-in forwards;
     }
     @media (min-width: 600px) {
       .modal-backdrop { align-items: center; padding: 16px; }
@@ -1746,15 +1844,15 @@
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       overscroll-behavior-y: contain;
-      border-radius: 0 20px 20px 0;
-      box-shadow: 6px 0 30px rgba(0, 0, 0, 0.18);
-      animation: drawerInLeft 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      border-radius: 0 22px 22px 0;
+      box-shadow: 8px 0 36px rgba(0, 0, 0, 0.20);
+      animation: drawerInLeft 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
       display: flex;
       flex-direction: column;
       will-change: transform;
     }
     .modal-backdrop.is-closing .drawer-panel {
-      animation: drawerOutLeft 0.20s cubic-bezier(0.4, 0, 1, 1) forwards;
+      animation: drawerOutLeft 0.26s cubic-bezier(0.4, 0, 1, 1) forwards;
     }
     .drawer-sec-label {
       font-size: 11px;
@@ -1785,9 +1883,9 @@
       gap: 10px;
       cursor: pointer;
       text-align: left;
-      transition: background 0.16s ease, color 0.16s ease, transform 0.1s ease;
+      transition: background 0.20s ease, color 0.20s ease, transform 0.12s ease;
     }
-    .drawer-item:active { transform: scale(0.97); }
+    .drawer-item:active { transform: scale(0.975); }
     .drawer-item.active {
       background: var(--primary);
       color: #ffffff;
@@ -1819,16 +1917,34 @@
       -webkit-overflow-scrolling: touch;
       overscroll-behavior-y: contain;
       background: var(--surface);
-      border-radius: 20px 20px 0 0;
-      padding: 18px 18px calc(22px + var(--safe-bottom));
-      animation: sheetIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      border-radius: 22px 22px 0 0;
+      padding: 10px 18px calc(22px + var(--safe-bottom));
+      animation: sheetIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
       will-change: transform, opacity;
+      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.16);
+    }
+    .modal-sheet.is-dragging {
+      animation: none !important;
+      transition: none !important;
+    }
+    .modal-sheet.is-snapping {
+      animation: none !important;
+      transition: transform 0.30s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.26s ease !important;
+    }
+    .sheet-handle {
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background: #d4d4d4;
+      margin: 2px auto 12px;
+      flex-shrink: 0;
     }
     .modal-backdrop.is-closing .modal-sheet {
-      animation: sheetOut 0.19s cubic-bezier(0.4, 0, 1, 1) forwards;
+      animation: sheetOut 0.26s cubic-bezier(0.4, 0, 1, 1) forwards;
     }
     @media (min-width: 600px) {
-      .modal-sheet { border-radius: 20px; padding: 22px; }
+      .modal-sheet { border-radius: 22px; padding: 14px 22px 22px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.22); }
+      .sheet-handle { display: none; }
     }
     .modal-header {
       display: flex;
@@ -1846,7 +1962,7 @@
       font-size: 18px;
       cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center;
-      transition: transform 0.1s ease, background 0.14s ease;
+      transition: transform 0.12s ease, background 0.16s ease;
     }
     .icon-btn:active { transform: scale(0.92); }
 
@@ -2116,8 +2232,10 @@
       <!-- Permission / Error Notice -->
       <div id="dbErrorBox" class="error-box hidden"></div>
 
+      <div id="viewStage" class="view-stage">
       <!-- TAB 1: SHOPS -->
-      <section id="viewShops">
+      <section id="viewShops" class="view-pane">
+        <div class="home-stage">
         <div id="homeSkeleton" class="skel-wrap hidden" aria-hidden="true">
           <div class="summary-grid">
             <div class="skel-card" style="min-height:108px; margin-bottom:0;">
@@ -2150,7 +2268,7 @@
           </div>
         </div>
 
-        <div id="homeLiveContent">
+        <div id="homeLiveContent" class="home-live">
         <div class="summary-grid">
           <div id="statDeck" class="stat-carousel" role="button" tabindex="0" aria-label="Swipe or tap between Total Pending and Total Earning">
             <div class="stat-dots-overlay" aria-hidden="true">
@@ -2202,15 +2320,16 @@
 
         <div id="shopsList"></div>
         </div>
+        </div>
       </section>
 
       <!-- TAB 2: WORK QUEUE (ORDERS) — Clean canvas; all filters live in top ☰ menu -->
-      <section id="viewOrders" class="hidden">
+      <section id="viewOrders" class="view-pane hidden">
         <div id="allOrdersList"></div>
       </section>
 
       <!-- TAB 3: SHOP DETAIL -->
-      <section id="viewShopDetail" class="hidden">
+      <section id="viewShopDetail" class="view-pane hidden">
         <div id="shopDetailHeader"></div>
         <div class="action-bar">
           <button id="detailNewWorkBtn" class="btn btn-primary btn-sm">+ Work</button>
@@ -2226,14 +2345,15 @@
       </section>
 
       <!-- TAB 4: RATES & ACCOUNT -->
-      <section id="viewSettings" class="hidden">
+      <section id="viewSettings" class="view-pane hidden">
         <div class="card">
           <div class="summary-head-row">
             <div>
               <h3 style="margin:0;">Business Summary</h3>
               <div id="summaryRangeText" class="summary-range">—</div>
             </div>
-            <div class="exp-pill-group" role="tablist" aria-label="Summary period">
+            <div id="sumPillGroup" class="exp-pill-group" role="tablist" aria-label="Summary period">
+              <span id="sumPillIndicator" class="exp-pill-indicator" aria-hidden="true"></span>
               <button type="button" class="exp-pill-btn" data-sum-period="today"><span>T</span><span class="pill-rest">oday</span></button>
               <button type="button" class="exp-pill-btn active" data-sum-period="week"><span>W</span><span class="pill-rest">eek</span></button>
               <button type="button" class="exp-pill-btn" data-sum-period="month"><span>M</span><span class="pill-rest">onth</span></button>
@@ -2303,7 +2423,7 @@
           <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
             <button id="logoutBtn" class="btn btn-red btn-sm">Sign Out</button>
             <div style="display:flex; align-items:center; gap:8px;">
-              <span class="ver-pill">v16</span>
+              <span class="ver-pill">v17</span>
               <div id="syncPill" class="sync-pill">
                 <span class="sync-dot"></span>
                 <span id="syncText">Synced</span>
@@ -2312,6 +2432,7 @@
           </div>
         </div>
       </section>
+      </div>
       </div>
     </main>
 
@@ -2361,6 +2482,7 @@
   <!-- MODAL: NEW / EDIT WORK ORDER -->
   <div id="orderModal" class="modal-backdrop hidden">
     <div class="modal-sheet">
+      <div class="sheet-handle" aria-hidden="true"></div>
       <div class="modal-header">
         <div style="display:flex; align-items:center; gap:8px; min-width:0;">
           <h3 id="orderModalTitle">New Work Entry</h3>
@@ -2509,6 +2631,7 @@
   <!-- MODAL: ADD PAYMENT -->
   <div id="paymentModal" class="modal-backdrop hidden">
     <div class="modal-sheet">
+      <div class="sheet-handle" aria-hidden="true"></div>
       <div class="modal-header">
         <h3>Record Payment</h3>
         <button class="icon-btn" data-close="paymentModal">&times;</button>
@@ -2544,6 +2667,7 @@
   <!-- MODAL: MARK DELIVERED -->
   <div id="deliverModal" class="modal-backdrop hidden">
     <div class="modal-sheet">
+      <div class="sheet-handle" aria-hidden="true"></div>
       <div class="modal-header">
         <h3>Mark Work Delivered</h3>
         <button class="icon-btn" data-close="deliverModal">&times;</button>
@@ -2573,6 +2697,7 @@
   <!-- MODAL: EDIT SHOP -->
   <div id="editShopModal" class="modal-backdrop hidden">
     <div class="modal-sheet">
+      <div class="sheet-handle" aria-hidden="true"></div>
       <div class="modal-header">
         <h3>Edit Shop Details</h3>
         <button class="icon-btn" data-close="editShopModal">&times;</button>
@@ -2647,6 +2772,7 @@
   <!-- MODAL: TRASH BIN -->
   <div id="trashModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="trashModalTitle">
     <div class="modal-sheet">
+      <div class="sheet-handle" aria-hidden="true"></div>
       <div class="modal-header" style="margin-bottom:10px;">
         <h3 id="trashModalTitle">Trash Bin</h3>
         <button class="icon-btn" data-close="trashModal" aria-label="Close Trash">&times;</button>
@@ -2669,6 +2795,7 @@
   <!-- MODAL: ORDER DETAILS -->
   <div id="orderDetailModal" class="modal-backdrop hidden">
     <div class="modal-sheet">
+      <div class="sheet-handle" aria-hidden="true"></div>
       <div class="modal-header">
         <h3 id="odTitle">Work Details</h3>
         <button class="icon-btn" data-close="orderDetailModal">&times;</button>
@@ -3286,16 +3413,28 @@
       setSyncStatus(false, "Error");
     }
 
+    let skelStartTime = 0;
+    let skelHideTimer = null;
+
     function setHomeSkeletonVisible(loading) {
       const skel = $("homeSkeleton");
       const live = $("homeLiveContent");
       if (!skel || !live) return;
-      skel.classList.toggle("hidden", !loading);
-      live.classList.toggle("hidden", loading);
-      if (!loading) {
-        live.classList.remove("view-animate");
-        void live.offsetWidth;
-        live.classList.add("view-animate");
+      clearTimeout(skelHideTimer);
+      if (loading) {
+        skelStartTime = performance.now();
+        skel.classList.remove("hidden", "is-faded");
+        live.classList.add("is-loading");
+      } else {
+        const elapsed = performance.now() - skelStartTime;
+        const waitMs = Math.max(0, 260 - elapsed);
+        skelHideTimer = setTimeout(() => {
+          skel.classList.add("is-faded");
+          live.classList.remove("is-loading");
+          skelHideTimer = setTimeout(() => {
+            skel.classList.add("hidden");
+          }, 400);
+        }, waitMs);
       }
     }
 
@@ -3437,9 +3576,37 @@
     }
 
     // --- RENDERING ---
+    const viewExitTimers = {};
+    const VIEW_ID_MAP = {
+      shops: "viewShops",
+      orders: "viewOrders",
+      detail: "viewShopDetail",
+      settings: "viewSettings"
+    };
+
+    function animateListFade(elOrId) {
+      const el = typeof elOrId === "string" ? $(elOrId) : elOrId;
+      if (!el) return;
+      el.classList.remove("list-fade");
+      void el.offsetWidth;
+      el.classList.add("list-fade");
+    }
+
+    function setHeaderTitleSmooth(newTitle) {
+      const el = $("topbarTitle");
+      if (!el) return;
+      if (el.textContent === newTitle) return;
+      el.textContent = newTitle;
+      el.classList.remove("title-fade");
+      void el.offsetWidth;
+      el.classList.add("title-fade");
+    }
+
     function switchView(view, shopId = null, opts = {}) {
       const fromBack = !!opts.fromBack;
       const prevView = state.currentView;
+      const prevShopId = state.activeShopId;
+
       if (view !== "orders" && state.batchMode) {
         state.batchMode = false;
         state.selectedOrderIds.clear();
@@ -3448,10 +3615,76 @@
       state.currentView = view;
       if (shopId !== null) state.activeShopId = shopId;
 
-      $("viewShops").classList.toggle("hidden", view !== "shops");
-      $("viewOrders").classList.toggle("hidden", view !== "orders");
-      $("viewShopDetail").classList.toggle("hidden", view !== "detail");
-      $("viewSettings").classList.toggle("hidden", view !== "settings");
+      const isChangingView = (prevView !== view) || (view === "detail" && prevShopId !== state.activeShopId);
+      const ms = $("mainScroll");
+      const prevScrollTop = ms ? ms.scrollTop : 0;
+
+      const navMap = { shops: 0, detail: 0, orders: 1, settings: 2 };
+      const activeIdx = navMap[view] ?? 0;
+      const prevIdx = navMap[prevView] ?? 0;
+
+      // Decide directional glide: left-to-right or right-to-left
+      let enterCls = "view-enter-fade";
+      let exitCls = "view-exit-fade";
+      if (view === "detail" && prevView !== "detail") {
+        enterCls = "view-enter-right";
+        exitCls = "view-exit-left";
+      } else if (prevView === "detail" && view === "shops") {
+        enterCls = "view-enter-left";
+        exitCls = "view-exit-right";
+      } else if (activeIdx > prevIdx) {
+        enterCls = "view-enter-right";
+        exitCls = "view-exit-left";
+      } else if (activeIdx < prevIdx) {
+        enterCls = "view-enter-left";
+        exitCls = "view-exit-right";
+      }
+
+      const nextId = VIEW_ID_MAP[view];
+      const prevId = VIEW_ID_MAP[prevView];
+
+      // Cancel any pending exit timer for the incoming view so rapid taps never hide it!
+      if (viewExitTimers[nextId]) {
+        clearTimeout(viewExitTimers[nextId]);
+        viewExitTimers[nextId] = null;
+      }
+
+      // Cleanly hide all views except active (and keep prevId alive briefly as overlapping ghost!)
+      Object.values(VIEW_ID_MAP).forEach((secId) => {
+        const el = $(secId);
+        if (!el) return;
+        if (secId === nextId) {
+          el.classList.remove("hidden", "view-exiting", "view-exit-left", "view-exit-right", "view-exit-fade");
+          el.style.top = "";
+        } else if (isChangingView && secId === prevId && prevId !== nextId) {
+          if (viewExitTimers[prevId]) {
+            clearTimeout(viewExitTimers[prevId]);
+            viewExitTimers[prevId] = null;
+          }
+          el.classList.remove("hidden", "view-enter-fade", "view-enter-right", "view-enter-left", "view-exit-left", "view-exit-right", "view-exit-fade");
+          el.style.top = prevScrollTop > 0 ? `${-prevScrollTop}px` : "0px";
+          el.classList.add("view-exiting");
+          void el.offsetWidth;
+          el.classList.add(exitCls);
+          viewExitTimers[prevId] = setTimeout(() => {
+            if (VIEW_ID_MAP[state.currentView] !== prevId) {
+              el.classList.add("hidden");
+            }
+            el.classList.remove("view-exiting", "view-exit-left", "view-exit-right", "view-exit-fade");
+            el.style.top = "";
+            viewExitTimers[prevId] = null;
+          }, 310);
+        } else {
+          if (viewExitTimers[secId]) {
+            clearTimeout(viewExitTimers[secId]);
+            viewExitTimers[secId] = null;
+          }
+          el.classList.add("hidden");
+          el.classList.remove("view-exiting", "view-enter-fade", "view-enter-right", "view-enter-left", "view-exit-left", "view-exit-right", "view-exit-fade");
+          el.style.top = "";
+        }
+      });
+
       $("backBtn").classList.toggle("hidden", view !== "detail");
       $("workMenuBtn").classList.toggle("hidden", view !== "orders");
       $("workSelectBtn").classList.toggle("hidden", view !== "orders");
@@ -3459,6 +3692,7 @@
       $("headerLogo").classList.toggle("hidden", view !== "shops");
       const canSearch = (view === "shops" || view === "orders");
       $("searchToggleBtn").classList.toggle("hidden", !canSearch);
+
       if (view === "shops") {
         $("shopSearch").placeholder = "Search shop or location";
         $("shopSearch").value = state.searchQuery;
@@ -3491,52 +3725,24 @@
         $("topbarMain").classList.remove("hidden");
       }
 
-      const navMap = { shops: 0, detail: 0, orders: 1, settings: 2 };
-      const activeIdx = navMap[view] ?? 0;
+      // Silky bottom nav capsule slide (no harsh pop!)
       const indicator = $("navIndicator");
       if (indicator) {
-        indicator.style.transform = `translateX(${activeIdx * 100}%)`;
+        indicator.style.transform = `translate3d(${activeIdx * 100}%, 0, 0)`;
       }
-
       document.querySelectorAll(".nav-btn").forEach((b) => {
         const nav = b.dataset.nav;
         const active = (view === nav) || (view === "detail" && nav === "shops");
-        const wasActive = b.classList.contains("active");
         b.classList.toggle("active", active);
         b.setAttribute("aria-current", active ? "page" : "false");
-        if (active && !wasActive) {
-          b.classList.remove("pop");
-          void b.offsetWidth;
-          b.classList.add("pop");
-        }
       });
 
-      const activeSecMap = {
-        shops: "viewShops",
-        orders: "viewOrders",
-        detail: "viewShopDetail",
-        settings: "viewSettings"
-      };
-      const activeSec = $(activeSecMap[view]);
-      if (activeSec) {
-        const prevIdx = navMap[prevView] ?? 0;
-        let animCls = "view-animate";
-        if (view === "detail" && prevView !== "detail") animCls = "view-animate-right";
-        else if (prevView === "detail" && view === "shops") animCls = "view-animate-left";
-        else if (activeIdx > prevIdx) animCls = "view-animate-right";
-        else if (activeIdx < prevIdx) animCls = "view-animate-left";
-
-        activeSec.classList.remove("view-animate", "view-animate-right", "view-animate-left");
-        void activeSec.offsetWidth;
-        activeSec.classList.add(animCls);
-      }
-
-      if (view === "shops") $("topbarTitle").textContent = "Ridden Book";
-      else if (view === "orders") $("topbarTitle").textContent = "Work Queue";
-      else if (view === "settings") $("topbarTitle").textContent = "Rates & Account";
+      if (view === "shops") setHeaderTitleSmooth("Ridden Book");
+      else if (view === "orders") setHeaderTitleSmooth("Work Queue");
+      else if (view === "settings") setHeaderTitleSmooth("Rates & Account");
       else if (view === "detail") {
         const sh = state.shops.find((s) => s.id === state.activeShopId);
-        $("topbarTitle").textContent = sh ? sh.name : "Shop Details";
+        setHeaderTitleSmooth(sh ? sh.name : "Shop Details");
       }
 
       if (!fromBack && state.user) {
@@ -3544,16 +3750,22 @@
       }
 
       render();
-      if (activeSec) {
-        const cards = activeSec.querySelectorAll(".card");
-        for (let i = 0; i < Math.min(6, cards.length); i++) {
-          cards[i].classList.remove("card-enter");
-          cards[i].style.animationDelay = `${i * 28}ms`;
-          void cards[i].offsetWidth;
-          cards[i].classList.add("card-enter");
-        }
+
+      if (ms) ms.scrollTop = 0;
+
+      // Trigger smooth incoming cross-fade glide AFTER content renders (zero double-pop!)
+      const nextEl = $(nextId);
+      if (nextEl && isChangingView) {
+        nextEl.classList.remove("view-enter-fade", "view-enter-right", "view-enter-left");
+        void nextEl.offsetWidth;
+        nextEl.classList.add(enterCls);
       }
-      const ms = $("mainScroll"); if (ms) ms.scrollTop = 0;
+
+      // Reposition sliding capsule in Rates Business Summary once visible
+      if (view === "settings") {
+        requestAnimationFrame(() => positionSumPillIndicator(false));
+      }
+
       updateFabMorphForScroll();
     }
 
@@ -5671,7 +5883,7 @@
         el.classList.add("hidden");
         el.classList.remove("is-closing");
         modalCloseTimers[id] = null;
-      }, 205);
+      }, 270);
     }
 
     function swapFromDetailModal(openNextFn) {
@@ -5776,8 +5988,18 @@
     $("detailPayBtn").addEventListener("click", () => openPaymentModal(state.activeShopId));
     $("detailWaBtn").addEventListener("click", shareWhatsAppStatement);
 
-    $("segWorkBtn").addEventListener("click", () => { state.detailTab = "work"; renderShopDetailView(); });
-    $("segPayBtn").addEventListener("click", () => { state.detailTab = "payments"; renderShopDetailView(); });
+    $("segWorkBtn").addEventListener("click", () => {
+      if (state.detailTab === "work") return;
+      state.detailTab = "work";
+      renderShopDetailView();
+      animateListFade("shopWorkList");
+    });
+    $("segPayBtn").addEventListener("click", () => {
+      if (state.detailTab === "payments") return;
+      state.detailTab = "payments";
+      renderShopDetailView();
+      animateListFade("shopPayList");
+    });
 
     function openHeaderSearch() {
       const isWork = state.currentView === "orders";
@@ -5848,9 +6070,11 @@
 
     document.querySelectorAll("[data-shop-filter]").forEach((c) => {
       c.addEventListener("click", () => {
+        if (state.shopFilter === c.dataset.shopFilter) return;
         state.shopFilter = c.dataset.shopFilter;
         document.querySelectorAll("[data-shop-filter]").forEach((x) => x.classList.toggle("active", x === c));
         renderShopsView();
+        animateListFade("shopsList");
       });
     });
 
@@ -5859,6 +6083,7 @@
         state.orderFilter = c.dataset.orderFilter;
         document.querySelectorAll("[data-order-filter]").forEach((x) => x.classList.toggle("active", x === c));
         renderAllOrdersView();
+        animateListFade("allOrdersList");
         closeModal("workDrawerModal", false);
       });
     });
@@ -5886,6 +6111,7 @@
         state.workGroupBy = btn.dataset.workGroup;
         document.querySelectorAll("[data-work-group]").forEach((x) => x.classList.toggle("active", x === btn));
         renderAllOrdersView();
+        animateListFade("allOrdersList");
         closeModal("workDrawerModal", false);
       });
     });
@@ -5895,11 +6121,19 @@
       const bar = $("batchBar");
       const fab = $("fabNewWork");
       if (!state.batchMode || state.currentView !== "orders") {
-        bar.classList.add("hidden");
+        if (!bar.classList.contains("hidden") && !bar.classList.contains("is-closing")) {
+          bar.classList.add("is-closing");
+          setTimeout(() => {
+            if (!state.batchMode || state.currentView !== "orders") {
+              bar.classList.add("hidden");
+              bar.classList.remove("is-closing");
+            }
+          }, 220);
+        }
         fab.classList.remove("is-hidden-scale");
         return;
       }
-      bar.classList.remove("hidden");
+      bar.classList.remove("is-closing", "hidden");
       fab.classList.add("is-hidden-scale");
 
       const visibleIds = state.lastFilteredOrderIds || [];
@@ -6031,14 +6265,66 @@
       }
     });
 
-    // --- BUSINESS SUMMARY PERIOD SWITCH (Today | Week | Month) ---
+    // --- BUSINESS SUMMARY PERIOD SWITCH (Sliding Capsule + Fade-Roll on Every Tap) ---
+    let sumPillSyncTimer = null;
+    function positionSumPillIndicator(animate = true) {
+      const group = $("sumPillGroup");
+      const ind = $("sumPillIndicator");
+      const activeBtn = group?.querySelector(".exp-pill-btn.active");
+      if (!group || !ind || !activeBtn) return;
+      const w = activeBtn.offsetWidth;
+      const x = activeBtn.offsetLeft;
+      if (w <= 0) return;
+      if (!animate) ind.style.transition = "none";
+      ind.style.width = `${w}px`;
+      ind.style.transform = `translate3d(${x}px, 0, 0)`;
+      if (!animate) {
+        void ind.offsetWidth;
+        ind.style.transition = "";
+      }
+    }
+
+    function playSummaryMetricRoll() {
+      const range = $("summaryRangeText");
+      if (range) {
+        range.classList.remove("title-fade");
+        void range.offsetWidth;
+        range.classList.add("title-fade");
+      }
+      const boxes = document.querySelectorAll("#viewSettings .coll-box");
+      boxes.forEach((box, idx) => {
+        box.classList.remove("metric-roll");
+        box.style.animationDelay = `${idx * 38}ms`;
+        void box.offsetWidth;
+        box.classList.add("metric-roll");
+      });
+      const foot = $("sumTopShopRow");
+      if (foot && !foot.classList.contains("hidden")) {
+        foot.classList.remove("metric-roll");
+        foot.style.animationDelay = "140ms";
+        void foot.offsetWidth;
+        foot.classList.add("metric-roll");
+      }
+    }
+
     document.querySelectorAll("[data-sum-period]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        state.summaryPeriod = btn.dataset.sumPeriod;
+        const nextPeriod = btn.dataset.sumPeriod;
+        const changed = state.summaryPeriod !== nextPeriod;
+        state.summaryPeriod = nextPeriod;
         document.querySelectorAll("[data-sum-period]").forEach((x) => x.classList.toggle("active", x === btn));
+
+        // Track pill expansion smoothly from start through end of CSS label transition
+        requestAnimationFrame(() => positionSumPillIndicator(true));
+        clearTimeout(sumPillSyncTimer);
+        sumPillSyncTimer = setTimeout(() => positionSumPillIndicator(true), 120);
+        setTimeout(() => positionSumPillIndicator(true), 340);
+
         renderBusinessSummary();
+        if (changed) playSummaryMetricRoll();
       });
     });
+    window.addEventListener("resize", () => positionSumPillIndicator(false));
 
     // --- TRASH BIN BUTTON BINDINGS ---
     $("openTrashRatesBtn").addEventListener("click", openTrashModal);
@@ -6076,7 +6362,7 @@
       permanentlyDeleteTrashKeys(entries.map((e) => e.key));
     });
 
-    // --- SILKY 1:1 HORIZONTAL CAROUSEL SWIPE (Home Summary Cards) ---
+    // --- VELOCITY-AWARE 1:1 HORIZONTAL CAROUSEL SWIPE (Live Parallax + Smooth Snap) ---
     function setupStatCarousel(carouselId, onIndexChange) {
       const box = $(carouselId);
       if (!box) return;
@@ -6090,11 +6376,21 @@
       let activePointerId = null;
       let startX = 0;
       let startY = 0;
+      let startTime = 0;
       let lastDx = 0;
-      let mode = null; // null | "h" | "v"
+      let mode = null;
+
+      function clearSlideInline() {
+        slides.forEach((s) => {
+          s.style.transform = "";
+          s.style.opacity = "";
+          s.style.transition = "";
+        });
+      }
 
       function applyIndex(idx, animate = true) {
         activeIdx = Math.max(0, Math.min(slides.length - 1, idx));
+        clearSlideInline();
         track.classList.toggle("is-dragging", !animate);
         track.style.transform = `translate3d(${-activeIdx * 50}%, 0, 0)`;
         slides.forEach((s, i) => {
@@ -6113,6 +6409,7 @@
         activePointerId = e.pointerId;
         startX = e.clientX;
         startY = e.clientY;
+        startTime = performance.now();
         lastDx = 0;
         mode = null;
       });
@@ -6122,9 +6419,10 @@
         const dx = e.clientX - startX;
         const dy = e.clientY - startY;
         if (!mode) {
-          if (Math.abs(dx) > 7 && Math.abs(dx) > Math.abs(dy)) {
+          if (Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(dy)) {
             mode = "h";
             track.classList.add("is-dragging");
+            slides.forEach((s) => { s.style.transition = "none"; });
             try { box.setPointerCapture(e.pointerId); } catch {}
           } else if (Math.abs(dy) > 9 && Math.abs(dy) > Math.abs(dx)) {
             mode = "v";
@@ -6136,14 +6434,26 @@
         if (mode === "h") {
           lastDx = dx;
           const w = Math.max(120, box.clientWidth);
-          // Soft rubber-band resistance past outer edges
           let effDx = dx;
           if ((activeIdx === 0 && dx > 0) || (activeIdx === slides.length - 1 && dx < 0)) {
-            effDx = dx * 0.25;
+            effDx = dx * 0.22;
           }
-          const pctShift = (effDx / w) * 50; // 50% of track == 1 full slide width
+          const pctShift = (effDx / w) * 50;
           const basePct = -activeIdx * 50;
           track.style.transform = `translate3d(${basePct + pctShift}%, 0, 0)`;
+
+          // Live scale & opacity parallax while dragging!
+          const prog = Math.min(1, Math.abs(effDx) / w);
+          const curSlide = slides[activeIdx];
+          const targetIdx = effDx < 0 ? Math.min(slides.length - 1, activeIdx + 1) : Math.max(0, activeIdx - 1);
+          if (curSlide) {
+            curSlide.style.transform = `scale(${(1 - prog * 0.05).toFixed(4)})`;
+            curSlide.style.opacity = `${(1 - prog * 0.42).toFixed(3)}`;
+          }
+          if (targetIdx !== activeIdx && slides[targetIdx]) {
+            slides[targetIdx].style.transform = `scale(${(0.95 + prog * 0.05).toFixed(4)})`;
+            slides[targetIdx].style.opacity = `${(0.55 + prog * 0.45).toFixed(3)}`;
+          }
         }
       });
 
@@ -6151,11 +6461,13 @@
         if (!pointerActive || (e && e.pointerId !== activePointerId)) return;
         pointerActive = false;
         const w = Math.max(120, box.clientWidth);
+        const dt = Math.max(16, performance.now() - startTime);
+        const vel = lastDx / dt; // px per ms
         if (mode === "h") {
-          const threshold = Math.min(40, w * 0.22);
-          if (lastDx < -threshold && activeIdx < slides.length - 1) {
+          const threshold = Math.min(38, w * 0.22);
+          if ((lastDx < -threshold || vel < -0.35) && activeIdx < slides.length - 1) {
             applyIndex(activeIdx + 1, true);
-          } else if (lastDx > threshold && activeIdx > 0) {
+          } else if ((lastDx > threshold || vel > 0.35) && activeIdx > 0) {
             applyIndex(activeIdx - 1, true);
           } else {
             applyIndex(activeIdx, true);
@@ -6194,6 +6506,95 @@
     setupStatCarousel("progressDeck", (idx) => {
       state.activeProgressIdx = idx;
     });
+
+    // --- NATIVE SWIPE-DOWN-TO-DISMISS ON BOTTOM SHEETS ---
+    (function initBottomSheetSwipeDismiss() {
+      document.querySelectorAll(".modal-backdrop:not(.drawer-backdrop)").forEach((backdrop) => {
+        const sheet = backdrop.querySelector(".modal-sheet");
+        if (!sheet) return;
+        let active = false, pid = null, sy = 0, sx = 0, lastDy = 0, mode = null;
+
+        sheet.addEventListener("pointerdown", (e) => {
+          if (backdrop.classList.contains("hidden") || backdrop.classList.contains("is-closing")) return;
+          // Only allow pull-to-dismiss from handle/header OR when scrolled at very top
+          const onHandle = !!e.target.closest(".sheet-handle, .modal-header");
+          if (!onHandle && sheet.scrollTop > 2) return;
+          if (e.target.closest("input, select, textarea, button")) return;
+          active = true;
+          pid = e.pointerId;
+          sx = e.clientX;
+          sy = e.clientY;
+          lastDy = 0;
+          mode = null;
+        });
+
+        sheet.addEventListener("pointermove", (e) => {
+          if (!active || e.pointerId !== pid) return;
+          const dx = e.clientX - sx;
+          const dy = e.clientY - sy;
+          if (!mode) {
+            if (dy > 10 && Math.abs(dy) > Math.abs(dx) && sheet.scrollTop <= 2) {
+              mode = "v";
+              sheet.classList.add("is-dragging");
+              sheet.classList.remove("is-snapping");
+              try { sheet.setPointerCapture(e.pointerId); } catch {}
+            } else if (Math.abs(dx) > 10 || dy < -8) {
+              active = false;
+              return;
+            } else {
+              return;
+            }
+          }
+          if (mode === "v") {
+            lastDy = Math.max(0, dy);
+            sheet.style.transform = `translate3d(0, ${lastDy}px, 0)`;
+            const ratio = Math.max(0, 1 - lastDy / 280);
+            backdrop.style.backgroundColor = `rgba(15, 23, 42, ${(0.44 * ratio).toFixed(3)})`;
+          }
+        });
+
+        function finishSheetDrag(e) {
+          if (!active || (e && e.pointerId !== pid)) return;
+          active = false;
+          pid = null;
+          if (mode === "v") {
+            sheet.classList.remove("is-dragging");
+            if (lastDy >= 80) {
+              sheet.classList.add("is-snapping");
+              sheet.style.transform = "translate3d(0, 100%, 0)";
+              sheet.style.opacity = "0";
+              backdrop.style.backgroundColor = "rgba(15, 23, 42, 0)";
+              setTimeout(() => {
+                sheet.classList.remove("is-snapping");
+                sheet.style.transform = "";
+                sheet.style.opacity = "";
+                backdrop.style.backgroundColor = "";
+                closeModal(backdrop.id, false, false, true);
+              }, 260);
+            } else {
+              sheet.classList.add("is-snapping");
+              sheet.style.transform = "translate3d(0, 0, 0)";
+              backdrop.style.backgroundColor = "";
+              setTimeout(() => {
+                sheet.classList.remove("is-snapping");
+                sheet.style.transform = "";
+              }, 290);
+            }
+          }
+          mode = null;
+          lastDy = 0;
+        }
+
+        sheet.addEventListener("pointerup", finishSheetDrag);
+        sheet.addEventListener("pointercancel", () => {
+          active = false; pid = null; mode = null; lastDy = 0;
+          sheet.classList.remove("is-dragging", "is-snapping");
+          sheet.style.transform = "";
+          sheet.style.opacity = "";
+          backdrop.style.backgroundColor = "";
+        });
+      });
+    })();
 
     // --- SCROLL-MORPHING FLOATING BUTTON (+ New Work <-> compact +) ---
     let fabScrollRaf = null;
