@@ -280,112 +280,6 @@
       pointer-events: none;
     }
 
-    /* Slide-Out Work Filter Drawer (from left) */
-    @keyframes drawerInLeft {
-      from { transform: translateX(-100%); }
-      to { transform: translateX(0); }
-    }
-    .drawer-backdrop {
-      align-items: stretch;
-      justify-content: flex-start;
-      padding: 0;
-    }
-    .drawer-panel {
-      width: min(82vw, 315px);
-      height: 100%;
-      max-height: 100dvh;
-      background: var(--surface);
-      padding: calc(16px + var(--safe-top)) 16px calc(22px + var(--safe-bottom));
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      overscroll-behavior-y: contain;
-      box-shadow: 6px 0 30px rgba(0, 0, 0, 0.18);
-      animation: drawerInLeft 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-      display: flex;
-      flex-direction: column;
-    }
-    .drawer-sec-label {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin: 14px 0 8px;
-    }
-    .drawer-filter-list {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .drawer-item {
-      width: 100%;
-      border: none;
-      background: transparent;
-      color: var(--text);
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 600;
-      padding: 10px 12px;
-      border-radius: 11px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      cursor: pointer;
-      text-align: left;
-      transition: background 0.14s ease, color 0.14s ease, transform 0.08s ease;
-    }
-    .drawer-item:active { transform: scale(0.98); }
-    .drawer-item.active {
-      background: var(--primary);
-      color: #ffffff;
-      font-weight: 700;
-    }
-    .drawer-count {
-      font-size: 12px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--surface-2);
-      color: var(--text-muted);
-      min-width: 26px;
-      text-align: center;
-    }
-    .drawer-count.has-alert {
-      background: var(--red-bg);
-      color: var(--red);
-    }
-    .drawer-count.has-ready {
-      background: #f0fdfa;
-      color: #0f766e;
-    }
-    .drawer-item.active .drawer-count {
-      background: rgba(255, 255, 255, 0.22);
-      color: #ffffff;
-    }
-    .drawer-grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-    }
-    .drawer-pill-btn {
-      border: 1.5px solid var(--border);
-      background: var(--surface);
-      color: var(--text-muted);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 8px 10px;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: background 0.14s, color 0.14s, border-color 0.14s;
-    }
-    .drawer-pill-btn:active { transform: scale(0.96); }
-    .drawer-pill-btn.active {
-      background: var(--primary);
-      color: #ffffff;
-      border-color: var(--primary);
-    }
     .sync-pill {
       display: inline-flex;
       align-items: center;
@@ -1447,6 +1341,86 @@
     @media (min-width: 600px) {
       .modal-backdrop { align-items: center; padding: 16px; }
     }
+    /* Slide-Out Left Drawer — MUST come after .modal-backdrop media query */
+    @keyframes drawerInLeft {
+      from { transform: translateX(-100%); }
+      to { transform: translateX(0); }
+    }
+    .modal-backdrop.drawer-backdrop {
+      align-items: stretch !important;
+      justify-content: flex-start !important;
+      padding: 0 !important;
+    }
+    .drawer-panel {
+      width: min(78vw, 290px);
+      height: 100%;
+      max-height: 100dvh;
+      background: var(--surface);
+      padding: calc(16px + var(--safe-top)) 16px calc(22px + var(--safe-bottom));
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
+      border-radius: 0 20px 20px 0;
+      box-shadow: 6px 0 30px rgba(0, 0, 0, 0.18);
+      animation: drawerInLeft 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+    }
+    .drawer-sec-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 14px 0 8px;
+    }
+    .drawer-filter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .drawer-item {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 12px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.14s ease, color 0.14s ease, transform 0.08s ease;
+    }
+    .drawer-item:active { transform: scale(0.98); }
+    .drawer-item.active {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+    }
+    .drawer-count {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text-muted);
+      min-width: 26px;
+      text-align: center;
+    }
+    .drawer-count.has-ready {
+      background: #f0fdfa;
+      color: #0f766e;
+    }
+    .drawer-item.active .drawer-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
     @keyframes sheetUp {
       from { transform: translateY(24px); opacity: 0; }
       to { transform: translateY(0); opacity: 1; }
@@ -1721,13 +1695,12 @@
       <!-- TAB 1: SHOPS -->
       <section id="viewShops">
         <div class="summary-grid">
-          <div id="statDeck" class="stat-stack" role="button" tabindex="0" aria-label="Switch between Total Pending, Total Earning, and Today Collection">
+          <div id="statDeck" class="stat-stack" role="button" tabindex="0" aria-label="Switch between Total Pending and Total Earning">
             <div id="statCardPending" class="stat-card stack-card is-front">
               <div class="stat-card-top">
                 <div class="stat-label">Total Pending</div>
                 <div class="stat-dots" aria-hidden="true">
                   <span class="stat-dot active"></span>
-                  <span class="stat-dot"></span>
                   <span class="stat-dot"></span>
                 </div>
               </div>
@@ -1740,33 +1713,19 @@
                 <div class="stat-dots" aria-hidden="true">
                   <span class="stat-dot"></span>
                   <span class="stat-dot active"></span>
-                  <span class="stat-dot"></span>
                 </div>
               </div>
               <div id="statEarned" class="stat-val text-green">₹0</div>
               <div id="statBilledSub" class="stat-sub">₹0 billed</div>
             </div>
-            <div id="statCardToday" class="stat-card stack-card is-back" aria-hidden="true">
-              <div class="stat-card-top">
-                <div class="stat-label">Today's Cash/UPI</div>
-                <div class="stat-dots" aria-hidden="true">
-                  <span class="stat-dot"></span>
-                  <span class="stat-dot"></span>
-                  <span class="stat-dot active"></span>
-                </div>
-              </div>
-              <div id="statTodayColl" class="stat-val text-green">₹0</div>
-              <div id="statTodaySplit" class="stat-sub">Cash ₹0 · UPI ₹0</div>
-            </div>
           </div>
 
-          <div id="progressDeck" class="stat-stack" role="button" tabindex="0" aria-label="Switch In Progress views">
+          <div id="progressDeck" class="stat-stack" role="button" tabindex="0" aria-label="Switch between In Progress and Active Value">
             <div id="progCardPcs" class="stat-card stack-card is-front">
               <div class="stat-card-top">
                 <div class="stat-label">In Progress</div>
                 <div class="stat-dots" aria-hidden="true">
                   <span class="stat-dot active"></span>
-                  <span class="stat-dot"></span>
                   <span class="stat-dot"></span>
                 </div>
               </div>
@@ -1782,26 +1741,10 @@
                 <div class="stat-dots" aria-hidden="true">
                   <span class="stat-dot"></span>
                   <span class="stat-dot active"></span>
-                  <span class="stat-dot"></span>
                 </div>
               </div>
               <div id="statActiveValue" class="stat-val text-blue">₹0</div>
               <div id="statOrdersCount" class="stat-sub">0 orders · 0 shops</div>
-            </div>
-            <div id="progCardQueue" class="stat-card stack-card is-back" aria-hidden="true">
-              <div class="stat-card-top">
-                <div class="stat-label">Ready &amp; Due</div>
-                <div class="stat-dots" aria-hidden="true">
-                  <span class="stat-dot"></span>
-                  <span class="stat-dot"></span>
-                  <span class="stat-dot active"></span>
-                </div>
-              </div>
-              <div id="statOpenUnpaid" class="stat-val">0 ready</div>
-              <div class="stat-bottom-row">
-                <div id="statStageSummary" class="stat-sub" style="margin-top:0;">0 working</div>
-                <button type="button" id="jumpWorkQueueBtn" class="stat-jump-link">Work &rarr;</button>
-              </div>
             </div>
           </div>
         </div>
@@ -1871,27 +1814,6 @@
         </div>
 
         <div class="card">
-          <h3 style="margin:0 0 6px;">Display &amp; Slips</h3>
-          <div class="pref-row">
-            <div>
-              <div style="font-size:14px; font-weight:600;">Show Seconds on Cards</div>
-              <div style="font-size:12px; color:var(--text-muted);">Display exact HH:MM:SS on order cards</div>
-            </div>
-            <label class="toggle-switch">
-              <input type="checkbox" id="showSecondsToggle" checked />
-              <span class="toggle-slider"></span>
-            </label>
-          </div>
-          <div class="pref-row" style="border-top:1px solid var(--border); margin-top:6px; padding-top:10px;">
-            <div>
-              <div style="font-size:14px; font-weight:600;">Next Auto Slip Number</div>
-              <div style="font-size:12px; color:var(--text-muted);">Assigned automatically to new work</div>
-            </div>
-            <span id="nextSlipPreview" class="slip-tag" style="font-size:13px; padding:4px 9px;">#101</span>
-          </div>
-        </div>
-
-        <div class="card">
           <h3 style="margin:0 0 6px;">Backup &amp; Export</h3>
           <p style="margin:0 0 12px; font-size:13px; color:var(--text-muted);">
             Download a copy of all your shops, work entries, and payment records anytime.
@@ -1910,7 +1832,7 @@
           <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
             <button id="logoutBtn" class="btn btn-red btn-sm">Sign Out</button>
             <div style="display:flex; align-items:center; gap:8px;">
-              <span class="ver-pill">v12</span>
+              <span class="ver-pill">v13</span>
               <div id="syncPill" class="sync-pill">
                 <span class="sync-dot"></span>
                 <span id="syncText">Synced</span>
@@ -2028,7 +1950,7 @@
           </div>
         </div>
 
-        <div class="line-grid" style="margin-bottom:12px;">
+        <div id="editStageRow" class="line-grid hidden" style="margin-bottom:12px;">
           <div class="field" style="margin-bottom:0;">
             <label for="orderStageSelect">Work Stage</label>
             <select id="orderStageSelect">
@@ -2046,12 +1968,10 @@
         </div>
 
         <div class="field">
-          <label>Quick Tags</label>
+          <label>Tags (Optional)</label>
           <div class="tag-chips-row" id="orderTagChips">
             <button type="button" class="tag-chip" data-tag="Urgent">Urgent</button>
             <button type="button" class="tag-chip" data-tag="Fitting">Fitting</button>
-            <button type="button" class="tag-chip" data-tag="Trial">Trial</button>
-            <button type="button" class="tag-chip" data-tag="Side Chak">Side Chak</button>
             <button type="button" class="tag-chip" data-tag="Pasting">Pasting</button>
           </div>
         </div>
@@ -2191,23 +2111,19 @@
     </div>
   </div>
 
-  <!-- DRAWER: WORK FILTERS & VIEW OPTIONS (opened via ☰ in top header) -->
+  <!-- DRAWER: WORK FILTERS (pinned cleanly to left edge) -->
   <div id="workDrawerModal" class="modal-backdrop drawer-backdrop hidden" role="dialog" aria-modal="true" aria-label="Work Queue Menu">
     <div class="drawer-panel">
-      <div class="modal-header" style="margin-bottom:4px;">
+      <div class="modal-header" style="margin-bottom:6px;">
         <h3>Work Queue</h3>
         <button class="icon-btn" data-close="workDrawerModal" aria-label="Close menu">&times;</button>
       </div>
 
-      <div class="drawer-sec-label">Filter Work</div>
+      <div class="drawer-sec-label">Show</div>
       <div class="drawer-filter-list">
         <button type="button" class="drawer-item active" data-order-filter="in_progress">
           <span>In Progress</span>
           <span class="drawer-count" id="cntOrdInProg">0</span>
-        </button>
-        <button type="button" class="drawer-item" data-order-filter="due">
-          <span>Due / Late</span>
-          <span class="drawer-count" id="cntOrdDue">0</span>
         </button>
         <button type="button" class="drawer-item" data-order-filter="ready">
           <span>Ready</span>
@@ -2216,10 +2132,6 @@
         <button type="button" class="drawer-item" data-order-filter="delivered">
           <span>Delivered</span>
           <span class="drawer-count" id="cntOrdDel">0</span>
-        </button>
-        <button type="button" class="drawer-item" data-order-filter="unpaid">
-          <span>Unpaid / Partial</span>
-          <span class="drawer-count" id="cntOrdUnpaid">0</span>
         </button>
         <button type="button" class="drawer-item" data-order-filter="all">
           <span>All Work</span>
@@ -2232,26 +2144,6 @@
         <button type="button" class="group-seg-btn active" data-work-group="date">Date</button>
         <button type="button" class="group-seg-btn" data-work-group="shop">Shop</button>
         <button type="button" class="group-seg-btn" data-work-group="garment">Garment</button>
-      </div>
-
-      <div class="drawer-sec-label">Sort Order</div>
-      <div class="drawer-grid-2">
-        <button type="button" class="drawer-pill-btn active" data-work-sort="due">Due Soon</button>
-        <button type="button" class="drawer-pill-btn" data-work-sort="newest">Newest</button>
-        <button type="button" class="drawer-pill-btn" data-work-sort="oldest">Oldest</button>
-        <button type="button" class="drawer-pill-btn" data-work-sort="amount">Highest ₹</button>
-      </div>
-
-      <div class="drawer-sec-label">Card Layout</div>
-      <div class="pref-row" style="padding:4px 2px;">
-        <div>
-          <div style="font-size:14px; font-weight:600;">Compact List</div>
-          <div style="font-size:12px; color:var(--text-muted);">Fit more orders per screen</div>
-        </div>
-        <label class="toggle-switch">
-          <input type="checkbox" id="workCompactToggle" />
-          <span class="toggle-slider"></span>
-        </label>
       </div>
     </div>
   </div>
@@ -2911,14 +2803,6 @@
 
     function renderCollectionsSummary() {
       const c = computeCollectionTotals();
-      const tEl = $("statTodayColl");
-      if (tEl) tEl.textContent = fmtINR(c.todayTotal);
-      const sEl = $("statTodaySplit");
-      if (sEl) {
-        sEl.textContent = c.todayTotal > 0
-          ? `Cash ${fmtINR(c.todayCash)} · UPI ${fmtINR(c.todayUpi)}`
-          : `Month ${fmtINR(c.monthTotal)}`;
-      }
       if ($("collTodayTotal")) $("collTodayTotal").textContent = fmtINR(c.todayTotal);
       if ($("collTodaySplit")) $("collTodaySplit").textContent = `Cash ${fmtINR(c.todayCash)} · UPI ${fmtINR(c.todayUpi)}`;
       if ($("collMonthTotal")) $("collMonthTotal").textContent = fmtINR(c.monthTotal);
@@ -2994,30 +2878,6 @@
 
       $("statActiveValue").textContent = fmtINR(grandActiveVal);
       $("statOrdersCount").textContent = `${grandOpenOrders} ${grandOpenOrders === 1 ? "order" : "orders"} · ${grandOpenShops} ${grandOpenShops === 1 ? "shop" : "shops"}`;
-      let overdueOrToday = 0;
-      state.orders.forEach((o) => {
-        if (getOrderStage(o) !== "delivered") {
-          const d = getDueInfo(o);
-          if (d.isOverdue || d.isToday) overdueOrToday++;
-        }
-      });
-      const workingCount = stageCounts.received + stageCounts.cutting + stageCounts.stitching;
-      if (overdueOrToday > 0) {
-        $("statOpenUnpaid").textContent = `${overdueOrToday} due`;
-        $("statOpenUnpaid").className = "stat-val text-red";
-        $("statStageSummary").textContent = `${stageCounts.ready} ready`;
-        $("jumpWorkQueueBtn").innerHTML = "Due &rarr;";
-        $("jumpWorkQueueBtn").dataset.jumpFilter = "due";
-      } else {
-        $("statOpenUnpaid").textContent = `${stageCounts.ready} ready`;
-        $("statOpenUnpaid").className = `stat-val ${stageCounts.ready > 0 ? "text-green" : ""}`;
-        $("statStageSummary").textContent = workingCount > 0 ? `${workingCount} working` : (grandOpenOrders === 0 ? "All clear" : "For pickup");
-        $("jumpWorkQueueBtn").innerHTML = stageCounts.ready > 0 ? "Ready &rarr;" : "Work &rarr;";
-        $("jumpWorkQueueBtn").dataset.jumpFilter = stageCounts.ready > 0 ? "ready" : "in_progress";
-      }
-
-      const slipPrev = $("nextSlipPreview");
-      if (slipPrev) slipPrev.textContent = fmtSlip(getNextSlipNo());
 
       const q = state.searchQuery.trim().toLowerCase();
       const filtered = enriched.filter(({ shop, m }) => {
@@ -3211,7 +3071,7 @@
       }).join("");
     }
 
-    function renderOrderCard(order, paidAmt, showShopName = false, compact = false) {
+    function renderOrderCard(order, paidAmt, showShopName = false) {
       const st = getOrderPaymentStatus(order, paidAmt);
       const stgKey = getOrderStage(order);
       const stgMeta = getStageMeta(stgKey);
@@ -3220,38 +3080,13 @@
       const stripCls = getOrderStripClass(order, st);
       const intakeMs = getOrderIntakeMs(order);
       const slipHtml = order.slipNo ? `<span class="slip-tag">${fmtSlip(order.slipNo)}</span>` : "";
-      const timeStr = fmtShortDateTime(order.receivedDate, intakeMs, state.showSeconds);
-
-      if (compact) {
-        const title = showShopName
-          ? `${order.slipNo ? fmtSlip(order.slipNo) + " · " : ""}${esc(order.shopName)}${order.shopLocation ? ` (${esc(order.shopLocation)})` : ""}`
-          : `${order.slipNo ? fmtSlip(order.slipNo) + " · " : ""}${esc(summarizeOrderItems(order))}`;
-        const itemsLine = showShopName ? esc(summarizeOrderItems(order)) : (isDel ? `Delivered ${fmtShortDate(order.deliveredDate)}` : stgMeta.label);
-        const duePill = due.hasDue ? `<span class="badge ${due.cls}" style="padding:1px 6px; font-size:10px;">${due.label}</span>` : "";
-        return `
-          <div class="card order-card order-compact ${stripCls}" data-open-order="${order.id}">
-            <div class="order-compact-left">
-              <div class="order-compact-title">${title}</div>
-              <div class="order-compact-sub">${itemsLine}</div>
-              <div class="order-compact-time">
-                <span class="time-mono" style="font-size:11.5px;">${timeStr}</span>
-                ${duePill}
-              </div>
-            </div>
-            <div class="order-compact-right">
-              <strong style="font-size:15px;">${fmtINR(order.totalAmount)}</strong>
-              <span class="badge ${isDel ? st.cls : stgMeta.badgeCls}">${isDel ? (st.key === "partial" ? "Partial" : st.label) : stgMeta.label}</span>
-            </div>
-          </div>
-        `;
-      }
+      const timeStr = fmtShortDateTime(order.receivedDate, intakeMs, true);
 
       const statusBadge = isDel
         ? `<span class="badge badge-green">Delivered ${fmtShortDate(order.deliveredDate)}</span>`
         : `<span class="badge ${stgMeta.badgeCls}">${stgMeta.label}</span>`;
-      const dueBadge = due.hasDue ? `<span class="badge ${due.cls}">${due.label}</span>` : "";
+      const dueInline = due.hasDue ? `<span class="badge ${due.cls}" style="padding:1px 6px; font-size:10.5px;">${due.label}</span>` : "";
       const tagsHtml = renderTagBadges(order);
-      const ageHtml = (!isDel && intakeMs) ? `<span class="age-pill">${fmtElapsed(intakeMs)}</span>` : "";
 
       const itemsHtml = (order.items || []).map((it) => {
         const extras = [];
@@ -3282,10 +3117,10 @@
             ? `<button class="btn btn-primary btn-sm" data-deliver-order="${order.id}">Mark Delivered</button>`
             : `<button class="btn btn-primary btn-sm" data-next-stage="${nextStageKey}" data-stage-order="${order.id}">${stgMeta.nextAction} &rarr;</button>`)
         : "";
-      const waReadyBtn = stgKey === "ready"
-        ? `<button class="btn btn-wa btn-sm" data-wa-order="${order.id}">WhatsApp Ready</button>`
+      const payBtn = st.remaining > 0
+        ? `<button class="btn btn-green btn-sm" data-pay-order="${order.id}" data-pay-shop="${order.shopId}" data-pay-rem="${st.remaining}">Receive ${fmtINR(st.remaining)}</button>`
         : "";
-      const hasPrimaryActions = !!nextStageBtn || !!waReadyBtn || st.remaining > 0;
+      const hasActions = !!(nextStageBtn || payBtn);
 
       return `
         <div class="card order-card ${stripCls}" data-open-order="${order.id}">
@@ -3297,29 +3132,27 @@
               </div>
               <div class="order-dates" style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
                 <span class="time-mono">${timeStr}</span>
-                ${ageHtml}
+                ${dueInline}
               </div>
               ${tagsHtml ? `<div style="display:flex; gap:5px; flex-wrap:wrap; margin-top:5px;">${tagsHtml}</div>` : ""}
             </div>
             <div style="display:flex; flex-direction:column; align-items:flex-end; gap:4px; flex-shrink:0;">
               ${statusBadge}
-              ${dueBadge}
               <span class="badge ${st.cls}">${st.label}</span>
             </div>
           </div>
-          <div class="item-list" style="${hideRedundantBill && !order.notes ? "border-bottom:none; padding-bottom:2px; margin-bottom:2px;" : ""}">${itemsHtml}</div>
+          <div class="item-list" style="${hideRedundantBill && !order.notes && !hasActions ? "border-bottom:none; padding-bottom:2px; margin-bottom:0;" : (hideRedundantBill && !order.notes ? "border-bottom:none; padding-bottom:2px; margin-bottom:2px;" : "")}">${itemsHtml}</div>
           ${order.notes ? `<div style="font-size:13px; color:var(--text-muted); margin-bottom:6px;">Note: ${esc(order.notes)}</div>` : ""}
           ${!hideRedundantBill ? `
           <div class="order-foot">
             <span style="font-size:13px; color:var(--text-muted);">Order Bill</span>
             <strong style="font-size:17px;">${fmtINR(order.totalAmount)}</strong>
           </div>` : ""}
+          ${hasActions ? `
           <div class="order-actions">
             ${nextStageBtn}
-            ${waReadyBtn}
-            ${st.remaining > 0 ? `<button class="btn btn-green btn-sm" data-pay-order="${order.id}" data-pay-shop="${order.shopId}" data-pay-rem="${st.remaining}">Receive ${fmtINR(st.remaining)}</button>` : ""}
-            <button class="btn btn-soft btn-sm" data-open-order-btn="${order.id}" style="${hasPrimaryActions ? "margin-left:auto;" : ""}">Details</button>
-          </div>
+            ${payBtn}
+          </div>` : ""}
         </div>
       `;
     }
@@ -3387,31 +3220,29 @@
         </div>
         ${tagsHtml ? `<div style="display:flex; gap:5px; flex-wrap:wrap; margin-bottom:10px;">${tagsHtml}</div>` : ""}
 
-        <div style="font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.03em; margin-bottom:6px;">Tap to Change Stage</div>
+        <div style="font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.03em; margin-bottom:6px;">Stage</div>
         <div class="stage-pills">${stageButtonsHtml}</div>
 
         <div class="line-box" style="margin-bottom:12px;">
           <div class="detail-kv"><span>Received</span><strong class="time-mono" style="color:var(--text);">${fmtDateTime(order.receivedDate, intakeMs, true)}</strong></div>
-          ${order.dueDate ? `<div class="detail-kv"><span>Promised Due</span><strong class="${due.isOverdue || due.isToday ? "text-red" : ""}">${fmtDate(order.dueDate)}${due.hasDue ? ` (${due.label})` : ""}</strong></div>` : ""}
+          ${order.dueDate ? `<div class="detail-kv"><span>Due Date</span><strong class="${due.isOverdue || due.isToday ? "text-red" : ""}">${fmtDate(order.dueDate)}${due.hasDue ? ` (${due.label})` : ""}</strong></div>` : ""}
           ${isDel ? `<div class="detail-kv"><span>Delivered</span><strong class="time-mono" style="color:var(--text);">${fmtDateTime(order.deliveredDate, order.deliveredAtMs, true)}</strong></div>` : ""}
           <div class="detail-kv"><span>Order Bill</span><strong>${fmtINR(order.totalAmount)}</strong></div>
-          <div class="detail-kv"><span>Allocated Paid</span><strong class="text-green">${fmtINR(paidAmt)}</strong></div>
+          <div class="detail-kv"><span>Paid</span><strong class="text-green">${fmtINR(paidAmt)}</strong></div>
           ${st.remaining > 0 ? `<div class="detail-kv"><span>Remaining</span><strong class="text-red">${fmtINR(st.remaining)}</strong></div>` : ""}
         </div>
 
         <div class="item-list" style="margin-bottom:12px;">${itemsHtml}</div>
         ${order.notes ? `<div class="line-box" style="font-size:13px; margin-bottom:12px;"><strong>Note:</strong> ${esc(order.notes)}</div>` : ""}
 
-        <div style="font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.03em; margin-bottom:4px;">Timeline (Exact Seconds)</div>
+        <div style="font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.03em; margin-bottom:4px;">Timeline</div>
         <div class="timeline-box">${timelineHtml}</div>
 
         <div class="detail-actions-grid">
-          ${!isDel ? `<button type="button" class="btn btn-primary btn-sm btn-full" id="odDeliverBtn">Mark Delivered</button>` : ""}
           ${st.remaining > 0 ? `<button type="button" class="btn btn-green btn-sm btn-full" id="odPayBtn">Receive ${fmtINR(st.remaining)}</button>` : ""}
           <button type="button" class="btn btn-wa btn-sm btn-full" id="odWaSlipBtn">${stgKey === "ready" ? "WhatsApp Ready" : "WhatsApp Slip"}</button>
-          <button type="button" class="btn btn-outline btn-sm btn-full" id="odEditBtn">Edit Entry</button>
-          <button type="button" class="btn btn-soft btn-sm btn-full" id="odOpenShopBtn">Open Shop</button>
-          <button type="button" class="btn btn-red btn-sm btn-full" id="odDeleteBtn">Delete Entry</button>
+          <button type="button" class="btn btn-outline btn-sm btn-full" id="odEditBtn">Edit</button>
+          <button type="button" class="btn btn-red btn-sm btn-full" id="odDeleteBtn">Delete</button>
         </div>
       `;
 
@@ -3423,20 +3254,10 @@
         });
       });
 
-      const delBtn = $("odDeliverBtn");
-      if (delBtn) delBtn.addEventListener("click", () => swapFromDetailModal(() => openDeliverModal(order.id, true)));
       const payBtn = $("odPayBtn");
       if (payBtn) payBtn.addEventListener("click", () => swapFromDetailModal(() => openPaymentModal(order.shopId, order.id, st.remaining, true)));
       $("odWaSlipBtn").addEventListener("click", () => shareOrderWhatsApp(order.id));
       $("odEditBtn").addEventListener("click", () => swapFromDetailModal(() => openOrderModal(null, order.id, true)));
-      $("odOpenShopBtn").addEventListener("click", () => {
-        if (state.currentView === "detail" && state.activeShopId === order.shopId) {
-          closeModal("orderDetailModal", false);
-        } else {
-          closeModal("orderDetailModal", false, true);
-          switchView("detail", order.shopId);
-        }
-      });
       $("odDeleteBtn").addEventListener("click", async () => {
         closeModal("orderDetailModal", false);
         await deleteOrder(order.id);
@@ -3510,48 +3331,34 @@
         Object.assign(paidMap, m.orderPaidMap);
       });
 
-      let cInProg = 0, cDue = 0, cReady = 0, cDel = 0, cUnpaid = 0;
+      let cInProg = 0, cReady = 0, cDel = 0;
       state.orders.forEach((o) => {
         const stg = getOrderStage(o);
         if (stg !== "delivered") cInProg++;
         else cDel++;
         if (stg === "ready") cReady++;
-        if (isOrderUrgentOrDue(o)) cDue++;
-        const st = getOrderPaymentStatus(o, paidMap[o.id] || 0);
-        if (st.key !== "paid") cUnpaid++;
       });
       $("cntOrdInProg").textContent = String(cInProg);
-      $("cntOrdDue").textContent = String(cDue);
-      $("cntOrdDue").classList.toggle("has-alert", cDue > 0);
       $("cntOrdReady").textContent = String(cReady);
       $("cntOrdReady").classList.toggle("has-ready", cReady > 0);
       $("cntOrdDel").textContent = String(cDel);
-      $("cntOrdUnpaid").textContent = String(cUnpaid);
       $("cntOrdAll").textContent = String(state.orders.length);
 
       const filterLabels = {
-        in_progress: `In Progress (${cInProg})`,
-        due: `Due / Late (${cDue})`,
-        ready: `Ready (${cReady})`,
-        delivered: `Delivered (${cDel})`,
-        unpaid: `Unpaid (${cUnpaid})`,
-        all: `All Work (${state.orders.length})`
+        in_progress: "In Progress",
+        ready: "Ready",
+        delivered: "Delivered",
+        all: "All Work"
       };
-      const groupLabels = { date: "By Date", shop: "By Shop", garment: "By Garment" };
-      const sortLabels = { due: "Due Soon", newest: "Newest", oldest: "Oldest", amount: "Highest ₹" };
-      $("topbarSub").textContent = `${filterLabels[state.orderFilter] || "In Progress"} · ${groupLabels[state.workGroupBy] || "By Date"} · ${sortLabels[state.workSort] || "Due Soon"}`;
+      const groupSuffix = state.workGroupBy === "shop" ? " · By Shop" : (state.workGroupBy === "garment" ? " · By Garment" : "");
+      $("topbarSub").textContent = `${filterLabels[state.orderFilter] || "In Progress"}${groupSuffix}`;
 
       const wq = state.workSearchQuery.trim().toLowerCase();
       const filtered = state.orders.filter((o) => {
         const stg = getOrderStage(o);
         if (state.orderFilter === "in_progress" && stg === "delivered") return false;
-        if (state.orderFilter === "due" && !isOrderUrgentOrDue(o)) return false;
         if (state.orderFilter === "ready" && stg !== "ready") return false;
         if (state.orderFilter === "delivered" && stg !== "delivered") return false;
-        if (state.orderFilter === "unpaid") {
-          const st = getOrderPaymentStatus(o, paidMap[o.id] || 0);
-          if (st.key === "paid") return false;
-        }
         if (wq) {
           const itemsHay = (o.items || []).map((it) => `${it.type || ""} ${it.customNote || ""}`).join(" ");
           const slipHay = o.slipNo ? `#${o.slipNo} ${o.slipNo}` : "";
@@ -3562,29 +3369,19 @@
         return true;
       });
 
+      // Smart automatic sorting: overdue/due/urgent float to top on active work; newest first otherwise
       filtered.sort((a, b) => {
         const ams = getOrderIntakeMs(a);
         const bms = getOrderIntakeMs(b);
-        if (state.workSort === "due") {
+        if (state.orderFilter === "in_progress" || state.orderFilter === "ready") {
           const aUrg = getOrderTags(a).includes("Urgent") ? 0 : 1;
           const bUrg = getOrderTags(b).includes("Urgent") ? 0 : 1;
           const da = getDueInfo(a);
           const db2 = getDueInfo(b);
-          // Overdue & Due Today first, then Urgent, then upcoming due date, then newest
           const aScore = da.hasDue ? da.diffDays : (aUrg === 0 ? 0.5 : 9999);
           const bScore = db2.hasDue ? db2.diffDays : (bUrg === 0 ? 0.5 : 9999);
           if (aScore !== bScore) return aScore - bScore;
           if (aUrg !== bUrg) return aUrg - bUrg;
-          return bms - ams;
-        }
-        if (state.workSort === "oldest") {
-          const da = a.receivedDate || "";
-          const db2 = b.receivedDate || "";
-          if (da !== db2) return da.localeCompare(db2);
-          return ams - bms;
-        }
-        if (state.workSort === "amount") {
-          return (Number(b.totalAmount) || 0) - (Number(a.totalAmount) || 0);
         }
         const da = b.receivedDate || "";
         const db2 = a.receivedDate || "";
@@ -3594,7 +3391,7 @@
 
       const list = $("allOrdersList");
       if (filtered.length === 0) {
-        list.innerHTML = `<div class="empty-box"><p style="margin:0;">${wq ? "No matching work entries." : "No work entries in this tab."}</p></div>`;
+        list.innerHTML = `<div class="empty-box"><p style="margin:0;">${wq ? "No matching work entries." : "No work entries here."}</p></div>`;
         return;
       }
 
@@ -3625,7 +3422,7 @@
             if (Number(item.customFee) > 0) tags.push(`Custom +${fmtINR(item.customFee)}`);
             else if ((item.customNote || "").trim()) tags.push(item.customNote.trim());
             const tagStr = tags.length ? esc(tags.join(" · ")) : "";
-            const timeStr = fmtShortDateTime(order.receivedDate, getOrderIntakeMs(order), state.showSeconds);
+            const timeStr = fmtShortDateTime(order.receivedDate, getOrderIntakeMs(order), true);
             return `
               <div class="card order-card batch-row ${stripCls}" data-open-order="${order.id}">
                 <div class="order-compact-left">
@@ -3679,14 +3476,14 @@
 
       const groups = Object.values(groupsMap);
       if (state.workGroupBy === "date") {
-        groups.sort((a, b) => state.workSort === "oldest" ? b.rank - a.rank : a.rank - b.rank);
+        groups.sort((a, b) => a.rank - b.rank);
       } else {
         groups.sort((a, b) => b.total - a.total);
       }
 
       list.innerHTML = groups.map((g) => {
         const isCol = !!state.collapsedGroups[g.key];
-        const cardsHtml = g.orders.map((o) => renderOrderCard(o, paidMap[o.id] || 0, state.workGroupBy !== "shop", state.workCompact)).join("");
+        const cardsHtml = g.orders.map((o) => renderOrderCard(o, paidMap[o.id] || 0, state.workGroupBy !== "shop")).join("");
         return `
           <div class="work-group ${isCol ? "collapsed" : ""}">
             <button type="button" class="work-group-head" data-toggle-group="${esc(g.key)}">
@@ -3919,6 +3716,7 @@
       $("orderDueDate").value = editOrder ? (editOrder.dueDate || "") : "";
       $("orderDelDate").value = editOrder ? (editOrder.deliveredDate || "") : "";
       $("orderNote").value = editOrder ? (editOrder.notes || "") : "";
+      $("editStageRow").classList.toggle("hidden", !editOrder);
       $("orderStageSelect").value = editOrder ? getOrderStage(editOrder) : "received";
       syncDeliveredDateVisibility();
       setSelectedOrderTags(editOrder ? getOrderTags(editOrder) : []);
@@ -4982,7 +4780,7 @@
       if (!isSelectableTarget(e.target)) e.preventDefault();
     });
 
-    // --- WORK DRAWER (☰ MENU: FILTER, GROUP BY, SORT, COMPACT) ---
+    // --- WORK DRAWER (☰ MENU: FILTER & GROUP BY) ---
     $("workMenuBtn").addEventListener("click", () => openModal("workDrawerModal"));
     $("topbarSub").addEventListener("click", () => {
       if (state.currentView === "orders") openModal("workDrawerModal");
@@ -4993,42 +4791,8 @@
         state.workGroupBy = btn.dataset.workGroup;
         document.querySelectorAll("[data-work-group]").forEach((x) => x.classList.toggle("active", x === btn));
         renderAllOrdersView();
+        closeModal("workDrawerModal", false);
       });
-    });
-
-    document.querySelectorAll("[data-work-sort]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.workSort = btn.dataset.workSort;
-        document.querySelectorAll("[data-work-sort]").forEach((x) => x.classList.toggle("active", x === btn));
-        renderAllOrdersView();
-      });
-    });
-
-    $("workCompactToggle").checked = state.workCompact;
-    $("workCompactToggle").addEventListener("change", (e) => {
-      state.workCompact = !!e.target.checked;
-      renderAllOrdersView();
-    });
-
-    // Quick jump button on In Progress Card 3 -> Work -> In Progress
-    $("jumpWorkQueueBtn").addEventListener("pointerdown", (e) => e.stopPropagation());
-    $("jumpWorkQueueBtn").addEventListener("click", (e) => {
-      e.stopPropagation();
-      const targetFilter = $("jumpWorkQueueBtn").dataset.jumpFilter || "in_progress";
-      state.orderFilter = targetFilter;
-      document.querySelectorAll("[data-order-filter]").forEach((x) => {
-        x.classList.toggle("active", x.dataset.orderFilter === targetFilter);
-      });
-      switchView("orders");
-    });
-
-    // Show Seconds preference toggle
-    $("showSecondsToggle").checked = state.showSeconds;
-    $("showSecondsToggle").addEventListener("change", (e) => {
-      state.showSeconds = !!e.target.checked;
-      safeStorageSet("rb_show_seconds", state.showSeconds ? "1" : "0");
-      render();
-      showToast(state.showSeconds ? "Showing exact seconds on cards" : "Showing HH:MM on cards");
     });
 
     // --- SWIPABLE / TAPPABLE CARD DECKS (Supports 2+ cards cleanly) ---
@@ -5173,18 +4937,10 @@
       applyStaticPositions();
     }
 
-    setupCardDeck("statDeck", ["statCardPending", "statCardEarning", "statCardToday"], (idx) => {
-      state.activeStatCard = idx === 2 ? "today" : (idx === 1 ? "earning" : "pending");
+    setupCardDeck("statDeck", ["statCardPending", "statCardEarning"], (idx) => {
+      state.activeStatCard = idx === 1 ? "earning" : "pending";
     });
-
-    // Keep elapsed age pills ("Just now", "5m ago") fresh every 30s while app is open
-    setInterval(() => {
-      if (state.user && !document.hidden && (state.currentView === "orders" || state.currentView === "detail")) {
-        if (state.currentView === "orders") renderAllOrdersView();
-        else renderShopDetailView();
-      }
-    }, 30000);
-    setupCardDeck("progressDeck", ["progCardPcs", "progCardVal", "progCardQueue"], (idx) => {
+    setupCardDeck("progressDeck", ["progCardPcs", "progCardVal"], (idx) => {
       state.activeProgressIdx = idx;
     });
 
