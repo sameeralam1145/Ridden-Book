@@ -869,7 +869,7 @@
     .exp-pill-btn.active .pill-full {
       opacity: 1;
       transform: scale(1);
-      transition: opacity 0.22s ease 0.09s, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) 0.06s;
+      transition: opacity 0.16s ease 0.04s, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1) 0.02s;
     }
 
     /* Soft Zero-Blank Metric Value Transition & List Cross-Fade */
@@ -1641,6 +1641,8 @@
     .view-pane {
       position: relative;
       z-index: 2;
+      background: var(--bg);
+      min-height: calc(100dvh - 180px);
       will-change: transform, opacity;
     }
     .view-pane.view-exiting {
@@ -1678,9 +1680,9 @@
     .view-enter-fade  { animation: viewEnterFade 0.34s cubic-bezier(0.16, 1, 0.3, 1) both; }
     .view-enter-right { animation: viewEnterFromRight 0.38s cubic-bezier(0.16, 1, 0.3, 1) both; }
     .view-enter-left  { animation: viewEnterFromLeft 0.38s cubic-bezier(0.16, 1, 0.3, 1) both; }
-    .view-exit-left   { animation: viewExitToLeft 0.30s cubic-bezier(0.4, 0, 0.2, 1) both; }
-    .view-exit-right  { animation: viewExitToRight 0.30s cubic-bezier(0.4, 0, 0.2, 1) both; }
-    .view-exit-fade   { animation: viewExitFade 0.28s ease-out both; }
+    .view-exit-left   { animation: viewExitToLeft 0.22s cubic-bezier(0.4, 0, 1, 1) both; }
+    .view-exit-right  { animation: viewExitToRight 0.22s cubic-bezier(0.4, 0, 1, 1) both; }
+    .view-exit-fade   { animation: viewExitFade 0.20s ease-out both; }
 
     /* Bottom Navigation — Silky Critically-Damped Glide (No Jerk/Overshoot Pop) */
     .bottom-nav {
@@ -1834,26 +1836,36 @@
       to   { transform: translate3d(-100%, 0, 0); }
     }
 
+    @keyframes scrimFadeIn {
+      from { background-color: rgba(15, 23, 42, 0); }
+      to   { background-color: rgba(15, 23, 42, 0.44); }
+    }
+    @keyframes scrimFadeOut {
+      from { background-color: rgba(15, 23, 42, 0.44); }
+      to   { background-color: rgba(15, 23, 42, 0); }
+    }
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 50;
       background: rgba(15, 23, 42, 0.44);
-      backdrop-filter: blur(5px);
-      -webkit-backdrop-filter: blur(5px);
+      backdrop-filter: blur(1px);
+      -webkit-backdrop-filter: blur(1px);
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      animation: backdropFadeIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: scrimFadeIn 0.30s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     .modal-backdrop.is-closing {
       pointer-events: none;
-      animation: backdropFadeOut 0.26s ease-in forwards;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      animation: scrimFadeOut 0.26s ease-in forwards;
     }
     @media (min-width: 600px) {
       .modal-backdrop { align-items: center; padding: 16px; }
     }
-    /* Slide-Out Left Drawer — AFTER .modal-backdrop media query */
+    /* Slide-Out Left Drawer — Solid Opaque Panel, Scrim-Only Fade */
     .modal-backdrop.drawer-backdrop {
       align-items: stretch !important;
       justify-content: flex-start !important;
@@ -2151,6 +2163,418 @@
       transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.1s ease;
     }
     .chip:active { transform: scale(0.95); }
+
+    /* Smart 1-Line Contextual Status Banner on Home (Ather-style) */
+    .home-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 13px;
+      border-radius: 14px;
+      border: 1px solid #d1fae5;
+      background: #f0fdfa;
+      margin-bottom: 14px;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.2s ease, border-color 0.2s ease;
+      animation: cardEnter 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .home-banner:active { transform: scale(0.985); }
+    .home-banner.is-alert {
+      background: #fef2f2;
+      border-color: #fecaca;
+    }
+    .home-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .home-banner-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #0d9488;
+      flex-shrink: 0;
+      animation: runDotPulse 1.8s ease-in-out infinite;
+    }
+    .home-banner.is-alert .home-banner-dot { background: var(--red); }
+    .home-banner-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #0f766e;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .home-banner.is-alert .home-banner-title { color: #b91c1c; }
+    .home-banner-sub {
+      font-size: 12px;
+      font-weight: 500;
+      color: #115e59;
+      opacity: 0.85;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .home-banner.is-alert .home-banner-sub { color: #991b1b; }
+    .home-banner-go {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: none;
+      background: #0d9488;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      pointer-events: none;
+    }
+    .home-banner.is-alert .home-banner-go { background: var(--red); }
+
+    /* Ather-Style Matte Dark Charcoal Business Summary Card */
+    .dark-summary-card {
+      background: #111111;
+      color: #ffffff;
+      border: 1px solid #222222;
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
+    }
+    .dark-summary-card h3 {
+      color: #ffffff;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+    }
+    .dark-summary-card .summary-range {
+      color: #a3a3a3;
+      margin-top: 2px;
+    }
+    .dark-summary-card .exp-pill-group {
+      background: #222222;
+    }
+    .dark-summary-card .exp-pill-indicator {
+      background: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+    .dark-summary-card .exp-pill-btn {
+      color: #a3a3a3;
+    }
+    .dark-summary-card .exp-pill-btn.active {
+      color: #000000;
+    }
+    .dark-summary-card .coll-box {
+      background: #1a1a1a;
+      border-color: #272727;
+    }
+    .dark-summary-card .coll-box-label {
+      color: #8a8a8a;
+    }
+    .dark-summary-card .coll-box-val {
+      color: #ffffff;
+    }
+    .dark-summary-card .coll-box-val.is-green {
+      color: #34d399;
+    }
+    .dark-summary-card .coll-box-sub {
+      color: #a3a3a3;
+    }
+    .dark-summary-card .summary-foot {
+      background: #1a1a1a;
+      border-color: #272727;
+      color: #a3a3a3;
+    }
+    .dark-summary-card .summary-foot strong {
+      color: #ffffff;
+    }
+
+    /* Milestone Progress Track inside Dark Summary Card */
+    .milestone-box {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #262626;
+    }
+    .milestone-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .milestone-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #8a8a8a;
+    }
+    .milestone-val {
+      font-size: 12px;
+      font-weight: 700;
+      color: #34d399;
+      font-variant-numeric: tabular-nums;
+    }
+    .milestone-track {
+      position: relative;
+      height: 5px;
+      background: #262626;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+    .milestone-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #10b981, #34d399);
+      border-radius: 999px;
+      transition: width 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .milestone-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+    .milestone-step {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #6b7280;
+      font-variant-numeric: tabular-nums;
+      transition: color 0.25s ease;
+    }
+    .milestone-step-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #3f3f46;
+      flex-shrink: 0;
+      transition: background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .milestone-step.reached {
+      color: #e5e7eb;
+    }
+    .milestone-step.reached .milestone-step-dot {
+      background: #34d399;
+      box-shadow: 0 0 8px rgba(52, 211, 153, 0.55);
+    }
+
+    /* Ather-Style Grouped Settings Cards with Chevrons */
+    .settings-group-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 14px 4px 7px;
+    }
+    .settings-group {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-bottom: 10px;
+    }
+    .settings-row {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.14s ease;
+    }
+    .settings-row:last-child { border-bottom: none; }
+    .settings-row:active { background: #f7f7f7; }
+    .settings-row.is-static { cursor: default; }
+    .settings-row.is-static:active { background: transparent; }
+    .settings-row-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+    .settings-ico {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .settings-ico svg { width: 18px; height: 18px; }
+    .settings-ico.is-red { background: var(--red-bg); color: var(--red); }
+    .settings-ico.is-green { background: var(--green-bg); color: var(--green); }
+    .settings-row-text { min-width: 0; }
+    .settings-row-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .settings-row-title.is-red { color: var(--red); }
+    .settings-row-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .settings-row-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      color: var(--text-muted);
+    }
+    .settings-chev {
+      font-size: 17px;
+      line-height: 1;
+      color: #a3a3a3;
+      font-weight: 600;
+    }
+    .brand-footer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 20px 12px 10px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+    .brand-footer-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    /* Ather 3-Column Work Details Stats & Compact Square Share Row */
+    .od-stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .od-stat-cell {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 9px;
+      text-align: center;
+      min-width: 0;
+    }
+    .od-stat-lbl {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .od-stat-val {
+      font-size: 16px;
+      font-weight: 800;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .od-primary-row {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .od-wa-square {
+      width: 44px;
+      min-width: 44px;
+      padding: 0;
+      border-radius: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .od-wa-square svg { width: 20px; height: 20px; }
+    .od-sub-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-top: 8px;
+    }
+    .od-sub-actions.cols-4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    /* Clean Printable / Screenshot Receipt Card */
+    .receipt-paper {
+      background: #ffffff;
+      border: 1.5px solid #111111;
+      border-radius: 14px;
+      padding: 18px 16px;
+      color: #000000;
+    }
+    .receipt-brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1.5px dashed #d4d4d4;
+      margin-bottom: 12px;
+    }
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 13.5px;
+      padding: 5px 0;
+    }
+    .receipt-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-top: 1.5px solid #111111;
+      margin-top: 10px;
+      padding-top: 10px;
+      font-size: 17px;
+      font-weight: 800;
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #receiptPaper, #receiptPaper * { visibility: visible; }
+      #receiptPaper {
+        position: fixed;
+        inset: 16px;
+        border: 1px solid #000;
+        box-shadow: none;
+      }
+    }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -2336,6 +2760,17 @@
           </div>
         </div>
 
+        <div id="homeActionBanner" class="home-banner hidden" role="button" tabindex="0" aria-label="View ready or due work">
+          <div class="home-banner-left">
+            <span class="home-banner-dot" aria-hidden="true"></span>
+            <div style="min-width:0;">
+              <div id="homeBannerTitle" class="home-banner-title">—</div>
+              <div id="homeBannerSub" class="home-banner-sub">—</div>
+            </div>
+          </div>
+          <span class="home-banner-go" aria-hidden="true">&rarr;</span>
+        </div>
+
         <div class="filter-row">
           <button class="chip active" data-shop-filter="all">All Shops</button>
           <button class="chip" data-shop-filter="dues">Has Pending Dues</button>
@@ -2368,9 +2803,9 @@
         <div id="shopPayList" class="hidden"></div>
       </section>
 
-      <!-- TAB 4: RATES & ACCOUNT -->
+      <!-- TAB 4: RATES & ACCOUNT (Ather-Style Dark Summary + Grouped Chevron Rows) -->
       <section id="viewSettings" class="view-pane hidden">
-        <div class="card">
+        <div class="dark-summary-card">
           <div class="summary-head-row">
             <div>
               <h3 style="margin:0;">Business Summary</h3>
@@ -2383,6 +2818,7 @@
               <button type="button" class="exp-pill-btn" data-sum-period="month" aria-label="Month"><span class="pill-short">M</span><span class="pill-full">Month</span></button>
             </div>
           </div>
+
           <div class="coll-grid">
             <div class="coll-box">
               <div class="coll-box-label">Billed</div>
@@ -2405,55 +2841,147 @@
               <div id="sumTopGarmentSub" class="coll-box-sub">No work yet</div>
             </div>
           </div>
+
           <div id="sumTopShopRow" class="summary-foot hidden">
             <span>Top Shop</span>
             <strong id="sumTopShopText">—</strong>
           </div>
-        </div>
 
-        <div class="card">
-          <h3 style="margin:0 0 4px;">Default Rate Card</h3>
-          <p style="margin:0 0 14px; font-size:13px; color:var(--text-muted);">
-            Auto-fills when creating work. You can always adjust rates on any individual order for market changes.
-          </p>
-          <div class="field">
-            <label for="chakFeeInput">Chak Extra Charge (₹ / pc — Coat &amp; Waistcoat only)</label>
-            <input type="number" id="chakFeeInput" min="0" step="10" />
-          </div>
-          <div id="ratesEditor"></div>
-          <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
-            <button id="addRateRowBtn" class="btn btn-soft btn-sm">+ Add Garment</button>
-            <button id="saveRatesBtn" class="btn btn-primary btn-sm">Save Rate Card</button>
+          <div class="milestone-box">
+            <div class="milestone-top">
+              <span id="milestoneLabel" class="milestone-label">Weekly Billed Goal</span>
+              <span id="milestonePct" class="milestone-val">0%</span>
+            </div>
+            <div class="milestone-track">
+              <div id="milestoneFill" class="milestone-fill"></div>
+            </div>
+            <div id="milestoneSteps" class="milestone-steps"></div>
           </div>
         </div>
 
-        <div class="card">
-          <h3 style="margin:0 0 6px;">Trash Bin &amp; Backup</h3>
-          <p style="margin:0 0 12px; font-size:13px; color:var(--text-muted);">
-            Deleted work, payments, and shops stay in Trash until you restore or permanently delete them.
-          </p>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button id="openTrashRatesBtn" class="btn btn-soft btn-sm">Trash Bin (<span id="trashRatesCount">0</span>)</button>
-            <button id="exportCsvBtn" class="btn btn-outline btn-sm">CSV (Excel)</button>
-            <button id="exportJsonBtn" class="btn btn-outline btn-sm">JSON Backup</button>
-          </div>
+        <div class="settings-group-label">Workshop &amp; Data</div>
+        <div class="settings-group">
+          <button type="button" id="openRateCardBtn" class="settings-row">
+            <div class="settings-row-left">
+              <span class="settings-ico" aria-hidden="true">
+                <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                  <path d="M4 7h16M4 12h16M4 17h10"/>
+                </svg>
+              </span>
+              <div class="settings-row-text">
+                <div class="settings-row-title">Default Rate Card</div>
+                <div id="rateCardSummarySub" class="settings-row-sub">Garment rates &amp; Chak fee</div>
+              </div>
+            </div>
+            <div class="settings-row-right">
+              <span class="settings-chev">&rsaquo;</span>
+            </div>
+          </button>
+
+          <button type="button" id="openTrashRatesBtn" class="settings-row">
+            <div class="settings-row-left">
+              <span class="settings-ico" aria-hidden="true">
+                <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                  <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>
+                </svg>
+              </span>
+              <div class="settings-row-text">
+                <div class="settings-row-title">Trash Bin</div>
+                <div id="trashSummarySub" class="settings-row-sub">Restore or clear deleted records</div>
+              </div>
+            </div>
+            <div class="settings-row-right">
+              <span id="trashRatesCount" class="drawer-count">0</span>
+              <span class="settings-chev">&rsaquo;</span>
+            </div>
+          </button>
         </div>
 
-        <div class="card">
-          <h3 style="margin:0 0 6px;">Private Account</h3>
-          <div style="font-size:14px; margin-bottom:14px;">
-            Signed in as <strong id="accountEmail">—</strong>
-          </div>
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
-            <button id="logoutBtn" class="btn btn-red btn-sm">Sign Out</button>
-            <div style="display:flex; align-items:center; gap:8px;">
-              <span class="ver-pill">v18</span>
+        <div class="settings-group-label">Backup &amp; Export</div>
+        <div class="settings-group">
+          <button type="button" id="exportCsvBtn" class="settings-row">
+            <div class="settings-row-left">
+              <span class="settings-ico is-green" aria-hidden="true">
+                <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>
+                </svg>
+              </span>
+              <div class="settings-row-text">
+                <div class="settings-row-title">Export CSV (Excel)</div>
+                <div class="settings-row-sub">Spreadsheet of all work entries &amp; bills</div>
+              </div>
+            </div>
+            <div class="settings-row-right">
+              <span class="settings-chev">&rsaquo;</span>
+            </div>
+          </button>
+
+          <button type="button" id="exportJsonBtn" class="settings-row">
+            <div class="settings-row-left">
+              <span class="settings-ico" aria-hidden="true">
+                <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+                </svg>
+              </span>
+              <div class="settings-row-text">
+                <div class="settings-row-title">Download JSON Backup</div>
+                <div class="settings-row-sub">Complete backup of shops, work &amp; payments</div>
+              </div>
+            </div>
+            <div class="settings-row-right">
+              <span class="settings-chev">&rsaquo;</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="settings-group-label">Private Account</div>
+        <div class="settings-group">
+          <div class="settings-row is-static">
+            <div class="settings-row-left">
+              <span class="settings-ico" aria-hidden="true">
+                <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                  <circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/>
+                </svg>
+              </span>
+              <div class="settings-row-text">
+                <div id="accountEmail" class="settings-row-title">—</div>
+                <div class="settings-row-sub">Cloud ledger sync active</div>
+              </div>
+            </div>
+            <div class="settings-row-right">
               <div id="syncPill" class="sync-pill">
                 <span class="sync-dot"></span>
                 <span id="syncText">Synced</span>
               </div>
             </div>
           </div>
+
+          <button type="button" id="logoutBtn" class="settings-row">
+            <div class="settings-row-left">
+              <span class="settings-ico is-red" aria-hidden="true">
+                <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>
+                </svg>
+              </span>
+              <div class="settings-row-text">
+                <div class="settings-row-title is-red">Sign Out</div>
+                <div class="settings-row-sub">Lock Ridden Book on this device</div>
+              </div>
+            </div>
+            <div class="settings-row-right">
+              <span class="settings-chev">&rsaquo;</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="brand-footer">
+          <div class="brand-footer-name">
+            <svg width="11" height="15" viewBox="0 0 508 714" fill="currentColor" aria-hidden="true">
+              <path d="M26 0H482Q508 0 508 26V280Q508 296 492 308L439 343Q421 361 439 379L492 414Q508 426 508 442V680Q508 726 468 705L278 582Q254 560 230 582L40 705Q0 726 0 680V26Q0 0 26 0Z" />
+            </svg>
+            <span>Ridden Book</span>
+          </div>
+          <span class="ver-pill">v20</span>
         </div>
       </section>
       </div>
@@ -2812,6 +3340,45 @@
           <button type="button" id="trashDeleteSelBtn" class="btn btn-red btn-sm btn-full" disabled>Delete Selected</button>
         </div>
         <button type="button" id="trashDeleteAllBtn" class="btn btn-primary btn-sm btn-full" style="background:var(--red);">Delete All Permanently</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: DEFAULT RATE CARD SHEET -->
+  <div id="rateCardModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Default Rate Card">
+    <div class="modal-sheet">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <h3>Default Rate Card</h3>
+        <button class="icon-btn" data-close="rateCardModal" aria-label="Close">&times;</button>
+      </div>
+      <p style="margin:0 0 14px; font-size:13px; color:var(--text-muted);">
+        Used as fallback for new orders. Per-shop rate memory automatically remembers each dealer's last rate.
+      </p>
+      <div class="field">
+        <label for="chakFeeInput">Chak Extra Charge (₹ / pc — Coat &amp; Waistcoat only)</label>
+        <input type="number" id="chakFeeInput" min="0" step="10" />
+      </div>
+      <div id="ratesEditor"></div>
+      <div style="display:flex; gap:8px; margin-top:12px;">
+        <button type="button" id="addRateRowBtn" class="btn btn-soft btn-sm" style="flex:1;">+ Add Garment</button>
+        <button type="button" id="saveRatesBtn" class="btn btn-primary btn-sm" style="flex:1;">Save Rates</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CLEAN PRINTABLE / SCREENSHOT RECEIPT -->
+  <div id="receiptModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Work Receipt">
+    <div class="modal-sheet">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-header" style="margin-bottom:12px;">
+        <h3>Work Receipt</h3>
+        <button class="icon-btn" data-close="receiptModal" aria-label="Close">&times;</button>
+      </div>
+      <div id="receiptPaper" class="receipt-paper"></div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:14px;">
+        <button type="button" id="receiptWaBtn" class="btn btn-wa btn-sm btn-full">Share WhatsApp</button>
+        <button type="button" id="receiptPrintBtn" class="btn btn-primary btn-sm btn-full">Print / Save PDF</button>
       </div>
     </div>
   </div>
@@ -3832,6 +4399,25 @@
           shopRow.classList.add("hidden");
         }
       }
+
+      // Ather-style Revenue Milestone Track
+      const milestoneCfg = {
+        today: { label: "Daily Billed Goal",  steps: [1000, 2500, 5000, 10000], tags: ["₹1k", "₹2.5k", "₹5k", "₹10k"] },
+        week:  { label: "Weekly Billed Goal", steps: [2500, 5000, 10000, 25000], tags: ["₹2.5k", "₹5k", "₹10k", "₹25k"] },
+        month: { label: "Monthly Billed Goal",steps: [10000, 25000, 50000, 100000], tags: ["₹10k", "₹25k", "₹50k", "₹1L"] }
+      };
+      const mc = milestoneCfg[state.summaryPeriod] || milestoneCfg.week;
+      const maxTarget = mc.steps[mc.steps.length - 1];
+      const pct = Math.min(100, Math.round((s.billed / maxTarget) * 100));
+      if ($("milestoneLabel")) $("milestoneLabel").textContent = mc.label;
+      if ($("milestonePct")) $("milestonePct").textContent = `${fmtINR(s.billed)} / ${mc.tags[mc.tags.length - 1]} (${pct}%)`;
+      if ($("milestoneFill")) $("milestoneFill").style.width = `${pct}%`;
+      if ($("milestoneSteps")) {
+        $("milestoneSteps").innerHTML = mc.steps.map((amt, i) => {
+          const hit = s.billed >= amt;
+          return `<div class="milestone-step ${hit ? "reached" : ""}"><span class="milestone-step-dot"></span><span>${mc.tags[i]}</span></div>`;
+        }).join("");
+      }
     }
 
     function getAllTrashEntries() {
@@ -3888,6 +4474,11 @@
       const total = state.trashedOrders.length + state.trashedPayments.length + state.trashedShops.length;
       if ($("trashRatesCount")) $("trashRatesCount").textContent = String(total);
       if ($("trashDrawerCount")) $("trashDrawerCount").textContent = String(total);
+      if ($("trashSummarySub")) {
+        $("trashSummarySub").textContent = total === 0
+          ? "Trash bin is empty"
+          : `${total} deleted ${total === 1 ? "item" : "items"} waiting`;
+      }
     }
 
     function renderShopsView() {
@@ -3960,6 +4551,39 @@
 
       animateNumber("statActiveValue", grandActiveVal, fmtINR);
       $("statOrdersCount").textContent = `${grandOpenOrders} ${grandOpenOrders === 1 ? "order" : "orders"} · ${grandOpenShops} ${grandOpenShops === 1 ? "shop" : "shops"}`;
+
+      // Smart 1-Line Contextual Action Banner (Due/Overdue takes priority, else Ready for Pickup; hidden when all clear)
+      const bannerEl = $("homeActionBanner");
+      if (bannerEl) {
+        const dueOrders = [];
+        const readyOrders = [];
+        state.orders.forEach((o) => {
+          const stg = getOrderStage(o);
+          if (stg === "delivered") return;
+          const d = getDueInfo(o);
+          if (d.isOverdue || d.isToday) dueOrders.push(o);
+          if (stg === "ready") readyOrders.push(o);
+        });
+
+        if (dueOrders.length > 0) {
+          const shopsSet = [...new Set(dueOrders.map((o) => o.shopName).filter(Boolean))];
+          const shopHint = shopsSet.slice(0, 2).join(", ") + (shopsSet.length > 2 ? ` +${shopsSet.length - 2}` : "");
+          bannerEl.classList.remove("hidden");
+          bannerEl.classList.add("is-alert");
+          bannerEl.dataset.targetFilter = "in_progress";
+          $("homeBannerTitle").textContent = `${dueOrders.length} ${dueOrders.length === 1 ? "order" : "orders"} due or overdue`;
+          $("homeBannerSub").textContent = shopHint ? `${shopHint} · Tap to open queue` : "Tap to open work queue";
+        } else if (readyOrders.length > 0) {
+          const shopsSet = [...new Set(readyOrders.map((o) => o.shopName).filter(Boolean))];
+          const shopHint = shopsSet.slice(0, 2).join(", ") + (shopsSet.length > 2 ? ` +${shopsSet.length - 2}` : "");
+          bannerEl.classList.remove("hidden", "is-alert");
+          bannerEl.dataset.targetFilter = "ready";
+          $("homeBannerTitle").textContent = `${readyOrders.length} ${readyOrders.length === 1 ? "order" : "orders"} ready for pickup`;
+          $("homeBannerSub").textContent = shopHint ? `${shopHint} · Tap to view ready` : "Tap to view ready orders";
+        } else {
+          bannerEl.classList.add("hidden");
+        }
+      }
 
       const q = state.searchQuery.trim().toLowerCase();
       const filtered = enriched.filter(({ shop, m }) => {
@@ -4251,6 +4875,77 @@
       `;
     }
 
+    function openReceiptModal(orderId, replaceHistory = false) {
+      const order = state.orders.find((o) => o.id === orderId);
+      if (!order) return;
+      const m = computeShopMetrics(order.shopId);
+      const paidAmt = m.orderPaidMap[order.id] || 0;
+      const st = getOrderPaymentStatus(order, paidAmt);
+      const intakeMs = getOrderIntakeMs(order);
+      const totalPcs = (order.items || []).reduce((s, it) => s + (Number(it.qty) || 0), 0);
+
+      const itemsHtml = (order.items || []).map((it) => {
+        const extras = [];
+        if (it.chak) extras.push(`Chak +${fmtINR(it.chakFee || state.chakFee)}/pc`);
+        const cf = Number(it.customFee) || 0;
+        const cn = (it.customNote || "").trim();
+        if (cf > 0) extras.push(`Custom +${fmtINR(cf)}/pc${cn ? " (" + esc(cn) + ")" : ""}`);
+        else if (cn) extras.push(`Custom: ${esc(cn)}`);
+        return `
+          <div class="receipt-row" style="border-bottom:1px solid #f0f0f0; padding:7px 0;">
+            <div>
+              <div style="font-weight:700;">${it.qty} &times; ${esc(it.type)}</div>
+              <div style="font-size:11.5px; color:#555;">@ ${fmtINR(it.rate)}${extras.length ? " · " + extras.join(" · ") : ""}</div>
+            </div>
+            <strong>${fmtINR(it.lineTotal)}</strong>
+          </div>
+        `;
+      }).join("");
+
+      $("receiptPaper").innerHTML = `
+        <div class="receipt-brand">
+          <div style="display:flex; align-items:center; gap:7px; font-weight:800; font-size:16px; letter-spacing:-0.02em;">
+            <svg width="11" height="15" viewBox="0 0 508 714" fill="#000" aria-hidden="true">
+              <path d="M26 0H482Q508 0 508 26V280Q508 296 492 308L439 343Q421 361 439 379L492 414Q508 426 508 442V680Q508 726 468 705L278 582Q254 560 230 582L40 705Q0 726 0 680V26Q0 0 26 0Z" />
+            </svg>
+            <span>Ridden Book</span>
+          </div>
+          <span class="slip-tag" style="font-size:12px;">${order.slipNo ? fmtSlip(order.slipNo) : "WORK SLIP"}</span>
+        </div>
+
+        <div class="receipt-row">
+          <span style="color:#555;">Dealer Shop</span>
+          <strong>${esc(order.shopName || "—")}${order.shopLocation ? ` (${esc(order.shopLocation)})` : ""}</strong>
+        </div>
+        <div class="receipt-row">
+          <span style="color:#555;">Received</span>
+          <span class="time-mono" style="color:#000;">${fmtDateTime(order.receivedDate, intakeMs, true)}</span>
+        </div>
+        ${order.dueDate ? `<div class="receipt-row"><span style="color:#555;">Due Date</span><span>${fmtDate(order.dueDate)}</span></div>` : ""}
+        ${order.status === "delivered" && order.deliveredDate ? `<div class="receipt-row"><span style="color:#555;">Delivered</span><span class="time-mono" style="color:#000;">${fmtDateTime(order.deliveredDate, order.deliveredAtMs, true)}</span></div>` : ""}
+
+        <div style="margin:10px 0 4px;">${itemsHtml}</div>
+        ${order.notes ? `<div style="font-size:12px; color:#444; margin-top:6px;">Note: ${esc(order.notes)}</div>` : ""}
+
+        <div class="receipt-total">
+          <span>Total (${totalPcs} ${totalPcs === 1 ? "pc" : "pcs"})</span>
+          <span>${fmtINR(order.totalAmount)}</span>
+        </div>
+        <div class="receipt-row" style="font-size:13px;">
+          <span style="color:#555;">Paid</span>
+          <strong style="color:#059669;">${fmtINR(paidAmt)}</strong>
+        </div>
+        <div class="receipt-row" style="font-size:13px;">
+          <span style="color:#555;">Balance Due</span>
+          <strong style="color:${st.remaining > 0 ? "#dc2626" : "#059669"};">${st.remaining > 0 ? fmtINR(st.remaining) : "Settled"}</strong>
+        </div>
+      `;
+
+      $("receiptWaBtn").onclick = () => shareOrderWhatsApp(order.id);
+      $("receiptPrintBtn").onclick = () => window.print();
+      openModal("receiptModal", replaceHistory);
+    }
+
     function openOrderDetailModal(orderId, refreshOnly = false) {
       const order = state.orders.find((o) => o.id === orderId);
       if (!order) return;
@@ -4265,6 +4960,7 @@
       const due = getDueInfo(order);
       const intakeMs = getOrderIntakeMs(order);
       const tagsHtml = renderTagBadges(order);
+      const totalPcs = (order.items || []).reduce((s, it) => s + (Number(it.qty) || 0), 0);
 
       $("odTitle").textContent = `${order.slipNo ? fmtSlip(order.slipNo) + " · " : ""}${order.shopName || "Work Details"}`;
 
@@ -4303,28 +4999,38 @@
         `;
       }).join("");
 
+      const hasRemaining = st.remaining > 0;
+      const primaryActionHtml = hasRemaining
+        ? `<button type="button" class="btn btn-green btn-sm" style="flex:1;" id="odPayBtn">Receive ${fmtINR(st.remaining)}</button>`
+        : `<button type="button" class="btn btn-primary btn-sm" style="flex:1;" id="odEditBtn">Edit Entry</button>`;
+
       $("orderDetailBody").innerHTML = `
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
-          <div style="font-size:13px; color:var(--text-muted);">${esc(order.shopLocation || "Dealer shop")}</div>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+          <div style="font-size:13px; color:var(--text-muted);">${esc(order.shopLocation || "Dealer shop")}${order.dueDate ? ` · <span class="${due.isOverdue || due.isToday ? "text-red" : ""}" style="font-weight:700;">${due.hasDue ? due.label : "Due " + fmtShortDate(order.dueDate)}</span>` : ""}</div>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
             <span class="badge ${stgMeta.badgeCls}">${stgMeta.label}</span>
-            ${due.hasDue ? `<span class="badge ${due.cls}">${due.label}</span>` : ""}
             <span class="badge ${st.cls}">${st.label}</span>
           </div>
         </div>
         ${tagsHtml ? `<div style="display:flex; gap:5px; flex-wrap:wrap; margin-bottom:10px;">${tagsHtml}</div>` : ""}
 
+        <div class="od-stat-grid">
+          <div class="od-stat-cell">
+            <div class="od-stat-lbl">Items</div>
+            <div class="od-stat-val">${totalPcs} ${totalPcs === 1 ? "pc" : "pcs"}</div>
+          </div>
+          <div class="od-stat-cell">
+            <div class="od-stat-lbl">Order Bill</div>
+            <div class="od-stat-val">${fmtINR(order.totalAmount)}</div>
+          </div>
+          <div class="od-stat-cell">
+            <div class="od-stat-lbl">${hasRemaining ? "Balance" : "Paid"}</div>
+            <div class="od-stat-val ${hasRemaining ? "text-red" : "text-green"}">${hasRemaining ? fmtINR(st.remaining) : fmtINR(paidAmt)}</div>
+          </div>
+        </div>
+
         <div style="font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.03em; margin-bottom:6px;">Stage</div>
         <div class="stage-pills">${stageButtonsHtml}</div>
-
-        <div class="line-box" style="margin-bottom:12px;">
-          <div class="detail-kv"><span>Received</span><strong class="time-mono" style="color:var(--text);">${fmtDateTime(order.receivedDate, intakeMs, true)}</strong></div>
-          ${order.dueDate ? `<div class="detail-kv"><span>Due Date</span><strong class="${due.isOverdue || due.isToday ? "text-red" : ""}">${fmtDate(order.dueDate)}${due.hasDue ? ` (${due.label})` : ""}</strong></div>` : ""}
-          ${isDel ? `<div class="detail-kv"><span>Delivered</span><strong class="time-mono" style="color:var(--text);">${fmtDateTime(order.deliveredDate, order.deliveredAtMs, true)}</strong></div>` : ""}
-          <div class="detail-kv"><span>Order Bill</span><strong>${fmtINR(order.totalAmount)}</strong></div>
-          <div class="detail-kv"><span>Paid</span><strong class="text-green">${fmtINR(paidAmt)}</strong></div>
-          ${st.remaining > 0 ? `<div class="detail-kv"><span>Remaining</span><strong class="text-red">${fmtINR(st.remaining)}</strong></div>` : ""}
-        </div>
 
         <div class="item-list" style="margin-bottom:12px;">${itemsHtml}</div>
         ${order.notes ? `<div class="line-box" style="font-size:13px; margin-bottom:12px;"><strong>Note:</strong> ${esc(order.notes)}</div>` : ""}
@@ -4332,10 +5038,19 @@
         <div style="font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.03em; margin-bottom:4px;">Timeline</div>
         <div class="timeline-box">${timelineHtml}</div>
 
-        <div class="detail-actions-grid">
-          ${st.remaining > 0 ? `<button type="button" class="btn btn-green btn-sm btn-full" id="odPayBtn">Receive ${fmtINR(st.remaining)}</button>` : ""}
-          <button type="button" class="btn btn-wa btn-sm btn-full" id="odWaSlipBtn">${stgKey === "ready" ? "WhatsApp Ready" : "WhatsApp Slip"}</button>
-          <button type="button" class="btn btn-outline btn-sm btn-full" id="odEditBtn">Edit</button>
+        <div class="od-primary-row">
+          ${primaryActionHtml}
+          <button type="button" class="btn btn-wa od-wa-square" id="odWaSlipBtn" title="${stgKey === "ready" ? "WhatsApp Ready" : "WhatsApp Slip"}" aria-label="Share on WhatsApp">
+            <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="od-sub-actions ${hasRemaining ? "cols-4" : ""}">
+          ${hasRemaining ? `<button type="button" class="btn btn-outline btn-sm btn-full" id="odEditBtn">Edit</button>` : ""}
+          <button type="button" class="btn btn-soft btn-sm btn-full" id="odRepeatBtn">Repeat</button>
+          <button type="button" class="btn btn-soft btn-sm btn-full" id="odReceiptBtn">Receipt</button>
           <button type="button" class="btn btn-red btn-sm btn-full" id="odDeleteBtn">Delete</button>
         </div>
       `;
@@ -4351,7 +5066,10 @@
       const payBtn = $("odPayBtn");
       if (payBtn) payBtn.addEventListener("click", () => swapFromDetailModal(() => openPaymentModal(order.shopId, order.id, st.remaining, true)));
       $("odWaSlipBtn").addEventListener("click", () => shareOrderWhatsApp(order.id));
-      $("odEditBtn").addEventListener("click", () => swapFromDetailModal(() => openOrderModal(null, order.id, true)));
+      const editBtn = $("odEditBtn");
+      if (editBtn) editBtn.addEventListener("click", () => swapFromDetailModal(() => openOrderModal(null, order.id, true)));
+      $("odRepeatBtn").addEventListener("click", () => swapFromDetailModal(() => openOrderModal(order.shopId, null, true, order)));
+      $("odReceiptBtn").addEventListener("click", () => swapFromDetailModal(() => openReceiptModal(order.id, true)));
       $("odDeleteBtn").addEventListener("click", async () => {
         closeModal("orderDetailModal", false);
         await deleteOrder(order.id);
@@ -4819,7 +5537,31 @@
       return [...document.querySelectorAll("#orderTagChips .tag-chip.active")].map((c) => c.dataset.tag);
     }
 
-    function openOrderModal(preselectShopId = null, editOrderId = null, replaceHistory = false) {
+    // Per-Shop Rate Memory: returns the last rate this specific shop paid for a garment, or default rate
+    function getPreferredRate(shopId, garmentType) {
+      const gKey = String(garmentType || "").trim().toLowerCase();
+      if (shopId && shopId !== "__new__" && gKey) {
+        let bestMs = -1;
+        let bestRate = null;
+        state.orders.forEach((o) => {
+          if (o.shopId !== shopId) return;
+          const ms = getOrderIntakeMs(o);
+          (o.items || []).forEach((it) => {
+            if (String(it.type || "").trim().toLowerCase() === gKey && Number(it.rate) > 0) {
+              if (ms >= bestMs) {
+                bestMs = ms;
+                bestRate = Number(it.rate);
+              }
+            }
+          });
+        });
+        if (bestRate !== null) return bestRate;
+      }
+      if (state.rates[garmentType] !== undefined) return Number(state.rates[garmentType]);
+      return 500;
+    }
+
+    function openOrderModal(preselectShopId = null, editOrderId = null, replaceHistory = false, repeatFromOrder = null) {
       const sel = $("orderShopSelect");
       const editOrder = editOrderId ? state.orders.find((o) => o.id === editOrderId) : null;
 
@@ -4853,11 +5595,11 @@
       $("orderRecDate").value = editOrder ? (editOrder.receivedDate || todayISO()) : todayISO();
       $("orderDueDate").value = editOrder ? (editOrder.dueDate || "") : "";
       $("orderDelDate").value = editOrder ? (editOrder.deliveredDate || "") : "";
-      $("orderNote").value = editOrder ? (editOrder.notes || "") : "";
+      $("orderNote").value = editOrder ? (editOrder.notes || "") : (repeatFromOrder ? (repeatFromOrder.notes || "") : "");
       $("editStageRow").classList.toggle("hidden", !editOrder);
       $("orderStageSelect").value = editOrder ? getOrderStage(editOrder) : "received";
       syncDeliveredDateVisibility();
-      setSelectedOrderTags(editOrder ? getOrderTags(editOrder) : []);
+      setSelectedOrderTags(editOrder ? getOrderTags(editOrder) : (repeatFromOrder ? getOrderTags(repeatFromOrder) : []));
 
       if (editOrder) {
         useLiveClock = false;
@@ -4882,8 +5624,12 @@
       container.innerHTML = "";
       if (editOrder && editOrder.items?.length) {
         editOrder.items.forEach((it) => addItemLine(it));
+      } else if (repeatFromOrder && repeatFromOrder.items?.length) {
+        repeatFromOrder.items.forEach((it) => addItemLine({ ...it }));
+        showToast("Cloned order — set due date or save");
       } else {
-        addItemLine({ type: "Coat", qty: 1, rate: state.rates["Coat"] ?? 1300, chak: false });
+        const initRate = getPreferredRate(targetShop, "Coat");
+        addItemLine({ type: "Coat", qty: 1, rate: initRate, chak: false });
       }
       recalcOrderTotal();
       openModal("orderModal", replaceHistory);
@@ -4894,7 +5640,20 @@
       $("newShopFields").classList.toggle("hidden", !isNew);
       $("newShopName").required = isNew;
     }
-    $("orderShopSelect").addEventListener("change", toggleNewShopFields);
+    $("orderShopSelect").addEventListener("change", () => {
+      toggleNewShopFields();
+      if ($("editOrderId").value) return;
+      const sid = $("orderShopSelect").value;
+      if (!sid || sid === "__new__") return;
+      document.querySelectorAll("#orderItemsContainer .item-line").forEach((div) => {
+        const tSel = div.querySelector(".il-type");
+        const rInp = div.querySelector(".il-rate");
+        if (tSel && rInp && tSel.value !== "__custom__") {
+          rInp.value = getPreferredRate(sid, tSel.value);
+        }
+      });
+      recalcOrderTotal();
+    });
 
     function supportsChak(garmentType) {
       const norm = String(garmentType || "").trim().toLowerCase().replace(/[\s_-]+/g, "");
@@ -4990,9 +5749,7 @@
         } else {
           customInp.classList.add("hidden");
           customInp.required = false;
-          if (state.rates[typeSel.value] !== undefined) {
-            rateInp.value = state.rates[typeSel.value];
-          }
+          rateInp.value = getPreferredRate($("orderShopSelect").value, typeSel.value);
         }
         syncChakVisibility();
         recalcOrderTotal();
@@ -5100,7 +5857,7 @@
     document.querySelectorAll("[data-paymode]").forEach((b) => {
       b.addEventListener("click", () => setPayMode(b.dataset.paymode));
     });
-    $("addItemLineBtn").addEventListener("click", () => addItemLine({ type: "Kurta", qty: 1, rate: state.rates["Kurta"] ?? 400, chak: false }));
+    $("addItemLineBtn").addEventListener("click", () => addItemLine({ type: "Kurta", qty: 1, rate: getPreferredRate($("orderShopSelect").value, "Kurta"), chak: false }));
 
     $("orderForm").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -5668,9 +6425,13 @@
       $("chakFeeInput").value = state.chakFee;
       const box = $("ratesEditor");
       box.innerHTML = "";
-      Object.entries(state.rates).forEach(([name, price]) => {
+      const entries = Object.entries(state.rates);
+      entries.forEach(([name, price]) => {
         appendRateRow(name, price);
       });
+      if ($("rateCardSummarySub")) {
+        $("rateCardSummarySub").textContent = `${entries.length} garments · Chak ${fmtINR(state.chakFee)}/pc`;
+      }
     }
 
     function appendRateRow(name = "", price = 500) {
@@ -5699,7 +6460,9 @@
         await setDoc(doc(db, "settings", "rateCard"), { rates: newRates, chakFee, updatedAt: serverTimestamp() }, { merge: true });
         state.rates = newRates;
         state.chakFee = chakFee;
-        showToast("Rate card saved across all devices");
+        renderRatesEditor();
+        closeModal("rateCardModal", false);
+        showToast("Rate card saved");
       } catch (err) {
         showToast("Error: " + err.message);
       }
@@ -5759,7 +6522,7 @@
     });
 
     // --- BACK BUTTON & DOUBLE-PRESS EXIT (NO POPUP) ---
-    const REGULAR_MODALS = ["orderModal", "paymentModal", "deliverModal", "editShopModal", "orderDetailModal", "workDrawerModal", "trashModal"];
+    const REGULAR_MODALS = ["orderModal", "paymentModal", "deliverModal", "editShopModal", "orderDetailModal", "workDrawerModal", "trashModal", "rateCardModal", "receiptModal"];
     let historyInitialized = false;
     let suppressNextPop = false;
     let suppressTimer = null;
@@ -6333,7 +7096,27 @@
     positionSumPillIndicator(false);
 
     // --- TRASH BIN BUTTON BINDINGS ---
+    $("openRateCardBtn").addEventListener("click", () => {
+      renderRatesEditor();
+      openModal("rateCardModal");
+    });
     $("openTrashRatesBtn").addEventListener("click", openTrashModal);
+
+    // Smart 1-Line Home Action Banner -> jump directly to Ready or In Progress in Work tab
+    $("homeActionBanner").addEventListener("click", () => {
+      const target = $("homeActionBanner").dataset.targetFilter || "in_progress";
+      state.orderFilter = target;
+      document.querySelectorAll("[data-order-filter]").forEach((x) => {
+        x.classList.toggle("active", x.dataset.orderFilter === target);
+      });
+      switchView("orders");
+    });
+    $("homeActionBanner").addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        $("homeActionBanner").click();
+      }
+    });
     $("drawerTrashBtn").addEventListener("click", () => {
       closeModal("workDrawerModal", false, true, true);
       state.trashSelectedKeys.clear();
