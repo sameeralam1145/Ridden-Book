@@ -1,4 +1,4 @@
-const CACHE_NAME = "ridden-book-v17";
+const CACHE_NAME = "ridden-book-v18";
 const APP_SHELL = [
   "./",
   "./index.html",

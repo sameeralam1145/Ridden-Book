@@ -787,31 +787,34 @@
       margin-bottom: 10px;
     }
 
-    /* Ather-Style Expanding Pill Switcher with Real Sliding Black Capsule */
+    /* Ather-Style Fixed-Track Expanding Pill Switcher (Zero Shake, Pure GPU Slide) */
     .exp-pill-group {
       position: relative;
       display: inline-flex;
       align-items: center;
-      background: var(--surface-2);
+      width: 138px;
+      height: 34px;
       padding: 3px;
-      border-radius: 999px;
       gap: 2px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      flex-shrink: 0;
+      overflow: hidden;
     }
     .exp-pill-indicator {
       position: absolute;
       top: 3px;
-      bottom: 3px;
       left: 0;
-      width: 56px;
+      width: 64px;
+      height: 28px;
       background: var(--primary);
       border-radius: 999px;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
-      transform: translate3d(3px, 0, 0);
-      transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1),
-                  width 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+      transform: translate3d(37px, 0, 0);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
       pointer-events: none;
       z-index: 0;
-      will-change: transform, width;
+      will-change: transform;
     }
     .exp-pill-btn {
       position: relative;
@@ -823,41 +826,59 @@
       font-size: 12px;
       font-weight: 700;
       height: 28px;
-      min-width: 28px;
-      padding: 0 9px;
+      width: 32px;
+      flex: 0 0 32px;
+      padding: 0;
       border-radius: 999px;
       cursor: pointer;
-      display: inline-flex;
+      overflow: hidden;
+      transition: width 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+                  flex-basis 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+                  color 0.24s ease;
+    }
+    .exp-pill-btn.active {
+      width: 64px;
+      flex: 0 0 64px;
+      color: #ffffff;
+    }
+    .pill-short,
+    .pill-full {
+      position: absolute;
+      inset: 0;
+      display: flex;
       align-items: center;
       justify-content: center;
       white-space: nowrap;
-      transition: color 0.26s ease, padding 0.34s cubic-bezier(0.16, 1, 0.3, 1), transform 0.12s ease;
+      pointer-events: none;
     }
-    .exp-pill-btn:active { transform: scale(0.94); }
-    .exp-pill-btn .pill-rest {
-      display: inline-block;
-      max-width: 0;
-      opacity: 0;
-      overflow: hidden;
-      vertical-align: bottom;
-      transition: max-width 0.34s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.24s ease;
-    }
-    .exp-pill-btn.active {
-      color: #ffffff;
-      padding: 0 13px;
-    }
-    .exp-pill-btn.active .pill-rest {
-      max-width: 54px;
+    .pill-short {
       opacity: 1;
+      transform: scale(1);
+      transition: opacity 0.16s ease 0.08s, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1) 0.06s;
+    }
+    .pill-full {
+      opacity: 0;
+      transform: scale(0.84);
+      transition: opacity 0.13s ease, transform 0.18s ease;
+    }
+    .exp-pill-btn.active .pill-short {
+      opacity: 0;
+      transform: scale(0.84);
+      transition: opacity 0.10s ease, transform 0.14s ease;
+    }
+    .exp-pill-btn.active .pill-full {
+      opacity: 1;
+      transform: scale(1);
+      transition: opacity 0.22s ease 0.09s, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) 0.06s;
     }
 
-    /* Data Switch Fade-Roll & List Cross-Fade Animations */
-    @keyframes metricRollIn {
-      0% { opacity: 0; transform: translate3d(0, 9px, 0) scale(0.985); }
-      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    /* Soft Zero-Blank Metric Value Transition & List Cross-Fade */
+    @keyframes valGlideSwap {
+      0% { opacity: 0.32; transform: translate3d(0, 5px, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
     }
-    .metric-roll {
-      animation: metricRollIn 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
+    .val-swap {
+      animation: valGlideSwap 0.26s cubic-bezier(0.16, 1, 0.3, 1) both;
       will-change: transform, opacity;
     }
     @keyframes listFadeSwap {
@@ -1036,7 +1057,10 @@
       justify-content: space-between;
       gap: 8px;
       margin-bottom: 10px;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+    }
+    .summary-head-row > div:first-child {
+      min-width: 0;
     }
     .summary-range {
       font-size: 11.5px;
@@ -2354,9 +2378,9 @@
             </div>
             <div id="sumPillGroup" class="exp-pill-group" role="tablist" aria-label="Summary period">
               <span id="sumPillIndicator" class="exp-pill-indicator" aria-hidden="true"></span>
-              <button type="button" class="exp-pill-btn" data-sum-period="today"><span>T</span><span class="pill-rest">oday</span></button>
-              <button type="button" class="exp-pill-btn active" data-sum-period="week"><span>W</span><span class="pill-rest">eek</span></button>
-              <button type="button" class="exp-pill-btn" data-sum-period="month"><span>M</span><span class="pill-rest">onth</span></button>
+              <button type="button" class="exp-pill-btn" data-sum-period="today" aria-label="Today"><span class="pill-short">T</span><span class="pill-full">Today</span></button>
+              <button type="button" class="exp-pill-btn active" data-sum-period="week" aria-label="Week"><span class="pill-short">W</span><span class="pill-full">Week</span></button>
+              <button type="button" class="exp-pill-btn" data-sum-period="month" aria-label="Month"><span class="pill-short">M</span><span class="pill-full">Month</span></button>
             </div>
           </div>
           <div class="coll-grid">
@@ -2423,7 +2447,7 @@
           <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
             <button id="logoutBtn" class="btn btn-red btn-sm">Sign Out</button>
             <div style="display:flex; align-items:center; gap:8px;">
-              <span class="ver-pill">v17</span>
+              <span class="ver-pill">v18</span>
               <div id="syncPill" class="sync-pill">
                 <span class="sync-dot"></span>
                 <span id="syncText">Synced</span>
@@ -6265,18 +6289,14 @@
       }
     });
 
-    // --- BUSINESS SUMMARY PERIOD SWITCH (Sliding Capsule + Fade-Roll on Every Tap) ---
-    let sumPillSyncTimer = null;
+    // --- BUSINESS SUMMARY PERIOD SWITCH (Fixed-Track Exact Coordinates — Zero Shake) ---
+    const SUM_PILL_X = { today: 3, week: 37, month: 71 };
+
     function positionSumPillIndicator(animate = true) {
-      const group = $("sumPillGroup");
       const ind = $("sumPillIndicator");
-      const activeBtn = group?.querySelector(".exp-pill-btn.active");
-      if (!group || !ind || !activeBtn) return;
-      const w = activeBtn.offsetWidth;
-      const x = activeBtn.offsetLeft;
-      if (w <= 0) return;
+      if (!ind) return;
+      const x = SUM_PILL_X[state.summaryPeriod] ?? 37;
       if (!animate) ind.style.transition = "none";
-      ind.style.width = `${w}px`;
       ind.style.transform = `translate3d(${x}px, 0, 0)`;
       if (!animate) {
         void ind.offsetWidth;
@@ -6287,24 +6307,16 @@
     function playSummaryMetricRoll() {
       const range = $("summaryRangeText");
       if (range) {
-        range.classList.remove("title-fade");
+        range.classList.remove("val-swap");
         void range.offsetWidth;
-        range.classList.add("title-fade");
+        range.classList.add("val-swap");
       }
-      const boxes = document.querySelectorAll("#viewSettings .coll-box");
-      boxes.forEach((box, idx) => {
-        box.classList.remove("metric-roll");
-        box.style.animationDelay = `${idx * 38}ms`;
-        void box.offsetWidth;
-        box.classList.add("metric-roll");
+      const vals = document.querySelectorAll("#viewSettings .coll-box-val, #viewSettings .coll-box-sub, #sumTopShopText");
+      vals.forEach((el) => {
+        el.classList.remove("val-swap");
+        void el.offsetWidth;
+        el.classList.add("val-swap");
       });
-      const foot = $("sumTopShopRow");
-      if (foot && !foot.classList.contains("hidden")) {
-        foot.classList.remove("metric-roll");
-        foot.style.animationDelay = "140ms";
-        void foot.offsetWidth;
-        foot.classList.add("metric-roll");
-      }
     }
 
     document.querySelectorAll("[data-sum-period]").forEach((btn) => {
@@ -6313,18 +6325,12 @@
         const changed = state.summaryPeriod !== nextPeriod;
         state.summaryPeriod = nextPeriod;
         document.querySelectorAll("[data-sum-period]").forEach((x) => x.classList.toggle("active", x === btn));
-
-        // Track pill expansion smoothly from start through end of CSS label transition
-        requestAnimationFrame(() => positionSumPillIndicator(true));
-        clearTimeout(sumPillSyncTimer);
-        sumPillSyncTimer = setTimeout(() => positionSumPillIndicator(true), 120);
-        setTimeout(() => positionSumPillIndicator(true), 340);
-
+        positionSumPillIndicator(true);
         renderBusinessSummary();
         if (changed) playSummaryMetricRoll();
       });
     });
-    window.addEventListener("resize", () => positionSumPillIndicator(false));
+    positionSumPillIndicator(false);
 
     // --- TRASH BIN BUTTON BINDINGS ---
     $("openTrashRatesBtn").addEventListener("click", openTrashModal);
